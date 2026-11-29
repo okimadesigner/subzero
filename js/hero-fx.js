@@ -316,6 +316,8 @@
   SZ.heroFx = {
     /* called whenever hero.js programmatically moves the scroll position */
     quiet() { quietUntil = performance.now() + 700; },
+    /* phones/tablets have no scroll timeline: play the same letter reveal once, on load (play=false only primes the hidden state) */
+    copyPlay(play) { buildCopy(); if (!copyTL) return; copyShown = !!play; if (play) copyTL.restart(); else copyTL.pause(0); },
     /* timeline: labels, landing calls and the caption driver */
     timeline(t, o) {
       tl = t;
