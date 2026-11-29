@@ -260,7 +260,7 @@
         clickSeg('#lab .seg[data-g="lg"]', lang);
         if (state.theme) clickSeg('#lab .seg[data-g="th"]', state.theme);
         if (state.textSize) clickSeg('#lab .seg[data-g="ts"]', state.textSize);
-        const ph = $('#ph');
+        const ph = $('#pdev');
         if (ph && state.tiltDeg != null) {
           ph.style.transform = `scale(1.12) rotateY(${state.tiltDeg}deg)`;
         }

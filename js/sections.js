@@ -73,12 +73,9 @@
   /* ---------- Ticker: a straight line of text, seamless, draggable ---------- */
   const MQS = [
     ['64', 'Components'],
-    ['24', 'Live products'],
-    ['82%', 'Production UI'],
-    ['96%', 'WCAG 2.1 AA'],
-    ['35%', 'Faster handoff'],
-    ['98%', 'Test coverage'],
-    ['3', 'Themes']
+    ['3', 'Themes'],
+    ['3', 'Text sizes'],
+    ['48px', 'Recommended touch target']
   ];
   const mq = $('#mq'), mqSec = $('#mqSec'), mqPathEl = $('#mqPath'), mqSvg = $('#mqSvg');
   const MQ_W = 1440, MQ_H = 100, MQ_Y = 50, MQ_GAP = 40;
@@ -137,7 +134,6 @@
   const ftrack = $('#ftrack'), fnd = $('#fnd');
   const sizeFnd = () => {
     if (!fnd || !ftrack) return;
-    if (mob()) { fnd.style.height = ''; return; }
     fnd.style.height = (ftrack.scrollWidth - fnd.clientWidth + innerHeight) + 'px';
   };
   addEventListener('resize', sizeFnd);
@@ -214,7 +210,7 @@
   }));
 
   /* ---------- Content design: Rewrite ---------- */
-  /* Illustrative before/after pairs, written to the content rules (see SZ.CONTENT) */
+  /* Before-and-after copy pairs based on the content rules (see SZ.CONTENT) */
   const EX = [
     { t: 'Payment error', b: 'Error 402: Transaction failed!!', g: "That didn't go through. Check your balance and try again.", r: ['Plain words', 'Say what to do next', 'No exclamation marks'] },
     { t: 'Button', b: 'CLICK HERE TO PROCEED', g: 'Continue', r: ['Sentence case', 'Say "continue"', 'Keep it short'] },
@@ -300,31 +296,31 @@
       };
     }
   }
-  /* ---------- AI readiness: impact drawer ---------- */
+  /* ---------- AI readiness: details drawer ---------- */
   const AIG = {
     cc: {
-      t: 'Code Connect', st: 'Live', who: ['Design', 'Dev'],
-      intro: 'Every SubZero component in Figma is linked to the real code behind it. When a designer opens a button in Dev Mode, they see the production component and its props, so what is designed is what gets built.',
-      impact: [['64', 'components linked to code'], ['1:1', 'Figma variants to code props'], ['35%', 'faster design-to-dev handoff']],
-      use: ['Designers hand off a component by name instead of marking up redlines.', 'Developers start from the production import, not a screenshot.', 'Mappings are refreshed with every SubZero release, so they do not drift.']
+      t: 'Design and development', who: ['Design', 'Development'], href: '#/components', cta: 'Browse components',
+      intro: 'Use consistent component names, variants and design tokens to support clear handoffs between design and development.',
+      details: [['64', 'components in the SubZero library'], ['Variants', 'compare component options'], ['Tokens', 'reference shared foundations']],
+      use: ['Refer to components by their shared names.', 'Review variants and states before implementation.', 'Use design tokens to keep interface decisions consistent.']
     },
     mcp: {
-      t: 'MCP integrations', st: 'Beta', who: ['Design · Figma', 'Dev · IDE'],
-      intro: 'Our MCP server lets AI assistants work with SubZero directly: the components, the tokens and the content rules. Designers use it in Figma and developers use it in their IDE, and both get answers from the same source.',
-      impact: [['2', 'places it works: Figma and the IDE'], ['1', 'source of truth behind every answer'], ['0', 'lookalike components in generated screens']],
-      use: ['A first draft of a screen is built from real SubZero components, not lookalikes.', 'Component code arrives with the right props and tokens.', 'Answers point back to the SubZero page they came from.']
+      t: 'AI-ready guidance', who: ['Design', 'Development'], href: '#/foundations', cta: 'Explore foundations',
+      intro: 'Structured component, token and content guidance gives AI-assisted workflows a consistent design-system reference.',
+      details: [['Components', 'names and usage guidance'], ['Tokens', 'shared design foundations'], ['Content rules', 'clear writing standards']],
+      use: ['Reference the component library when exploring interface options.', 'Use token names to describe colour, type and spacing.', 'Apply content guidance when drafting interface copy.']
     },
     aic: {
-      t: 'AI components', st: 'Beta', who: ['Design', 'Dev'],
-      intro: 'Ready-made parts for AI features in Axis Bank products. Every assistant looks, labels and behaves the same way, and customers always know when AI is involved.',
-      impact: [['3', 'rules every AI feature follows'], ['1', 'AI label, shared across products'], ['100%', 'of AI answers offer a way to reach a person']],
-      use: ['Anything AI writes or suggests carries the AI label.', 'A person is always one tap away.', 'AI never confirms a payment on its own.']
+      t: 'AI experience patterns', who: ['Design', 'Development'], href: '#/accessibility', cta: 'Explore accessibility',
+      intro: 'Design AI-assisted experiences with clear labels, user control and understandable next steps.',
+      details: [['Clear labels', 'make AI-generated content identifiable'], ['User control', 'keep actions explicit'], ['Human support', 'provide a path to assistance']],
+      use: ['Identify content created or suggested by AI.', 'Ask users to confirm consequential actions.', 'Make help and support easy to find.']
     },
     lint: {
-      t: 'Content audit skill', st: 'In use', who: ['Design · Figma agent'],
-      intro: 'A skill built for the Figma agent. It audits screens against the SubZero content rules, so designers get the same review in minutes that used to take a manual pass. The result is plain, consistent language in every product.',
-      impact: [['Rules', 'checks words, numbers, dates and errors'], ['Figma', 'runs on the screens you are designing'], ['1', 'voice across every Axis Bank product']],
-      use: ['Flags words we avoid, like “Kindly” and “VPA”, and suggests the preferred wording.', 'Fixes number, date and currency formats, like ₹1,00,000 and 2:00 pm.', 'Turns vague errors into clear messages with a next step.']
+      t: 'Content design rules', who: ['Content design', 'Product design'], href: '#/content', cta: 'Explore content guidance',
+      intro: 'Shared writing guidance helps teams create clear, consistent interface copy.',
+      details: [['Voice and tone', 'write with clarity and purpose'], ['Local conventions', 'format dates, times and currency consistently'], ['Useful messages', 'give people a clear next step']],
+      use: ['Prefer plain language and sentence case.', 'Use the SubZero writing conventions.', 'Make errors clear and actionable.']
     }
   };
   const aid = $('#aid'), aipb = $('#aipb');
@@ -335,10 +331,10 @@
     if (!g || !aid) return;
     aiLast = document.activeElement;
     $('#aipt').textContent = g.t;
-    $('#aipk').textContent = 'Impact';
-    aipb.innerHTML = `<p class="intro">${escH(g.intro)}</p><div class="meta"><span class="st${g.st === 'Beta' ? ' beta' : ''}">${g.st}</span>${g.who.map(w => `<span>${w}</span>`).join('')}</div><h4>The impact</h4><div class="aimp">${g.impact.map(([n, l]) => `<div><b>${escH(n)}</b><span>${escH(l)}</span></div>`).join('')}</div><h4>How our team uses it</h4><ul class="gets">${g.use.map(x => `<li>${escH(x)}</li>`).join('')}</ul>`;
-    $('#aipn').textContent = 'Figures are sample data until verified.';
-    $('#aidoc').onclick = () => toast('Opening ' + g.t + ' documentation');
+    $('#aipk').textContent = 'Overview';
+    aipb.innerHTML = `<p class="intro">${escH(g.intro)}</p><div class="meta">${g.who.map(w => `<span>${w}</span>`).join('')}</div><h4>At a glance</h4><div class="aimp">${g.details.map(([n, l]) => `<div><b>${escH(n)}</b><span>${escH(l)}</span></div>`).join('')}</div><h4>Ways to use it</h4><ul class="gets">${g.use.map(x => `<li>${escH(x)}</li>`).join('')}</ul>`;
+    $('#aidoc').textContent = g.cta;
+    $('#aidoc').onclick = () => { closeAI(); location.hash = g.href; };
     aid.classList.add('on');
     aid.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -352,7 +348,7 @@
     document.body.style.overflow = '';
     aiLast && aiLast.focus && aiLast.focus();
   }
-  /* ---------- AI chat card: a looping loan-journey conversation (SZ.AICHAT, illustrative) ---------- */
+  /* ---------- AI chat card: a looping loan-journey conversation (SZ.AICHAT) ---------- */
   (function () {
     const host = $('#aiChat'), S = SZ.AICHAT;
     if (!host || !S) return;
@@ -503,7 +499,7 @@
       if (off !== lastOff) { lastOff = off; mq.setAttribute('startOffset', off); }
     }
 
-    if (!mob() && fnd && ftrack) {
+    if (fnd && ftrack) {
       const r = fnd.getBoundingClientRect(), len = fnd.offsetHeight - innerHeight;
       const p = cl(-r.top / Math.max(1, len));
       ftrack.style.transform = `translateX(${-p * (ftrack.scrollWidth - fnd.clientWidth)}px)`;

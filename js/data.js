@@ -4,24 +4,24 @@
      Names are neutral placeholders (the supplied screenshot used real
      people and a fictional character).
    - XRAY: the one map behind the inspection lens (see the block near the end).
-   - LINKS: card and button destinations (placeholders until supplied).
+   - LINKS: internal routes for cards and buttons.
    ===================================================================== */
 window.SZ = window.SZ || {};
 
 SZ.LINKS = {
   getStarted: '#/start',
   components: '#/components',
-  figmaCommunity: 'https://www.figma.com/community', // placeholder: Subzero Figma Community file
-  storybook: '#/components/playground'   // placeholder: opens our playground until the real Storybook URL is supplied
+  figmaCommunity: '#/start/designers',
+  storybook: '#/components/playground'
 };
 
 /* ---------- Hero copy ----------
    headline is authored in lines: each line is one masked reveal.
    headlineAlternates are stored for A/B use; the page renders `headline`.
-   proof: placeholders only. Replace [N] with verified figures before launch. */
+ */
 SZ.COPY = {
   eyebrow: ['SUBZERO', 'AXIS BANK DESIGN SYSTEM'],
-  headline: ['One system.', 'Design to code.', 'Built for Axis Bank.'],
+  headline: ['One system.', 'Design to code.', 'Built for <em>Axis Bank.</em>'],
   headlineAlternates: [
     ['One system.', 'Every Axis Bank', 'product, in sync.'],
     ['Ship Axis Bank products faster,', 'without losing consistency.'],
@@ -29,12 +29,31 @@ SZ.COPY = {
   ],
   sub: 'Tokens, components and guidelines for every Axis Bank product, ready for designers, developers and AI tools alike.',
   ctaPrimary: 'Get started',
-  ctaSecondary: 'Explore components',
-  proof: [
-    { n: '[N]', l: 'components', placeholder: true },
-    { n: '[N]', l: 'products', placeholder: true },
-    { n: '3', l: 'themes' }
-  ]
+  ctaSecondary: 'Explore components'
+};
+
+/* ---------- Section dots on the home page (dots.js) ----------
+   Labels navigate this page, so they differ from the top-nav labels. Ids that do not exist are skipped. */
+SZ.DOTS = [
+  { id: 'hero', label: 'Intro' },
+  { id: 'fnd', label: 'Building blocks' },
+  { id: 'write', label: 'Voice' },
+  { id: 'ai', label: 'AI-ready' },
+  { id: 'who', label: 'Impact' },
+  { id: 'news', label: 'Explore' }
+];
+
+/* ---------- Hero 2 copy (?hero=2) ----------
+ */
+SZ.COPY2 = {
+  headline: ['Change it once.', 'It changes everywhere.'],
+  sub: 'Tokens, components and guidelines, defined once and applied across every Axis Bank product.',
+  switchLabel: 'Switch theme',
+  cue: 'Scroll',
+  themeCurrent: 'Current',
+  wallLabel: 'The Axis Bank All Invoices screen, repeated across a wall of tiles in light, dark and high contrast, built with Subzero',
+  dc: { tag: 'Invoice card', codeTitle: 'Markup', codeNote: 'As rendered by this page' },
+  ax: { label: 'Focus ring contrast', rule: 'WCAG non-text: 3 : 1', pass: 'Passes AA', fail: 'Below AA' }
 };
 
 /* ---------- Navigation ----------
@@ -67,25 +86,25 @@ SZ.NAV = {
         { t: 'Navigation', d: 'App bar, tabs, bottom navigation', href: '#/components/navigation' },
         { t: 'Playground', d: 'Change props, see the code', href: '#/components/playground' }
       ],
-      feature: { tag: 'All components', t: 'Every building block', d: 'Ready in Figma and code, with live status.', href: '#/components' }
+      feature: { tag: 'All components', t: 'Every building block', d: 'Browse component details, variants and examples.', href: '#/components' }
     } },
     { id: 'content', label: 'Content', href: '#/content' },
     { id: 'accessibility', label: 'Accessibility', menu: {
       cols: 1,
       links: [
-        { t: 'Coverage', d: 'Where every component stands', href: '#/accessibility/coverage' },
+        { t: 'Practices', d: 'Guidance for accessible experiences', href: '#/accessibility/coverage' },
         { t: 'Themes and languages', d: 'Light, dark, high contrast, text size', href: '#/accessibility/themes' },
-        { t: 'Research', d: 'What we learned from users', href: '#/accessibility/research' },
+        { t: 'Patterns', d: 'Practical accessibility patterns', href: '#/accessibility/research' },
         { t: 'Guidelines', d: 'Rules for design and code', href: '#/accessibility/guidelines' }
       ]
     } },
     { id: 'resources', label: 'Resources', menu: {
       cols: 1,
       links: [
-        { t: 'Figma library', d: 'Turn it on in your file', href: '#/start/designers' },
-        { t: 'Storybook', d: 'Live components in code', href: '#/start/developers' },
-        { t: 'What’s new', d: 'Release notes', href: '#/whatsnew' },
-        { t: 'Contribute', d: 'Propose a component or report an issue', href: '#/contribute' }
+        { t: 'Designer setup', d: 'Figma library setup guide', href: '#/start/designers' },
+        { t: 'Developer guide', d: 'Install steps and component playground', href: '#/start/developers' },
+        { t: 'Explore SubZero', d: 'Foundations, components and accessibility', href: '#/whatsnew' },
+        { t: 'Component playground', d: 'Explore interactive component variants', href: '#/components/playground' }
       ]
     } }
   ]
@@ -126,7 +145,7 @@ SZ.INVOICES = [
       title: 'Inspector', eyebrow: 'X-RAY · SAME STRUCTURE AS THE SCREEN',
       idle: 'Move across the screen to see its structure. The lens reads the real elements: tokens, type styles and spacing.',
       idleTouch: 'Drag the lens across the screen. Tap a component for its details.',
-      cue: 'Drag to inspect', footer: 'Illustrative until mapped',
+      cue: 'Drag to inspect', footer: 'Component details · tokens · spacing',
       inspect: 'Inspect', inspectHelp: 'Arrow keys move between components. Esc exits.',
       viewCode: 'View code', listTitle: 'All inspectable components',
       rows: { comp: 'Component', variant: 'Variant', token: 'Tokens', type: 'Type style', state: 'State', a11y: 'Accessible name / state', code: 'Code' },
@@ -218,7 +237,7 @@ SZ.CONTENT = {
   tone: {
     n: '03', title: 'Tone explorer', lead: 'Tone changes with the moment and with the person. It also differs for a new and an existing user.',
     users: [['new', 'New user'], ['existing', 'Existing user']],
-    labels: { moments: 'Moments', emotion: 'Emotional range', tone: 'Tone', write: 'How to write', ex: 'Example', exNote: 'Illustrative', note: 'These patterns help product designers write for all users, not one specific group.' },
+    labels: { moments: 'Moments', emotion: 'Emotional range', tone: 'Tone', write: 'How to write', ex: 'Example', exNote: 'Content rule', note: 'These patterns help product designers write for all users, not one specific group.' },
     moments: [
       { id: 'onboarding', t: 'Onboarding',
         new: { emotion: 'Curious, cautious, confused, hopeful, overwhelmed', tone: 'Welcoming, simple, confidence-building', write: ['Short steps (1–2 lines)', 'Avoid jargon', 'Explain “why” for every detail you ask', 'Use verbs first (“Add PAN”)'], ex: 'Add your PAN to start. We use it to verify who you are.' },
@@ -331,15 +350,15 @@ SZ.CONTENT = {
     ]
   },
   skill: {
-    n: '06', title: 'Audit skill for the Figma agent', lead: 'These rules are not just a reading list. A skill built for the Figma agent checks designs against them, so designers spend less time on manual copy audits.',
-    steps: [['Rules live here', 'One shared set of content rules, written once.'], ['The skill reads your design', 'It runs in Figma and compares copy with the rules.'], ['Designers fix what it finds', 'Each finding names the rule behind it.']],
-    findingsTitle: 'What a finding looks like', findingsNote: 'Illustrative findings, written for this page.',
+    n: '06', title: 'Content review', lead: 'Use shared writing rules to review interface copy for clarity, consistency and local conventions.',
+    steps: [['Start with the rules', 'Use one shared set of content guidance.'], ['Review the interface copy', 'Check wording, numbers, dates and currency.'], ['Make the next step clear', 'Revise messages so people know what to do.']],
+    findingsTitle: 'Content rules in practice', findingsNote: 'Before-and-after examples based on the writing guidance.',
     findings: [['Proceed', 'Continue', 'Say this, not that'], ['Rs. 100000', '₹1,00,000', 'Currency and Indian commas'], ['program', 'programme', 'British spelling'], ['2:00 PM', '2:00 pm', 'Time format']],
     cta: 'Browse the rules it uses', ctaHref: '#c-words'
   },
   roadmap: {
-    n: '07', title: 'Roadmap', lead: 'Four phases, 23 topics. Here is where each one stands today.',
-    dates: 'Dates to be added.', onPage: 'On this page', soon: 'Coming soon on this page',
+    n: '07', title: 'Writing roadmap', lead: 'Explore content guidance across four phases and 23 topics.',
+    dates: '', onPage: 'Available on this page', soon: 'In the roadmap',
     statuses: { Delivered: 'done', Done: 'done', 'In progress': 'live', Paused: 'paused', 'Not started': 'idle' },
     phases: [
       { n: 'Phase 1', t: 'Base', topics: [['English language selection: British or Indian', 'Delivered', 1], ['UXW principles', 'Delivered', 1], ['Tone of voice', 'Delivered', 1], ['Punctuation', 'Done', 0], ['Abbreviations', 'Done', 0], ['Word lists', 'Done', 1], ['Date', 'Delivered', 1], ['Time', 'Delivered', 1], ['Months', 'Delivered', 1], ['Days of the week', 'Delivered', 1], ['Numerals', 'Done', 1]] },
@@ -349,17 +368,16 @@ SZ.CONTENT = {
     ]
   },
   notes: {
-    title: 'How we resolved open points',
-    lead: 'The source document disagrees with itself in a few places. This is what we chose, so you can challenge it.',
+    title: 'Writing conventions',
+    lead: 'Use these conventions to keep product language clear and consistent.',
     items: [
-      'Time: we use lowercase am and pm (11:00 am), as the date and time rules say. Some examples elsewhere use “PM”.',
-      'Dates: we use 5 October 2023 or 05/10/2023, with no comma after the day, and abbreviate only when space is tight.',
-      'e-KYC: the word-consistency rule says “e-KYC” and the abbreviation table says “eKYC”. We use “e-KYC”, like e-PAN.',
-      'Log in and logout: “log in” is the CTA verb and “logout” is the CTA noun. We changed our own earlier “Sign in” to “log in”.',
-      'Waiting screens: “Almost done…” became “Almost done”, because three dots are reserved for truncated text.',
-      'A table row that listed “Net income” with UPI spellings was a copy slip, so we left it out.',
-      'Phase numbering: the fourth roadmap table was labelled “Phase 3”. We call it Phase 4.',
-      '“Net banking” and the “open an account” wording are still marked as needing a decision in the source.'
+      'Use lowercase am and pm, for example 11:00 am.',
+      'Write dates as 5 October 2023. Use a numeric date only when space is tight.',
+      'Use e-KYC and e-PAN consistently.',
+      'Use “log in” as a verb and “logout” as a noun.',
+      'Use “Almost done” without an ellipsis on waiting screens.',
+      'Use the ₹ symbol and Indian number formatting.',
+      'Use sentence case and direct calls to action.'
     ]
   }
 };
@@ -406,25 +424,25 @@ SZ.PANELS = {
   }
 };
 
-/* ---------- AI chat card (home, AI readiness). Illustrative conversation, not a real product flow. ---------- */
+/* ---------- AI chat card (home, AI readiness). ---------- */
 SZ.AICHAT = {
-  label: 'Illustrative: an AI assistant guiding a personal loan application',
-  tag: 'Illustrative',
+label: 'AI-assisted personal loan flow',
+tag: 'AI assistant',
   badge: 'AI',
   steps: [
     { t: 'u', text: 'I would like to apply for a personal loan' },
     { t: 'think', text: 'Checking what you may be eligible for' },
-    { t: 'ai', title: 'Choose the right plan', body: 'Customers with similar profiles often choose 48–60 months for more comfortable monthly repayments.', chips: ['48 months', '60 months'] },
+    { t: 'ai', title: 'Compare repayment terms', body: 'Review the available term options and monthly repayment before you choose.', chips: ['48 months', '60 months'] },
     { t: 'u', text: '60 months' },
     { t: 'think', text: 'Preparing your offer' },
-    { t: 'ai', title: 'Your offer is ready', body: 'Review the amount and monthly repayment before you continue.', chips: ['Review offer'] }
+    { t: 'ai', title: 'Review your application', body: 'Check the details before you continue.', chips: ['Review details'] }
   ]
 };
-/* ---------- Get started page. Copy supplied by the team. Links marked placeholder need real URLs. ---------- */
+/* ---------- Get started page. ---------- */
 SZ.START = {
   title: 'Get started',
   h1: ['Start with', 'Subzero.'],
-  lead: 'A Figma library for designers. Storybook and install guides for web, Android and iOS. One system, whichever way you build.',
+  lead: 'Design-system guidance for Figma, install guides for web, Android and iOS, and an interactive component playground.',
   paths: [
     { id: 'designers', logo: 'figma', t: 'Designers', d: 'Figma library', href: '#/start/designers' },
     { id: 'web', logo: 'web', t: 'Web', d: 'React', href: '#/start/web' },
@@ -434,9 +452,9 @@ SZ.START = {
   designers: {
     k: 'For designers', t: 'Designer’s Toolkit',
     p: 'Subzero is a collection of UI components, foundations and standards that help teams create exceptional product experiences. Explore how our design guidelines and Figma tools can elevate Axis Bank customers’ journeys.',
-    card: { logo: 'figma', t: 'Design Library in Figma', d: 'Explore our design system library and start designing today.', cta: 'Open in Figma', link: 'figmaCommunity' },
+    card: { logo: 'figma', t: 'Figma design-system guide', d: 'Use the SubZero foundations and component guidance in your Figma workflow.', cta: 'View design guidance', link: 'figmaCommunity' },
     inside: [
-      { t: 'Components', d: 'Every building block, with status', href: '#/components' },
+      { t: 'Components', d: 'Browse components and variants', href: '#/components' },
       { t: 'Foundations', d: 'Tokens for colour, type, space and depth', href: '#/foundations' },
       { t: 'Standards', d: 'Accessibility and content guidelines', href: '#/accessibility' }
     ]
@@ -444,12 +462,12 @@ SZ.START = {
   developers: {
     k: 'For developers', t: 'Developer’s Toolkit',
     p: 'Subzero is a collection of guidelines and components shared by designers and developers, so Axis Bank customers get one seamless experience.',
-    card: { logo: 'storybook', t: 'Developers Library in Storybook', d: 'Browse our developers’ library and start building today.', cta: 'Open Storybook', link: 'storybook' },
+    card: { logo: 'storybook', t: 'Component playground', d: 'Explore interactive component variants and code examples.', cta: 'Open the playground', link: 'storybook' },
     setupT: 'How to set up and install Subzero',
     setupP: 'Everything you need to get up and running as a developer.',
-    releaseT: 'Release notes',
-    releaseP: 'The latest updates and enhancements to Subzero, and everything that changed.',
-    releaseCta: 'Read the release notes',
+    releaseT: 'Explore SubZero',
+    releaseP: 'Browse the foundations, components and accessibility guidance.',
+    releaseCta: 'Explore the design system',
     releaseHref: '#/whatsnew',
     platforms: [
       { id: 'web', logo: 'web', t: 'Web', h: 'Install Subzero for React', quick: { label: 'Default installation', code: 'npm install @am92/react-design-system' },

@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Subzero 2.0 · Hero (Karan&#39;s brief) (Copy)</title>
+<title>Subzero 2.0 - Axis Bank Design System</title>
 <link rel="preload" href="fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css?v=20261128z">
 <link rel="stylesheet" href="css/topnav.css?v=20261128z">
 <link rel="stylesheet" href="css/screen.css?v=20261128z">
-<link rel="stylesheet" href="css/hero.css?v=20261128z">
+<link rel="stylesheet" href="css/hero.css?v=20261130h">
 <link rel="stylesheet" href="css/studio.css?v=20261128z">
 <link rel="stylesheet" href="css/logo.css?v=20261128z">
 <link rel="stylesheet" href="css/phone.css?v=20261128z">
-<link rel="stylesheet" href="css/sections.css?v=20261128z">
-<link rel="stylesheet" href="css/pages.css?v=20261128z">
+<link rel="stylesheet" href="css/sections.css?v=20261130k">
+<link rel="stylesheet" href="css/pages.css?v=20261130k">
 <link rel="stylesheet" href="css/content.css?v=20261128z">
 <link rel="stylesheet" href="css/start.css?v=20261128z">
-<link rel="stylesheet" href="css/stage.css?v=20261128s">
+<link rel="stylesheet" href="css/dots.css?v=20261130b">
+<link rel="stylesheet" href="css/hero-fx.css?v=20261130a">
+<link rel="stylesheet" href="css/stage.css?v=20261130t">
 <script>/* theme before paint, same attributes the live site uses */
 document.documentElement.classList.add('js-pending');
 var __SZ_CAP=/[?&]capture\b/.test(location.search);
@@ -32,6 +34,15 @@ if(!__SZ_CAP){try{var t=localStorage.getItem('sz-theme');if(t==='dark'||t==='hig
 try{history.scrollRestoration='manual'}catch(e){}
 /* failsafe: if the hero script has not revealed the stage in 4s, show the static hero instead of an empty stage */
 setTimeout(function(){var r=document.documentElement;if(r.classList.contains('js-pending')){r.classList.remove('js-pending');r.classList.add('hero-static')}},4000);</script>
+<style>html:not(.h2) #hero2{display:none}</style>
+<script>/* Hero 2 flag (?hero=2). Without it nothing below runs and the page is exactly Hero 1. */
+var __SZ_H2=/[?&]hero=2\b/.test(location.search);
+if(__SZ_H2){
+  document.documentElement.classList.add('h2');
+  var __hs=document.createElement('style');__hs.textContent='html.h2 #hero,html.h2 #cardsFlow{display:none}';document.head.appendChild(__hs);
+  var __hl=document.createElement('link');__hl.rel='stylesheet';__hl.href='css/hero2.css?v=20261129d';document.head.appendChild(__hl);
+}
+</script>
 </head>
 <body>
 <!-- Premium responsive navigation -->
@@ -67,6 +78,27 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('js
   </defs></svg>
   <div class="sz-page on" id="pageHome" data-page="home">
   <span id="top" class="anchor-top"></span>
+  <section class="hero2" id="hero2" aria-labelledby="h2Title">
+    <div class="h2-stage" id="h2Stage">
+      <div class="h2-world" id="h2World" aria-hidden="true"><div class="h2-rec" id="h2Rec"><div class="h2-wall" id="h2Wall" role="img" aria-label=""></div></div></div>
+      <div class="h2-veil" aria-hidden="true"></div>
+      <div class="h2-code" id="h2Code" aria-hidden="true"></div>
+      <div class="h2-mark" id="h2Mark" aria-hidden="true"></div>
+      <div class="h2-final">
+        <div class="h2-copy">
+          <div class="eyebrow">SUBZERO <i>·</i> AXIS BANK DESIGN SYSTEM</div>
+          <h1 id="h2Title"><span>Change it once.</span><span>It changes everywhere.</span></h1>
+          <p class="h2-sub h2-late">Tokens, components and guidelines, defined once and applied across every Axis Bank product.</p>
+          <div class="ctas h2-late">
+            <a class="btn pri" href="#/start"><span>Get started</span><i data-ic="arrow-right-line"></i></a>
+            <a class="btn sec" href="#/components">Explore components</a>
+          </div>
+          <button class="h2-switch h2-late" id="h2Switch" type="button"><span class="h2-switch__dot" aria-hidden="true"></span><span>Switch theme</span></button>
+        </div>
+      </div>
+      <button class="cue h2-cue" id="h2Cue" type="button" aria-label="Skip to the end of the intro"><span>Scroll</span><span class="arr" aria-hidden="true" data-ic="arrow-down-line"></span></button>
+    </div>
+  </section>
   <section class="hero" id="hero" aria-labelledby="heroTitle">
     <div class="stage" id="stage">
       <div class="stage-grid" id="stageGrid" aria-hidden="true"></div>
@@ -107,7 +139,7 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('js
   </section>
   <div class="cards cards-flow" id="cardsFlow"></div>
   <div class="sz-sections">
-    <section class="mq" id="mqSec" aria-label="SubZero in numbers">
+    <section class="mq" id="mqSec" aria-label="SubZero capabilities">
       <svg class="mq-svg" id="mqSvg" viewBox="0 0 1440 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <path id="mqPath" d="" />
@@ -115,7 +147,7 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('js
         <use href="#mqPath" class="mq-guide" />
         <text class="mq-txt" dominant-baseline="central"><textPath id="mq" href="#mqPath" startOffset="0"></textPath></text>
       </svg>
-      <span class="sr-only">64 Components · 24 Live products · 82% Production UI · 96% WCAG 2.1 AA · 35% Faster handoff · 98% Test coverage · 3 Themes</span>
+      <span class="sr-only">64 components · 3 themes · 3 text sizes · 48 pixel minimum recommended touch target</span>
     </section>
 
     <section class="fnd" id="fnd"><div class="pin"><div class="ftrack" id="ftrack">
@@ -124,42 +156,42 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('js
       <article class="fc"><div class="md"><video muted loop playsinline preload="metadata" poster="v/type.jpg" src="v/type.mp4" aria-label="Lato weights and the type scale drawing in"></video></div><div class="bd"><span class="n">02</span><h3>Typography</h3><p>One family, Lato, with line heights of 1.1x, 1.3x and 1.5x.</p><a class="go" href="#/foundations/type">Explore type<svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a></div></article>
       <article class="fc"><div class="md"><div class="live"><div class="elv" id="elv"><b>Card</b><small id="elvn">$sz-elevation-arctic</small></div></div><div class="mini" id="elvb"><button aria-pressed="true" data-dp="1" data-n="arctic">arctic 1</button><button aria-pressed="false" data-dp="3" data-n="rapidfreeze">rapidfreeze 3</button><button aria-pressed="false" data-dp="9" data-n="icebite">icebite 9</button></div></div><div class="bd"><span class="n">03</span><h3>Elevation</h3><p>Depth from 0 to 24dp. Higher things sit closer to you.</p><a class="go" href="#/foundations/elevation">Explore elevation<svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a></div></article>
       <article class="fc"><div class="md" style="background:#F9F6EB"><div class="rlab" id="rlab">glacial · 8px</div><div class="live"><div class="rshape" id="rshape"></div></div><input type="range" class="rr" id="rr" min="0" max="10" value="4" aria-label="Radius token"></div><div class="bd"><span class="n">04</span><h3>Radius</h3><p>Corners follow the same temperature names, from zero to pill.</p><a class="go" href="#/foundations/radius">Explore radius<svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a></div></article>
-      <article class="fc"><div class="md"><video muted loop playsinline preload="metadata" poster="v/components.jpg" src="v/components.mp4" aria-label="A send money screen assembling from components"></video></div><div class="bd"><span class="n">05</span><h3>Components</h3><p>64 production-ready building blocks, from app bars to amount inputs, in Figma and code.</p><a class="go" href="#/components">Browse components<svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a></div></article>
-      <article class="fc"><div class="md" style="background:#EBF9F8"><div class="live"><div class="a11y" id="a11y"><p>Your payment of ₹2,500 is due on 5 Dec.</p><button class="ab" tabindex="-1">Pay now</button></div></div><div class="mini" id="a11yb"><button aria-pressed="true" data-s="1">Aa</button><button aria-pressed="false" data-s="1.15">Aa+</button><button aria-pressed="false" data-s="1.3">Aa++</button><button aria-pressed="false" data-hc="1">High contrast</button></div></div><div class="bd"><span class="n">06</span><h3>Accessibility</h3><p>Three text sizes and a high contrast mode, built into every component.</p><a class="go" href="#/accessibility">Explore accessibility<svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a></div></article>
+      <article class="fc"><div class="md"><video muted loop playsinline preload="metadata" poster="v/components.jpg" src="v/components.mp4" aria-label="A send money screen assembling from components"></video></div><div class="bd"><span class="n">05</span><h3>Components</h3><p>64 components, from app bars to amount inputs, for consistent product experiences.</p><a class="go" href="#/components">Browse components<svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a></div></article>
+      <article class="fc"><div class="md" style="background:#EBF9F8"><div class="live"><div class="a11y" id="a11y"><p>Your payment of ₹2,500 is due on 5 Dec.</p><button class="ab" tabindex="-1">Pay now</button></div></div><div class="mini" id="a11yb"><button aria-pressed="true" data-s="1">Aa</button><button aria-pressed="false" data-s="1.15">Aa+</button><button aria-pressed="false" data-s="1.3">Aa++</button><button aria-pressed="false" data-hc="1">High contrast</button></div></div><div class="bd"><span class="n">06</span><h3>Accessibility</h3><p>Preview three text sizes and a high-contrast theme.</p><a class="go" href="#/accessibility">Explore accessibility<svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a></div></article>
     </div></div></section>
 
     <section class="cont" id="write"><div class="wrap">
-      <div data-rv><div class="k">Content design</div><h2 class="h">Write it the SubZero way.</h2><p class="lead" style="margin-top:20px">Clear, simple and kind, in every product. Real moments, rewritten by the rules.</p><p style="margin-top:24px"><a class="btn hb" href="#/content" style="text-decoration:none">Explore content design<svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a></p></div>
+      <div data-rv><div class="k">Content design</div><h2 class="h">Write it the SubZero way.</h2><p class="lead" style="margin-top:20px">Clear, simple and kind, shaped by shared content rules.</p><p style="margin-top:24px"><a class="btn hb" href="#/content" style="text-decoration:none">Explore content design<svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a></p></div>
       <div class="cbox" data-rv>
         <div class="ctabs" id="ctabs" role="tablist" aria-label="Writing moments"></div>
         <div><div class="cl"><span class="b1"></span>Before</div><div class="cbad" id="cbad"></div></div>
         <div><div class="cl"><span class="b2"></span>After</div><div class="cgood" id="cgood" aria-live="polite"><span class="cur"></span></div></div>
-        <div class="rules" id="rules"><small class="cnote">Illustrative examples, written to the content rules.</small></div>
+        <div class="rules" id="rules"><small class="cnote">Content rules in action.</small></div>
       </div>
     </div></section>
 
     <section class="ai" id="ai"><div class="wrap">
-      <div class="aih" data-rv><div><div class="k">AI readiness</div><h2 class="h">We build SubZero<br>to be AI-ready.</h2></div><p class="lead">Built so AI tools understand SubZero as well as people do. Here is what that already looks like.</p></div>
+      <div class="aih" data-rv><div><div class="k">AI readiness</div><h2 class="h">We build SubZero<br>to be AI-ready.</h2></div><p class="lead">Organize components, tokens and content guidance for AI-assisted workflows.</p></div>
       <div class="aig" data-rv>
         <article class="aic" data-ai="cc">
           <div class="aiv vcc"><span class="p1"><svg class="i"><use href="#i-layers"/></svg>Figma · Button</span><span class="lnk"><i></i></span><span class="p2 mono">&lt;Button /&gt;</span></div>
-          <span class="no">01</span><h3>Code Connect</h3><p>Figma components linked to real code.</p>
-          <button class="aibtn" data-ai="cc">See the impact<svg class="i"><use href="#i-arrow"/></svg></button>
+          <span class="no">01</span><h3>Component references</h3><p>Shared names, variants and tokens support clear design-to-development handoffs.</p>
+          <button class="aibtn" data-ai="cc">Explore details<svg class="i"><use href="#i-arrow"/></svg></button>
         </article>
         <article class="aic" data-ai="mcp">
-          <div class="aiv vmcp mono"><span class="t1"><b>$</b> claude mcp add subzero</span><span class="t2">✓ 64 components · tokens · content rules</span></div>
-          <span class="no">02</span><h3>MCP integrations</h3><p>For design (Figma) and dev (IDE).</p>
-          <button class="aibtn" data-ai="mcp">See the impact<svg class="i"><use href="#i-arrow"/></svg></button>
+          <div class="aiv vmcp mono"><span class="t1"><b>›</b> components · tokens · content</span><span class="t2">Structured design-system guidance</span></div>
+          <span class="no">02</span><h3>AI-ready foundations</h3><p>Clear system guidance for AI-assisted design and development.</p>
+          <button class="aibtn" data-ai="mcp">Explore details<svg class="i"><use href="#i-arrow"/></svg></button>
         </article>
         <article class="aic" data-ai="aic">
           <div class="aiv vaic" id="aiChat" role="img"></div>
-          <span class="no">03</span><h3>AI components</h3><p>Chat, AI label, suggestions.</p>
-          <button class="aibtn" data-ai="aic">See the impact<svg class="i"><use href="#i-arrow"/></svg></button>
+          <span class="no">03</span><h3>AI experience patterns</h3><p>Clear labels, helpful suggestions and user control.</p>
+          <button class="aibtn" data-ai="aic">Explore details<svg class="i"><use href="#i-arrow"/></svg></button>
         </article>
         <article class="aic" data-ai="lint">
           <div class="aiv vlint"><span class="tx"><u>Kindly</u> enter your <u>VPA</u></span><span class="fx">Enter your UPI ID</span></div>
-          <span class="no">04</span><h3>Content audit skill</h3><p>A Figma agent skill that checks copy against the content rules.</p>
-          <button class="aibtn" data-ai="lint">See the impact<svg class="i"><use href="#i-arrow"/></svg></button>
+          <span class="no">04</span><h3>Content design rules</h3><p>Shared guidance for clear, consistent product copy.</p>
+          <button class="aibtn" data-ai="lint">Explore details<svg class="i"><use href="#i-arrow"/></svg></button>
         </article>
       </div>
     </div></section>
@@ -168,38 +200,37 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('js
       <div class="aiscrim" data-aiclose></div>
       <aside class="aip" role="dialog" aria-modal="true" aria-labelledby="aipt">
         <span class="aigrab" aria-hidden="true"></span>
-        <header class="aiph"><div><span class="k" id="aipk" style="margin:0">Impact</span><h3 id="aipt">Code Connect</h3></div><button class="aix" data-aiclose aria-label="Close guide"><svg class="i"><use href="#i-close"/></svg></button></header>
+        <header class="aiph"><div><span class="k" id="aipk" style="margin:0">Overview</span><h3 id="aipt">Component references</h3></div><button class="aix" data-aiclose aria-label="Close guide"><svg class="i"><use href="#i-close"/></svg></button></header>
         <div class="aipb" id="aipb"></div>
-        <footer class="aipf"><button class="btn bp" id="aidoc">Read the full documentation<svg class="i"><use href="#i-arrow"/></svg></button><span class="aipn" id="aipn"></span></footer>
+        <footer class="aipf"><button class="btn bp" id="aidoc">Browse components<svg class="i"><use href="#i-arrow"/></svg></button></footer>
       </aside>
     </div>
 
     <section class="who" id="who"><div class="wrap">
-      <div data-rv><div class="k">Our impact</div><h2 class="h">The difference SubZero makes.</h2><p class="lead" style="margin-top:20px">What Subzero means for designers, developers, customers and Axis Bank.</p></div>
+      <div data-rv><div class="k">One system, every role</div><h2 class="h">A shared foundation for better experiences.</h2><p class="lead" style="margin-top:20px">Explore the components, tokens and guidance that support designers, developers and product teams.</p></div>
       <div class="racc" id="racc" data-rv>
-        <div class="role r1 on" tabindex="0"><span class="bg">D</span><span class="no">01</span><h3>For designers</h3><div class="more"><p>Designers stop rebuilding buttons and spend the time on the problem.</p>
-          <div class="imp"><div><b data-n="3" data-s="×">3×</b><span>faster to design a new screen</span></div><div><b data-n="64">64</b><span>ready components in Figma</span></div><div><b data-n="70" data-s="%">70%</b><span>less time on redlines and specs</span></div></div>
-          <div class="ll"><a href="#" data-link="figmaCommunity">Enable the Figma library<svg class="i"><use href="#i-arrow"/></svg></a><a href="#/components">Browse components<svg class="i"><use href="#i-arrow"/></svg></a></div></div></div>
-        <div class="role r2" tabindex="0"><span class="bg">{}</span><span class="no">02</span><h3>For developers</h3><div class="more"><p>Code that matches Figma line for line, tested before it ships.</p>
-          <div class="imp"><div><b data-n="35" data-s="%">35%</b><span>faster design-to-dev handoff</span></div><div><b data-n="45" data-s="%">45%</b><span>fewer UI regression bugs</span></div><div><b data-n="98" data-s="%">98%</b><span>automated test coverage</span></div></div>
+        <div class="role r1 on" tabindex="0"><span class="bg">D</span><span class="no">01</span><h3>For designers</h3><div class="more"><p>Explore shared components, tokens and guidance for product design.</p>
+          <div class="imp"><div><b>64</b><span>components in the SubZero library</span></div><div><b>6</b><span>foundations: colour, type, spacing, radius, border and elevation</span></div><div><b>20</b><span>spacing steps on one shared scale</span></div></div>
+          <div class="ll"><a href="#" data-link="figmaCommunity">View Figma setup guide<svg class="i"><use href="#i-arrow"/></svg></a><a href="#/components">Browse components<svg class="i"><use href="#i-arrow"/></svg></a></div></div></div>
+        <div class="role r2" tabindex="0"><span class="bg">{}</span><span class="no">02</span><h3>For developers</h3><div class="more"><p>Use shared component guidance and tokens as you build.</p>
+          <div class="imp"><div><b>40</b><span>documented components to browse</span></div><div><b>2</b><span>code views in the playground: React and tokens</span></div><div><b>6</b><span>foundations of shared design tokens</span></div></div>
           <div class="ll"><a href="#/components/playground">Try the component playground<svg class="i"><use href="#i-arrow"/></svg></a><a href="#/foundations">Browse tokens<svg class="i"><use href="#i-arrow"/></svg></a></div></div></div>
-        <div class="role r3" tabindex="0"><span class="bg">Aa</span><span class="no">03</span><h3>For customers</h3><div class="more"><p>One familiar, accessible experience in every Axis Bank app they open.</p>
-          <div class="imp"><div><b data-n="96" data-s="%">96%</b><span>components meet WCAG 2.1 AA</span></div><div><b data-n="24">24</b><span>products that look and work alike</span></div><div><b data-n="30" data-s="%">30%</b><span>fewer drop-offs in payment flows</span></div></div>
-          <div class="ll"><a href="#/accessibility">See accessibility coverage<svg class="i"><use href="#i-arrow"/></svg></a><a href="#/accessibility/research">Read the research<svg class="i"><use href="#i-arrow"/></svg></a></div></div></div>
-        <div class="role r4" tabindex="0"><span class="bg">₹</span><span class="no">04</span><h3>For Axis Bank</h3><div class="more"><p>Fewer rebuilds, faster launches and one brand in every product.</p>
-          <div class="imp"><div><b data-n="4.2" data-p="₹" data-s=" Cr">₹4.2 Cr</b><span>design and dev effort saved a year</span></div><div><b data-n="2" data-s="×">2×</b><span>faster feature launches</span></div><div><b data-n="82" data-s="%">82%</b><span>of production UI on SubZero</span></div></div>
+        <div class="role r3" tabindex="0"><span class="bg">Aa</span><span class="no">03</span><h3>For customers</h3><div class="more"><p>Use clear, consistent patterns across digital journeys.</p>
+          <div class="imp"><div><b>3 themes</b><span>light, dark and high contrast</span></div><div><b>3 text sizes</b><span>adjust the preview for readability</span></div><div><b>48px</b><span>minimum recommended touch target</span></div></div>
+          <div class="ll"><a href="#/accessibility">Explore accessibility features<svg class="i"><use href="#i-arrow"/></svg></a><a href="#/accessibility/guidelines">View accessibility guidelines<svg class="i"><use href="#i-arrow"/></svg></a></div></div></div>
+        <div class="role r4" tabindex="0"><span class="bg">₹</span><span class="no">04</span><h3>For Axis Bank</h3><div class="more"><p>Build product experiences on shared foundations and standards.</p>
+          <div class="imp"><div><b>64</b><span>reusable components for every product</span></div><div><b>6</b><span>shared foundations behind every screen</span></div><div><b>7</b><span>content guides for clear, consistent copy</span></div></div>
           <div class="ll"><a href="#/foundations">Explore the foundations<svg class="i"><use href="#i-arrow"/></svg></a><a href="#/whatsnew">Read release notes<svg class="i"><use href="#i-arrow"/></svg></a></div></div></div>
       </div>
-      <p class="fnote" style="margin-top:16px">Impact numbers are sample data until the real figures are in.</p>
     </div></section>
 
     <section class="news" id="news"><div class="wrap"><div class="ng">
-      <div class="rel" data-rv><div class="k" style="margin-bottom:8px">What's new</div>
-        <a href="#/foundations"><span class="v">2.0</span><div><b>New foundations and themes</b><small>Sample date · 14 Nov 2026</small></div><svg class="i"><use href="#i-arrow"/></svg></a>
-        <a href="#/components/inputs"><span class="v">1.9</span><div><b>Amount input and OTP patterns</b><small>Sample date · 20 Oct 2026</small></div><svg class="i"><use href="#i-arrow"/></svg></a>
-        <a href="#/accessibility/themes"><span class="v">1.8</span><div><b>High contrast mode for all buttons</b><small>Sample date · 18 Sep 2026</small></div><svg class="i"><use href="#i-arrow"/></svg></a>
+      <div class="rel" data-rv><div class="k" style="margin-bottom:8px">Explore SubZero</div>
+        <a href="#/foundations"><span class="v">01</span><div><b>Foundations and themes</b></div><svg class="i"><use href="#i-arrow"/></svg></a>
+        <a href="#/components/inputs"><span class="v">02</span><div><b>Components and patterns</b></div><svg class="i"><use href="#i-arrow"/></svg></a>
+        <a href="#/accessibility/themes"><span class="v">03</span><div><b>Accessibility features</b></div><svg class="i"><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="ctb" data-rv><svg class="big" style="fill:#fff"><use href="#mk"/></svg><div class="k" style="color:#fff">Contribute</div><h3>Built something twice? Break the ice.</h3><p>Propose a component or report an issue. Good ideas from one pod become everyone's.</p><div class="ctas" style="margin-top:auto;position:relative"><button class="btn w" data-toast="The proposal form would open here">Propose a component</button><button class="btn o" data-toast="The issue form would open here">Report an issue</button></div></div>
+      <div class="ctb" data-rv><svg class="big" style="fill:#fff"><use href="#mk"/></svg><div class="k" style="color:#fff">Explore</div><h3>Start with the building blocks.</h3><p>Browse the component library or explore the foundations behind the system.</p><div class="ctas" style="margin-top:auto;position:relative"><a class="btn w" href="#/components">Browse components</a><a class="btn o" href="#/foundations">Explore foundations</a></div></div>
     </div></div></section>
   </div>
   </div>
@@ -264,7 +295,6 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('js
 
       <section class="fs alt" id="f-border"><div class="wrap fsg">
         <div class="fsl" data-rv><span class="n">05</span><h2>Lines that say where you are.</h2><p>Thin strokes separate. Thicker ones select and focus.</p>
-          <p class="fnote">Border token names are placeholders until we match them to the V.2.0 file.</p>
         </div>
         <div class="fsr" data-rv><div class="btiles" id="btiles"></div></div>
       </div></section>
@@ -280,7 +310,7 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('js
         <div class="crumb"><a href="#/">Home</a><span>/</span><b>Components</b></div>
         <div class="phg">
           <div><div class="k">Components</div><h1 class="ph1">Every building block.<br>One source.</h1></div>
-          <p class="lead">From app bars to amount inputs. Every component is built from the same tokens, so what you place in Figma is what ships in code.</p>
+          <p class="lead">SubZero includes 64 components. Explore the 40 entries documented here, from app bars to amount inputs.</p>
         </div>
       </div></header>
       <div class="subnav" id="csub"><div class="wrap"><div class="sni cflt" id="cflt" role="group" aria-label="Filter components">
@@ -290,7 +320,6 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('js
       <section class="cgrid-s"><div class="wrap">
         <div class="cgrid" id="cgrid"></div>
         <div class="cnone" id="cnone">No component matches that. Try "button" or "input".</div>
-        <p class="fnote" style="margin-top:20px">Status labels are sample data for this concept.</p>
       </div></section>
       <section class="pg" id="play"><div class="wrap">
         <div class="pgh" data-rv><div><div class="k">Playground · Button</div><h2 class="h">Design it. Ship the<br>same thing.</h2></div><p class="lead">The component and its code change together, because both come from the same tokens.</p></div>
@@ -307,7 +336,7 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('js
           <div class="code">
             <div class="ctabs"><button aria-pressed="true" data-c="react">React</button><button aria-pressed="false" data-c="tokens">Tokens</button><button class="cp" id="ccp"><svg class="i" style="width:15px;height:15px"><use href="#i-copy"/></svg>Copy</button></div>
             <pre id="code" aria-live="polite"></pre>
-            <div class="cnote">Package and prop names are placeholders for this concept.</div>
+            <div class="cnote">Copy the component example or token values for your selected properties.</div>
           </div>
         </div>
       </div></section>
@@ -318,19 +347,17 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('js
         <div class="crumb"><a href="#/">Home</a><span>/</span><b>Accessibility</b></div>
         <div class="phg">
           <div><div class="k">Accessibility</div><h1 class="ph1">Built for<br>every reader.</h1></div>
-          <p class="lead">Every SubZero component is checked for contrast, labels, keyboard use, touch size and text scaling before it ships. Here is where we stand.</p>
+          <p class="lead">Explore accessibility guidance for contrast, labels, keyboard use, touch targets and text scaling.</p>
         </div>
-        <div class="pstats" id="astats"><div><b data-count="96" data-suf="%">0</b><span>Components at WCAG 2.1 AA</span></div><div><b data-count="3">0</b><span>Themes, incl. high contrast</span></div><div><b data-count="3">0</b><span>Text sizes</span></div><div><b data-count="48" data-suf="px">0</b><span>Minimum touch target</span></div></div>
-        <p class="fnote" style="margin-top:14px">Percentages on this page are sample numbers until the audit data is in.</p>
+        <div class="pstats" id="astats"><div><b data-count="64">0</b><span>Components in the library</span></div><div><b data-count="3">0</b><span>Available themes</span></div><div><b data-count="3">0</b><span>Text sizes</span></div><div><b data-count="48" data-suf="px">0</b><span>Minimum recommended touch target</span></div></div>
       </div></header>
       <div class="subnav" id="asub"><div class="wrap"><div class="sni">
-        <a href="#/accessibility/coverage" data-s="a-coverage">Coverage</a><a href="#/accessibility/themes" data-s="lab">Themes and languages</a><a href="#/accessibility/research" data-s="a-research">Research</a><a href="#/accessibility/guidelines" data-s="a-guide">Guidelines</a>
+        <a href="#/accessibility/coverage" data-s="a-coverage">Practices</a><a href="#/accessibility/themes" data-s="lab">Themes and languages</a><a href="#/accessibility/research" data-s="a-research">Patterns</a><a href="#/accessibility/guidelines" data-s="a-guide">Guidelines</a>
       </div></div></div>
 
       <section class="fs" id="a-coverage"><div class="wrap">
-        <div class="ahd" data-rv><div><span class="n">01</span><h2>Coverage</h2></div><p>Five checks, run on every component family.</p></div>
-        <div class="cov" data-rv id="cov"></div>
-        <div class="covk" data-rv><span><i style="background:var(--pos)"></i>95% and up</span><span><i style="background:#E8A200"></i>85 to 94%</span><span><i style="background:#D84008"></i>Below 85%</span></div>
+        <div class="ahd" data-rv><div><span class="n">01</span><h2>Accessibility practices</h2></div><p>Guidelines for designing and implementing accessible components.</p></div>
+        <div class="gdg" data-rv id="cov"></div>
       </div></section>
 
       <section class="lab" id="lab"><div class="wrap">
@@ -344,9 +371,9 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('js
             <div><label>Language</label><div class="seg sm" data-g="lg"><span class="ind"></span><button aria-pressed="true" data-v="en">English</button><button aria-pressed="false" data-v="hi">हिन्दी</button><button aria-pressed="false" data-v="gu">ગુજરાતી</button></div></div>
           </div>
           <div class="cr"><div><span>Text on background</span><b id="c1">0</b></div><div><span>Button label on button</span><b id="c2">0</b></div></div>
-          <p style="font-size:13px;color:var(--ink3);margin-top:16px">Hindi and Gujarati strings are sample translations.</p>
+          <p style="font-size:13px;color:var(--ink3);margin-top:16px">Preview the interface in English, Hindi or Gujarati.</p>
         </div>
-        <div class="phw" data-rv><div class="ph" id="ph">
+        <div class="phw" data-rv><div class="pdev" id="pdev" data-light role="img" aria-label="Send money screen preview"><div class="bezel"><i class="key key--pwr"></i><i class="key key--vol"></i></div><div class="screen"><div class="ph" id="ph">
           <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
           <div class="ab"><svg class="i" style="width:24px;height:24px"><use href="#i-back"/></svg><span data-t="title"></span></div>
           <div class="py"><div class="av">R</div><div><b data-t="name"></b><span data-t="acct"></span></div></div>
@@ -356,15 +383,16 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('js
           <div class="chs"><span>₹500</span><span>₹1,000</span><span>₹5,000</span></div>
           <div class="fv"><span data-t="fav"></span><span class="sw"></span></div>
           <div class="cta" data-t="cta"></div>
-        </div></div>
+          <div class="sys" aria-hidden="true"><i class="sys__cam"></i><i class="sys__handle"></i></div>
+        </div><div class="screen-sheen"></div></div></div></div>
       </div></section>
 
       <section class="fs" id="a-research"><div class="wrap">
-        <div class="ahd" data-rv><div><span class="n">03</span><h2>Research</h2></div><p>What we learn from people using our screens, and what we changed because of it.</p></div>
+        <div class="ahd" data-rv><div><span class="n">03</span><h2>Accessibility patterns</h2></div><p>Practical patterns for creating accessible experiences.</p></div>
         <div class="rsg" data-rv>
-          <article class="rsc"><span class="tg2">Sample study</span><h3>Text size in the payments flow</h3><dl><dt>Method</dt><dd>Moderated sessions with low-vision users</dd><dt>Finding</dt><dd>At Aa++, long labels pushed the amount field off screen.</dd><dt>Change</dt><dd>Inputs now wrap labels and keep the amount visible.</dd></dl><a href="#" data-toast="Opening research report">Read the study<svg class="i"><use href="#i-arrow"/></svg></a></article>
-          <article class="rsc"><span class="tg2">Sample study</span><h3>Screen readers on OTP entry</h3><dl><dt>Method</dt><dd>TalkBack and VoiceOver audit</dd><dt>Finding</dt><dd>Each OTP box was read as "edit text" with no position.</dd><dt>Change</dt><dd>Boxes now announce "digit 2 of 6".</dd></dl><a href="#" data-toast="Opening research report">Read the study<svg class="i"><use href="#i-arrow"/></svg></a></article>
-          <article class="rsc"><span class="tg2">Sample study</span><h3>Reading in Hindi and Gujarati</h3><dl><dt>Method</dt><dd>Comprehension test across three languages</dd><dt>Finding</dt><dd>Translated buttons ran up to 40% longer than English.</dd><dt>Change</dt><dd>Buttons grow to fit, never truncate.</dd></dl><a href="#" data-toast="Opening research report">Read the study<svg class="i"><use href="#i-arrow"/></svg></a></article>
+          <article class="rsc"><span class="tg2">Text scaling</span><h3>Let content reflow</h3><dl><dt>Do</dt><dd>Keep labels and values visible at larger text sizes.</dd><dt>Check</dt><dd>Allow content to wrap instead of truncating.</dd></dl></article>
+          <article class="rsc"><span class="tg2">Screen readers</span><h3>Name controls clearly</h3><dl><dt>Do</dt><dd>Give each control a clear, descriptive accessible name.</dd><dt>Check</dt><dd>For grouped inputs, communicate position and total count.</dd></dl></article>
+          <article class="rsc"><span class="tg2">Languages</span><h3>Make room for translation</h3><dl><dt>Do</dt><dd>Allow translated labels to wrap and controls to grow.</dd><dt>Check</dt><dd>Keep text readable without clipping or truncation.</dd></dl></article>
         </div>
       </div></section>
 
@@ -440,28 +468,32 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('js
     <footer><div class="wrap">
       <div class="fl"><div><a class="lk" href="#/" style="padding:0"><svg width="26" height="26" style="fill:#ED1164"><use href="#mk"/></svg><svg class="wm" viewBox="0 0 136 23" width="94" height="16"><use href="#wm" width="136" height="23"/></svg></a><p style="color:var(--ink3);margin-top:16px;line-height:1.5;max-width:320px">The design system behind Axis Bank's digital products.</p></div>
       <div><h5>Foundations</h5><a href="#/foundations/colour">Colour</a><a href="#/foundations/type">Typography</a><a href="#/foundations/spacing">Spacing</a><a href="#/foundations/radius">Corner radius</a><a href="#/foundations/elevation">Elevation</a></div>
-      <div><h5>Build</h5><a href="#/components">Components</a><a href="#/accessibility">Accessibility</a><a href="#/content">Content design</a><a href="#" data-toast="Patterns are coming">Patterns</a></div>
-      <div><h5>Help</h5><a href="#/start">Get started</a><a href="#/home/ai">AI readiness</a><a href="#/whatsnew">What's new</a><a href="#/contribute">Contribute</a></div></div>
+      <div><h5>Build</h5>      <a href="#/components">Components</a><a href="#/accessibility">Accessibility</a><a href="#/content">Content design</a><a href="#/components/playground">Playground</a></div>
+      <div><h5>Help</h5><a href="#/start">Get started</a><a href="#/home/ai">AI readiness</a><a href="#/whatsnew">Explore SubZero</a><a href="#/content">Content guidance</a></div></div>
       <svg class="bigwm" id="bigwm" viewBox="59 11 136 26" aria-label="SubZero"><path d="M73.647 18.298C73.5004 18.529 73.3441 18.7023 73.178 18.8178C73.0217 18.9333 72.8165 18.9911 72.5625 18.9911C72.3378 18.9911 72.0935 18.9237 71.8297 18.7889C71.5757 18.6446 71.2826 18.4857 70.9504 18.3125C70.6279 18.1392 70.2567 17.9852 69.8365 17.8504C69.4164 17.706 68.9377 17.6338 68.4003 17.6338C67.4721 17.6338 66.7784 17.8311 66.3192 18.2258C65.8698 18.6109 65.6451 19.1355 65.6451 19.7997C65.6451 20.2233 65.7818 20.5746 66.0554 20.8538C66.329 21.1329 66.6856 21.3736 67.1253 21.5757C67.5747 21.7779 68.0828 21.9656 68.6494 22.1389C69.2259 22.3025 69.8121 22.4902 70.4081 22.702C71.0041 22.9041 71.5854 23.1448 72.1521 23.424C72.7286 23.7031 73.2366 24.0593 73.6763 24.4925C74.1257 24.9256 74.4872 25.4551 74.7608 26.0808C75.0344 26.6968 75.1712 27.4429 75.1712 28.3189C75.1712 29.2911 75.0002 30.2008 74.6582 31.0479C74.3163 31.895 73.818 32.6362 73.1634 33.2715C72.5185 33.8972 71.7173 34.393 70.7598 34.7588C69.8121 35.1149 68.7325 35.293 67.521 35.293C66.8566 35.293 66.1775 35.2256 65.4838 35.0909C64.7999 34.9561 64.1355 34.7684 63.4907 34.5277C62.8459 34.2775 62.2401 33.9839 61.6734 33.6469C61.1067 33.31 60.6133 32.9346 60.1932 32.5207L61.6588 30.2393C61.776 30.0756 61.9274 29.9409 62.1131 29.835C62.3085 29.7195 62.5185 29.6617 62.7433 29.6617C63.0364 29.6617 63.3295 29.7532 63.6226 29.9361C63.9255 30.119 64.2626 30.3211 64.6338 30.5425C65.0149 30.7639 65.4497 30.9661 65.9382 31.149C66.4267 31.3319 67.0031 31.4233 67.6675 31.4233C68.5664 31.4233 69.265 31.2308 69.7633 30.8457C70.2616 30.4511 70.5107 29.8302 70.5107 28.9831C70.5107 28.4921 70.3739 28.0926 70.1003 27.7846C69.8268 27.4766 69.4653 27.2215 69.0158 27.0193C68.5762 26.8172 68.073 26.6391 67.5063 26.4851C66.9396 26.3311 66.3583 26.1626 65.7623 25.9797C65.1663 25.7872 64.585 25.5561 64.0183 25.2866C63.4516 25.0075 62.9436 24.6465 62.4941 24.2037C62.0545 23.7512 61.6978 23.1929 61.4243 22.5287C61.1507 21.8549 61.0139 21.027 61.0139 20.0452C61.0139 19.2558 61.1751 18.4857 61.4975 17.7349C61.82 16.984 62.2938 16.315 62.9191 15.7278C63.5444 15.1406 64.3114 14.6738 65.2201 14.3272C66.1287 13.9711 67.1692 13.793 68.3417 13.793C68.9963 13.793 69.6314 13.8459 70.2469 13.9518C70.8722 14.0481 71.4633 14.1973 72.0202 14.3994C72.5771 14.5919 73.095 14.8278 73.5737 15.1069C74.0622 15.3765 74.497 15.6845 74.8781 16.0311L73.647 18.298Z"/><path d="M86.9897 31.2067C87.6541 31.2067 88.2452 31.1008 88.763 30.889C89.2906 30.6676 89.7352 30.3548 90.0967 29.9505C90.4582 29.5462 90.7318 29.0553 90.9174 28.4777C91.1128 27.8905 91.2105 27.2263 91.2105 26.4851V14.024H96.1641V26.4851C96.1641 27.775 95.9491 28.959 95.5192 30.0371C95.0991 31.1153 94.4933 32.0442 93.702 32.8239C92.9105 33.6036 91.9482 34.2101 90.8148 34.6433C89.6814 35.0764 88.4064 35.293 86.9897 35.293C85.5632 35.293 84.2833 35.0764 83.15 34.6433C82.0166 34.2101 81.0542 33.6036 80.2628 32.8239C79.4714 32.0442 78.8657 31.1153 78.4455 30.0371C78.0254 28.959 77.8153 27.775 77.8153 26.4851V14.024H82.7689V26.4706C82.7689 27.2118 82.8617 27.8761 83.0474 28.4633C83.2428 29.0408 83.5212 29.5366 83.8827 29.9505C84.2442 30.3548 84.6839 30.6676 85.2017 30.889C85.7293 31.1008 86.3253 31.2067 86.9897 31.2067Z"/><path d="M108.475 31.38C109.13 31.38 109.663 31.2982 110.073 31.1345C110.493 30.9709 110.82 30.7591 111.055 30.4992C111.289 30.2393 111.45 29.9457 111.538 29.6184C111.626 29.2911 111.67 28.959 111.67 28.6221C111.67 28.237 111.617 27.8905 111.509 27.5825C111.411 27.2744 111.236 27.0145 110.982 26.8027C110.737 26.591 110.41 26.4273 110 26.3118C109.589 26.1963 109.071 26.1385 108.446 26.1385H104.987V31.38H108.475ZM104.987 17.6771V22.8753H107.567C108.114 22.8753 108.607 22.8368 109.047 22.7597C109.487 22.6827 109.858 22.548 110.161 22.3554C110.473 22.1629 110.708 21.8982 110.864 21.5613C111.03 21.2244 111.113 20.8008 111.113 20.2906C111.113 19.7901 111.05 19.3761 110.923 19.0489C110.796 18.7119 110.6 18.4424 110.337 18.2403C110.073 18.0381 109.736 17.8937 109.325 17.8071C108.925 17.7204 108.446 17.6771 107.889 17.6771H104.987ZM107.889 14.024C109.365 14.024 110.62 14.1588 111.656 14.4283C112.691 14.6978 113.536 15.0781 114.191 15.569C114.846 16.0599 115.32 16.6568 115.613 17.3595C115.916 18.0622 116.067 18.8467 116.067 19.7131C116.067 20.1847 115.999 20.642 115.862 21.0848C115.725 21.518 115.51 21.9271 115.217 22.3121C114.924 22.6875 114.548 23.0341 114.088 23.3518C113.629 23.6694 113.077 23.9438 112.432 24.1748C113.839 24.5117 114.88 25.0556 115.554 25.8064C116.228 26.5573 116.565 27.5295 116.565 28.7232C116.565 29.6184 116.389 30.4511 116.038 31.2211C115.686 31.9912 115.168 32.6651 114.484 33.2426C113.81 33.8106 112.975 34.2582 111.978 34.5855C110.982 34.9032 109.843 35.062 108.563 35.062H100.034V14.024H107.889Z"/><path d="M134.809 15.7856C134.809 16.0359 134.765 16.2813 134.677 16.522C134.599 16.7626 134.487 16.9889 134.34 17.2006L124.316 31.3078H134.487V35.062H118.014V33.1849C118.014 32.9635 118.053 32.7469 118.131 32.5351C118.209 32.3137 118.317 32.1116 118.454 31.9287L128.507 17.7782H118.835V14.024H134.809V15.7856Z"/><path d="M142.514 17.7782V22.6875H149.227V26.2974H142.514V31.3078H151.278V35.062H137.531V14.024H151.278V17.7782H142.514Z"/><path d="M161.28 23.9149C161.955 23.9149 162.526 23.8331 162.995 23.6694C163.474 23.4961 163.865 23.2603 164.168 22.9619C164.47 22.6635 164.69 22.3169 164.827 21.9223C164.964 21.518 165.032 21.0848 165.032 20.6227C165.032 19.6986 164.725 18.9767 164.109 18.4568C163.503 17.937 162.56 17.6771 161.28 17.6771H159.287V23.9149H161.28ZM171.803 35.062H167.319C166.488 35.062 165.892 34.754 165.531 34.1379L161.984 28.0301C161.818 27.7702 161.632 27.5825 161.427 27.4669C161.222 27.3418 160.929 27.2792 160.548 27.2792H159.287V35.062H154.334V14.024H161.28C162.824 14.024 164.138 14.1828 165.223 14.5005C166.317 14.8085 167.206 15.2417 167.89 15.8C168.584 16.3583 169.087 17.0177 169.4 17.7782C169.712 18.5387 169.869 19.3665 169.869 20.2618C169.869 20.9452 169.776 21.5902 169.59 22.1966C169.405 22.8031 169.131 23.3662 168.769 23.886C168.408 24.3962 167.959 24.8534 167.421 25.2577C166.894 25.662 166.283 25.9941 165.589 26.254C165.912 26.4177 166.215 26.6247 166.498 26.8749C166.781 27.1156 167.035 27.4044 167.26 27.7413L171.803 35.062Z"/><path d="M194.183 24.5358C194.183 26.0567 193.914 27.4718 193.377 28.7809C192.849 30.0901 192.102 31.2308 191.135 32.203C190.167 33.1656 189 33.9213 187.632 34.47C186.274 35.0187 184.764 35.293 183.103 35.293C181.443 35.293 179.928 35.0187 178.56 34.47C177.192 33.9213 176.02 33.1656 175.043 32.203C174.076 31.2308 173.323 30.0901 172.786 28.7809C172.258 27.4718 171.995 26.0567 171.995 24.5358C171.995 23.0148 172.258 21.5998 172.786 20.2906C173.323 18.9815 174.076 17.8456 175.043 16.883C176.02 15.9204 177.192 15.1647 178.56 14.616C179.928 14.0673 181.443 13.793 183.103 13.793C184.764 13.793 186.274 14.0721 187.632 14.6304C189 15.1791 190.167 15.9348 191.135 16.8974C192.102 17.86 192.849 18.9959 193.377 20.3051C193.914 21.6142 194.183 23.0245 194.183 24.5358ZM189.112 24.5358C189.112 23.4961 188.975 22.5624 188.702 21.7346C188.428 20.8971 188.033 20.1896 187.515 19.612C187.007 19.0344 186.381 18.5916 185.639 18.2836C184.896 17.9755 184.051 17.8215 183.103 17.8215C182.146 17.8215 181.291 17.9755 180.539 18.2836C179.796 18.5916 179.166 19.0344 178.648 19.612C178.14 20.1896 177.749 20.8971 177.476 21.7346C177.202 22.5624 177.065 23.4961 177.065 24.5358C177.065 25.585 177.202 26.5284 177.476 27.3659C177.749 28.1937 178.14 28.8964 178.648 29.474C179.166 30.0516 179.796 30.4944 180.539 30.8024C181.291 31.1008 182.146 31.25 183.103 31.25C184.051 31.25 184.896 31.1008 185.639 30.8024C186.381 30.4944 187.007 30.0516 187.515 29.474C188.033 28.8964 188.428 28.1937 188.702 27.3659C188.975 26.5284 189.112 25.585 189.112 24.5358Z"/></svg>
-      <div class="fb"><span>Axis Bank · SubZero V.2.0</span><span>Concept prototype. Links show where pages would open.</span></div>
+      <div class="fb"><span>Axis Bank · SubZero V.2.0</span><span>Built with love ❤️ by the DBAT team.</span></div>
     </div></footer>
   </div>
   <div id="pal" role="dialog" aria-modal="true" aria-label="Search SubZero"><div class="pbox"><div class="pin2"><svg class="i" style="color:var(--ink3)"><use href="#i-search"/></svg><input id="q" placeholder="Search tokens, components, patterns and rules" autocomplete="off" aria-controls="res"><span class="kbd">Esc</span></div><div id="res" role="listbox"></div></div></div>
   <div id="tst" role="status" aria-live="polite"></div>
 </main>
 
-<script src="js/vendor/gsap.min.js"></script>
-<script src="js/vendor/ScrollTrigger.min.js"></script>
-<script src="js/icons.js?v=20261128z"></script>
-<script src="js/data.js?v=20261128z"></script>
-<script src="js/screen.js?v=20261128z"></script>
-<script src="js/nav.js?v=20261128z"></script>
-<script src="js/fragments.js?v=20261128z"></script>
-<script src="js/hero.js?v=20261128z"></script>
-<script src="js/sections.js?v=20261128z"></script>
-<script src="js/content.js?v=20261128z"></script>
-<script src="js/start.js?v=20261128z"></script>
-<script src="js/pages.js?v=20261128z"></script>
-<script src="js/stage.js?v=20261128s"></script>
+<script>/* ordered loader: async=false keeps execution in this exact order. Hero 2 swaps hero.js for hero2.js and skips stage.js (the Hero 1 capture helper). */
+(function(){
+  var L=['js/vendor/gsap.min.js','js/vendor/ScrollTrigger.min.js','js/icons.js?v=20261128z','js/data.js?v=20261130e','js/screen.js?v=20261128z','js/nav.js?v=20261128z','js/fragments.js?v=20261128z','js/hero-fx.js?v=20261130h','js/hero.js?v=20261130h','js/sections.js?v=20261130f','js/content.js?v=20261130b','js/start.js?v=20261130d','js/pages.js?v=20261130k','js/dots.js?v=20261130b','js/stage.js?v=20261130t'];
+  if(window.__SZ_H2||/[?&]fx=off\b/.test(location.search)){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0})}
+  if(window.__SZ_H2){L=L.filter(function(s){return s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero2.js?v=20261129d':s})}
+  L.forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.body.appendChild(e)});
+})();
+</script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+

@@ -13,6 +13,7 @@
   const DEV = /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname) || /[?&]dev\b/.test(location.search);
   const CAPTURE = /[?&]capture\b/.test(location.search);
   let captureTime = 0;
+  const FX = SZ.heroFx; /* optional enhancement layer (js/hero-fx.js); absent with ?fx=off */
 
   /* ---------- static content ---------- */
   SZ.renderScreen(app);
@@ -27,8 +28,8 @@
   $('#heroSub').innerHTML = `<span class="l"><span>${C_.sub}</span></span>`;
   $('#ctaStart span').textContent = C_.ctaPrimary; $('#ctaComp').textContent = C_.ctaSecondary;
   $$('[data-ic]').forEach(e => { e.innerHTML = SZ.icon(e.dataset.ic); });
-  const CARDS = `<a class="card" href="#/start/designers"><span class="hd">${SZ.icon('figma-line')}${SZ.icon('arrow-right-up-line', 'go')}</span><b>For designers</b><span>Components, styles and variables in the Figma Community file.</span></a>
-    <a class="card" href="#/start/developers"><span class="hd">${SZ.icon('code-s-slash-line')}${SZ.icon('arrow-right-up-line', 'go')}</span><b>For developers</b><span>Every component with its props and states in Storybook.</span></a>`;
+  const CARDS = `<a class="card" href="#/start/designers"><span class="hd">${SZ.icon('figma-line')}${SZ.icon('arrow-right-up-line', 'go')}</span><b>For designers</b><span>Figma library setup and design-system guidance.</span></a>
+    <a class="card" href="#/start/developers"><span class="hd">${SZ.icon('code-s-slash-line')}${SZ.icon('arrow-right-up-line', 'go')}</span><b>For developers</b><span>Explore component variants and code examples.</span></a>`;
   $('#cards').innerHTML = CARDS; $('#cardsFlow').innerHTML = CARDS;
   $('#ctaStart').href = SZ.LINKS.getStarted; $('#ctaComp').href = SZ.LINKS.components;
 
@@ -109,7 +110,7 @@
         const box = Math.min(W - 2 * Math.max(Math.min(.05 * W, 80), 20), 1280), room = box - 660 - 64 - (W > 1200 ? 116 : 0);
         dsc = Math.max(.44, Math.min(.68 * Hv / 820, (Hh - 70) / 820, room / 380, 1.05));
       }
-      else { H.style.setProperty('--dsc', .5); const cb = copy.getBoundingClientRect().bottom - sr0.top; dsc = Math.max(.34, Math.min(W >= 600 ? .72 : .54, (Hv - cb - 96) / 820, (W - 40) / 380)); }
+      else { H.style.setProperty('--dsc', .5); const cb = copy.getBoundingClientRect().bottom - sr0.top; dsc = Math.max(.24, Math.min(W >= 600 ? .72 : .54, (Hv - cb - 128) / 820, (W - 40) / 380)); }
       H.style.setProperty('--dsc', dsc.toFixed(4));
 
       const sr = stage.getBoundingClientRect();
@@ -311,10 +312,11 @@
       const HDR = .34; /* the header lands here: system-bar ink flips from "on surface" to "on header" */
       const sysInk = () => { sysStatus.classList.toggle('pre', tl.progress() < HDR); };
       tl.eventCallback('onUpdate', sysInk);
+      if (FX) FX.timeline(tl, { slot, D });
 
       st = ScrollTrigger.create({
         trigger: stage, pin: stage, start: 'top top', end: () => '+=' + Math.round(innerHeight * (D ? 2.4 : 1.3)),
-        scrub: CAPTURE ? true : .8, animation: tl, anticipatePin: 1
+        scrub: CAPTURE ? true : .8, animation: tl, anticipatePin: 1, snap: FX ? FX.snap() : undefined
       });
       if (keep) restoreKeep = keep; else devSeek();
 
@@ -364,6 +366,7 @@
           }
         };
       }
+      if (FX) FX.built({ st, stage, screenEl, bezel, logo, frags });
       gsap.ticker.add(drift);
       return () => gsap.ticker.remove(drift);
     }, stage);
@@ -378,7 +381,7 @@
   }
 
   /* the page sets scroll-behavior:smooth for anchors; programmatic scrub/skip must not be smoothed twice */
-  const jump = y => scrollTo({ top: y, behavior: 'instant' });
+  const jump = y => { if (FX) FX.quiet(); scrollTo({ top: y, behavior: 'instant' }); };
   function devSeek() {
     if (!DEV || !st) return;
     const m = location.hash.match(/^#p=(\d*\.?\d+)/); if (!m) return;
@@ -453,5 +456,5 @@
   safeBuild();
   if (!fontsReady) document.fonts.ready.then(rebuild);
   if (DEV) addEventListener('load', () => setTimeout(devSeek, 50));
-  SZ.hero = { get progress() { return tl ? tl.progress() : 1; }, get st() { return st; }, playToEnd, rebuild: () => { build(); refreshAll(); } };
+  SZ.hero = { get progress() { return tl ? tl.progress() : 1; }, get st() { return st; }, get auto() { return !!auto; }, playToEnd, rebuild: () => { build(); refreshAll(); } };
 })();
