@@ -47,22 +47,27 @@ html,body{overflow-x:clip}
 .sz-sections .rl{display:flex;align-items:center;gap:12px;color:var(--ink3);font-weight:700;font-size:15px}
 .sz-sections .fnote{font-size:13px;color:var(--ink3);line-height:1.5;margin-top:16px}
 .sz-sections .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+html .sz-sections .ctb,html .sz-sections .ctb .ctas{text-align:left;justify-content:flex-start;align-items:flex-start}
+html .sz-sections .ctb .ctas{flex-direction:row;flex-wrap:wrap}
 
 /* ---- curved wave ticker ---- */
 .mq{position:relative;margin:64px 0;padding:clamp(8px,.9vw,14px) 0;background:var(--ds-colour-actionPrimary);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .mq.is-drag{cursor:grabbing}
 html[data-highcontrast] .mq,html[data-sz=hc] .mq{background:var(--ds-colour-surfaceSecondary)}
-.mq-svg{display:block;width:100%;height:clamp(64px,7vw,150px);overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%)}
-.mq-guide{display:none}
-.mq-txt{font-family:Lato,sans-serif;user-select:none;-webkit-user-select:none}
-.mq-num{font-weight:900;font-size:64px;letter-spacing:-.03em;fill:var(--ds-colour-typoOnSurface)}
-.mq-lbl{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:16px;letter-spacing:.1em;text-transform:uppercase;fill:color-mix(in srgb,var(--ds-colour-typoOnSurface) 72%,var(--ds-colour-actionPrimary))}
-.mq-sep{font-weight:900;font-size:22px;fill:var(--ds-colour-strokeHover)}
-html[data-highcontrast] .mq-num,html[data-sz=hc] .mq-num{fill:var(--ds-colour-typoPrimary)}
-html[data-highcontrast] .mq-lbl,html[data-sz=hc] .mq-lbl{fill:var(--ds-colour-typoSecondary)}
-html[data-highcontrast] .mq-sep,html[data-sz=hc] .mq-sep{fill:var(--ds-colour-actionPrimary)}
+.mq{--mqn:clamp(40px,4.6vw,64px)}
+.mq-view{overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%)}
+.mq-track{display:flex;width:max-content;will-change:transform;font-family:Lato,sans-serif;user-select:none;-webkit-user-select:none}
+.mq-unit{display:flex;flex:none;align-items:center}
+.mq-item{display:flex;flex:none;align-items:baseline;gap:calc(var(--mqn)*.28);padding-inline:calc(var(--mqn)*.3);white-space:nowrap}
+.mq-sep{align-self:center}
+.mq-num{font-weight:900;font-size:var(--mqn);line-height:1;letter-spacing:-.03em;color:var(--ds-colour-typoOnSurface)}
+.mq-lbl{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:calc(var(--mqn)*.25);line-height:1;letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,var(--ds-colour-typoOnSurface) 72%,var(--ds-colour-actionPrimary))}
+.mq-sep{font-style:normal;font-weight:900;font-size:calc(var(--mqn)*.34);line-height:1;margin-left:calc(var(--mqn)*.3);color:var(--ds-colour-strokeHover)}
+html[data-highcontrast] .mq-num,html[data-sz=hc] .mq-num{color:var(--ds-colour-typoPrimary)}
+html[data-highcontrast] .mq-lbl,html[data-sz=hc] .mq-lbl{color:var(--ds-colour-typoSecondary)}
+html[data-highcontrast] .mq-sep,html[data-sz=hc] .mq-sep{color:var(--ds-colour-actionPrimary)}
 .mq .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media (max-width:700px){.mq{margin:48px 0;padding:6px 0}.mq-svg{height:56px}}
+@media (max-width:700px){.mq{margin:48px 0;padding:10px 0;--mqn:36px}}
 
 /* ---- 1. foundations horizontal (Inside SubZero) ---- */
 .fnd{height:400vh}
@@ -273,7 +278,8 @@ html[data-highcontrast] .ctb,html[data-sz=hc] .ctb{background:#000;border:2px so
   .ng,.cbox{grid-template-columns:1fr}
   .ftrack{gap:14px;padding-left:24px;padding-right:24px}
   .fintro{width:82vw;padding-right:0}
-  .fc{width:82vw}.fc .md{height:62vw;max-height:34vh}
+  .fc{width:82vw}.fc .md{height:auto;aspect-ratio:4/3;max-height:none}
+  .fc .md:has(.mini){aspect-ratio:4/3;min-height:0}
   .fc .rr{touch-action:pan-y}
   .ctabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .cbox .ctabs{margin-inline:-16px;padding-inline:16px}
