@@ -58,7 +58,7 @@ html[data-highcontrast] .mq,html[data-sz=hc] .mq{background:var(--ds-colour-surf
 .mq-view{overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%)}
 .mq-track{display:flex;width:max-content;will-change:transform;font-family:Lato,sans-serif;user-select:none;-webkit-user-select:none}
 .mq-unit{display:flex;flex:none;align-items:center}
-.mq-item{display:flex;flex:none;align-items:baseline;gap:calc(var(--mqn)*.28);padding-inline:calc(var(--mqn)*.3);white-space:nowrap}
+.mq-item{display:flex;flex:none;align-items:center;gap:calc(var(--mqn)*.28);padding-inline:calc(var(--mqn)*.3);white-space:nowrap}
 .mq-sep{align-self:center}
 .mq-num{font-weight:900;font-size:var(--mqn);line-height:1;letter-spacing:-.03em;color:var(--ds-colour-typoOnSurface)}
 .mq-lbl{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:calc(var(--mqn)*.25);line-height:1;letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,var(--ds-colour-typoOnSurface) 72%,var(--ds-colour-actionPrimary))}

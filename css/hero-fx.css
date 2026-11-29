@@ -18,3 +18,5 @@
 [data-highcontrast] .fx-snd:focus-visible{outline-color:var(--ds-colour-typoPrimary)}
 [data-highcontrast] .fx-cap{color:var(--ds-colour-typoPrimary)}
 .m .fx-cap,.m .fx-snd,.hero-static .fx-cap,.hero-static .fx-snd{display:none}
+/* touch devices (iPad included) have no use for the sound toggle */
+@media (hover:none) and (pointer:coarse){.fx-snd{display:none}}
