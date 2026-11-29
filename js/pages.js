@@ -520,13 +520,13 @@
     let target = null, off = 64;
     if (p === 'components' && CATS.includes(s)) { setCat(s); target = 'cgrid'; off = 84; }
     else if (p === 'components' && !s) setCat('all');
-    else if (s) { target = (SECT[p] || {})[s] || s; if (p === 'home') off = 80; if (p === 'content') off = 124; }
+    else if (s) { target = (SECT[p] || {})[s] || s; if (p === 'home') off = 80; else off = 124; }
 
     if (target) {
       const goEl = () => {
         const el = document.getElementById(target);
         if (!el) return;
-        const y = el.getBoundingClientRect().top + scrollY - (target === 'temp' ? 0 : off);
+        const y = el.getBoundingClientRect().top + scrollY - (target === 'temp' && !mob() ? 0 : off);
         scrollTo({ top: y, behavior: changed || RM ? 'auto' : 'smooth' });
       };
       changed ? setTimeout(goEl, 30) : goEl();
