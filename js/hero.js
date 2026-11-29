@@ -13,6 +13,7 @@
   const DEV = /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname) || /[?&]dev\b/.test(location.search);
   const CAPTURE = /[?&]capture\b/.test(location.search);
   let captureTime = 0;
+  const FX = SZ.heroFx; /* optional enhancement layer (js/hero-fx.js); absent with ?fx=off */
 
   /* ---------- static content ---------- */
   SZ.renderScreen(app);
@@ -311,10 +312,11 @@
       const HDR = .34; /* the header lands here: system-bar ink flips from "on surface" to "on header" */
       const sysInk = () => { sysStatus.classList.toggle('pre', tl.progress() < HDR); };
       tl.eventCallback('onUpdate', sysInk);
+      if (FX) FX.timeline(tl, { slot, D });
 
       st = ScrollTrigger.create({
         trigger: stage, pin: stage, start: 'top top', end: () => '+=' + Math.round(innerHeight * (D ? 2.4 : 1.3)),
-        scrub: CAPTURE ? true : .8, animation: tl, anticipatePin: 1
+        scrub: CAPTURE ? true : .8, animation: tl, anticipatePin: 1, snap: FX ? FX.snap() : undefined
       });
       if (keep) restoreKeep = keep; else devSeek();
 
@@ -364,6 +366,7 @@
           }
         };
       }
+      if (FX) FX.built({ st, stage, screenEl, bezel, logo, frags });
       gsap.ticker.add(drift);
       return () => gsap.ticker.remove(drift);
     }, stage);
@@ -378,7 +381,7 @@
   }
 
   /* the page sets scroll-behavior:smooth for anchors; programmatic scrub/skip must not be smoothed twice */
-  const jump = y => scrollTo({ top: y, behavior: 'instant' });
+  const jump = y => { if (FX) FX.quiet(); scrollTo({ top: y, behavior: 'instant' }); };
   function devSeek() {
     if (!DEV || !st) return;
     const m = location.hash.match(/^#p=(\d*\.?\d+)/); if (!m) return;
@@ -453,5 +456,5 @@
   safeBuild();
   if (!fontsReady) document.fonts.ready.then(rebuild);
   if (DEV) addEventListener('load', () => setTimeout(devSeek, 50));
-  SZ.hero = { get progress() { return tl ? tl.progress() : 1; }, get st() { return st; }, playToEnd, rebuild: () => { build(); refreshAll(); } };
+  SZ.hero = { get progress() { return tl ? tl.progress() : 1; }, get st() { return st; }, get auto() { return !!auto; }, playToEnd, rebuild: () => { build(); refreshAll(); } };
 })();
