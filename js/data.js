@@ -21,7 +21,7 @@ SZ.LINKS = {
    proof: placeholders only. Replace [N] with verified figures before launch. */
 SZ.COPY = {
   eyebrow: ['SUBZERO', 'AXIS BANK DESIGN SYSTEM'],
-  headline: ['One system.', 'Design to code.', 'Built for Axis Bank.'],
+  headline: ['One system.', 'Design to code.', 'Built for <em>Axis Bank.</em>'],
   headlineAlternates: [
     ['One system.', 'Every Axis Bank', 'product, in sync.'],
     ['Ship Axis Bank products faster,', 'without losing consistency.'],

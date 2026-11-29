@@ -21,15 +21,72 @@
     if (actx.state === 'suspended') actx.resume();
     return actx;
   };
-  const voice = (freq, peak, dur, type, when) => {
-    const t = actx.currentTime + (when || 0), o = actx.createOscillator(), g = actx.createGain(), f = actx.createBiquadFilter();
-    o.type = type; o.frequency.value = freq; f.type = 'lowpass'; f.frequency.value = 2400;
-    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(peak, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    o.connect(f); f.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur + .02);
+  /* A small score in D minor: a slow organ-like pad that opens as the system assembles, bell notes on each landing
+     (heavier pieces sound lower), and one resolving chord when the build locks. Everything runs through a soft reverb. */
+  const HZ = n => 440 * Math.pow(2, (n - 69) / 12); /* MIDI note to Hz */
+  const SCALE = [74, 72, 69, 65, 62]; /* D5 C5 A4 F4 D4: mass .3 to 1 walks downwards */
+  let master = null, verb = null, pad = null;
+  const buildBus = () => {
+    const c = actx, comp = c.createDynamicsCompressor();
+    master = c.createGain(); master.gain.value = 0; verb = c.createConvolver();
+    const len = c.sampleRate * 3.2, buf = c.createBuffer(2, len, c.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+    verb.buffer = buf;
+    const wet = c.createGain(); wet.gain.value = .55;
+    master.connect(comp); master.connect(verb); verb.connect(wet); wet.connect(comp); comp.connect(c.destination);
   };
-  /* heavier pieces sound lower: mass .3 to 1 maps to about 1000 to 440 Hz */
-  const tick = mass => { if (!soundOn || !actx || actx.state !== 'running') return; const f = 1000 - clamp((mass - .3) / .7, 0, 1) * 560; voice(f, .035, .09, 'sine'); voice(f * 2, .01, .05, 'triangle'); };
-  const lock = () => { if (!soundOn || !actx || actx.state !== 'running') return; voice(330, .022, .14, 'sine'); voice(495, .02, .12, 'sine', .012); };
+  const env = (g, t, peak, a, dur) => { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + dur); };
+  const voice = (freq, peak, dur, type, when, atk) => {
+    const t = actx.currentTime + (when || 0), o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.value = freq; env(g, t, peak, atk || .006, dur);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + .05);
+  };
+  const live = () => soundOn && actx && actx.state === 'running' && master;
+  const bell = (midi, k) => { const f = HZ(midi); voice(f, .05 * k, 1.8, 'sine'); voice(f * 2.01, .018 * k, .7, 'sine'); voice(f * 3.99, .006 * k, .25, 'sine'); };
+  /* a short rising glide under each note: the "system acknowledges" cue */
+  const chirp = () => { const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(1800, t); o.frequency.exponentialRampToValueAtTime(2900, t + .09); env(g, t, .008, .01, .11); o.connect(g); g.connect(master); o.start(t); o.stop(t + .14); };
+  const tick = mass => { if (!live()) return; const i = Math.round(clamp((mass - .3) / .7, 0, 1) * (SCALE.length - 1)); bell(SCALE[i], 1); chirp(); };
+  const lock = () => {
+    if (!live()) return;
+    const t = actx.currentTime;
+    [50, 57, 62, 66, 69, 74].forEach((m, i) => voice(HZ(m), i ? .03 : .06, 4.2, i < 2 ? 'sine' : 'triangle', i * .05, .5)); /* D major, opening up */
+    const o = actx.createOscillator(), g = actx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(70, t); o.frequency.exponentialRampToValueAtTime(36, t + 1.1);
+    env(g, t, .16, .02, 1.3); o.connect(g); g.connect(master); o.start(t); o.stop(t + 1.4);
+    bell(86, 1.1);
+    padTo(0, 2.5);
+  };
+  /* the pad: sub, fifth and a detuned saw pair behind a low-pass that opens with scroll progress */
+  const padStart = () => {
+    if (pad || !actx) return;
+    const c = actx, out = c.createGain(), lp = c.createBiquadFilter(), lfo = c.createOscillator(), lg = c.createGain(), oscs = [];
+    out.gain.value = 0; lp.type = 'lowpass'; lp.frequency.value = 260; lp.Q.value = .6;
+    [[38, 'sine', 0, .5], [45, 'sine', 0, .3], [50, 'sawtooth', -6, .1], [50, 'sawtooth', 7, .1], [57, 'triangle', 0, .22], [62, 'sawtooth', 4, .05]].forEach(([m, ty, det, gn]) => {
+      const o = c.createOscillator(), g = c.createGain(); o.type = ty; o.frequency.value = HZ(m); o.detune.value = det; g.gain.value = gn; o.connect(g); g.connect(lp); o.start(); oscs.push(o);
+    });
+    lfo.frequency.value = .11; lg.gain.value = 90; lfo.connect(lg); lg.connect(lp.frequency); lfo.start(); oscs.push(lfo);
+    lp.connect(out); out.connect(master);
+    pad = { out, lp, oscs };
+  };
+  const padTo = (g, tc) => { if (pad) pad.out.gain.setTargetAtTime(g, actx.currentTime, tc); };
+  const padStop = () => { if (!pad) return; const p = pad; pad = null; p.out.gain.setTargetAtTime(0, actx.currentTime, .15); setTimeout(() => p.oscs.forEach(o => { try { o.stop(); } catch (e) { /* already stopped */ } }), 900); };
+  const padUpdate = p => {
+    if (!live() || !pad) return;
+    pad.lp.frequency.setTargetAtTime(240 + clamp(p / .9, 0, 1) * 1900, actx.currentTime, .25);
+    padTo(p >= .9 ? 0 : .05 + clamp(p / .9, 0, 1) * .07, p >= .9 ? 1.2 : .4);
+  };
+  /* "online": a rising sweep and an open fifth when the user turns sound on */
+  const powerUp = () => {
+    const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(880, t + .9); env(g, t, .05, .6, 1); o.connect(g); g.connect(master); o.start(t); o.stop(t + 1.1);
+    bell(62, .9); voice(HZ(69), .03, 1.6, 'sine', .18);
+  };
+  const soundOnNow = () => {
+    if (!master) buildBus();
+    master.gain.cancelScheduledValues(actx.currentTime); master.gain.setTargetAtTime(.8, actx.currentTime, .05);
+    powerUp(); padStart(); padUpdate(tl ? tl.progress() : 0);
+  };
+  const soundOffNow = () => { if (master) master.gain.setTargetAtTime(0, actx.currentTime, .08); padStop(); };
+  document.addEventListener('visibilitychange', () => { if (!actx || !soundOn) return; if (document.hidden) actx.suspend(); else actx.resume(); });
 
   /* ---------- landing moments ---------- */
   const rings = new Map();
@@ -154,7 +211,7 @@
       if (soundOn && !ensureCtx()) soundOn = false;
       b.setAttribute('aria-pressed', String(soundOn));
       try { localStorage.setItem(SND_KEY, soundOn ? '1' : '0'); } catch (e) { /* storage may be blocked */ }
-      if (soundOn) tick(.6);
+      if (soundOn) soundOnNow(); else soundOffNow();
     });
     stage.appendChild(b);
   };
@@ -169,7 +226,7 @@
     timeline(t, o) {
       tl = t;
       const prev = t.eventCallback('onUpdate');
-      t.eventCallback('onUpdate', () => { if (prev) prev(); capUpdate(); });
+      t.eventCallback('onUpdate', () => { if (prev) prev(); capUpdate(); padUpdate(t.progress()); });
       const slotEls = names => () => names.map(n => [n, o.slot(n)]);
       LAND = [
         { name: 'appbar', t: .34, mass: MASSN.appbar, els: slotEls(['appbar']) },

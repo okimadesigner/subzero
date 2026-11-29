@@ -100,7 +100,7 @@ a{color:inherit}
 .copy .l{display:block;overflow:hidden;padding:.06em .04em .14em;margin:-.06em -.04em -.14em}
 .copy .l>span{display:block}
 .copy h1 .l{white-space:nowrap}
-.copy h1 .l:last-child>span{color:var(--ds-colour-typoActionPrimary)}
+.copy h1 .l:last-child>span em{font-style:normal;color:var(--ds-colour-typoActionPrimary)}
 .copy .sub{margin:24px 0 0;max-width:540px;font:400 clamp(17px,1.4vw,20px)/1.5 var(--ds-typo-fontFamily);letter-spacing:.1px;color:var(--ds-colour-typoSecondary)}
 .copy .sub .l{padding:0 0 .2em;margin:0 0 -.2em}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}

@@ -96,6 +96,7 @@ html[data-highcontrast] .mq-sep,html[data-sz=hc] .mq-sep{fill:var(--ds-colour-ac
 
 /* ---- 2. content design ---- */
 .cont{padding:140px 0}
+.fnd+.cont{padding-top:24px}
 .cbox{margin-top:48px;border-radius:32px;background:var(--bg2);border:1px solid var(--line);padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:40px;min-height:420px}
 .ctype{font:700 14px 'JetBrains Mono',monospace;color:var(--ink3)}
 .cbad,.cgood{font-weight:900;font-size:clamp(26px,3vw,42px);line-height:1.3;letter-spacing:-.02em;margin-top:14px;min-height:2.6em}
