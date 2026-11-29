@@ -32,12 +32,13 @@ if(!__SZ_CAP){try{var t=localStorage.getItem('sz-theme');if(t==='dark'||t==='hig
 try{history.scrollRestoration='manual'}catch(e){}
 /* failsafe: if the hero script has not revealed the stage in 4s, show the static hero instead of an empty stage */
 setTimeout(function(){var r=document.documentElement;if(r.classList.contains('js-pending')){r.classList.remove('js-pending');r.classList.add('hero-static')}},4000);</script>
+<style>html:not(.h2) #hero2{display:none}</style>
 <script>/* Hero 2 flag (?hero=2). Without it nothing below runs and the page is exactly Hero 1. */
 var __SZ_H2=/[?&]hero=2\b/.test(location.search);
 if(__SZ_H2){
   document.documentElement.classList.add('h2');
   var __hs=document.createElement('style');__hs.textContent='html.h2 #hero,html.h2 #cardsFlow{display:none}';document.head.appendChild(__hs);
-  var __hl=document.createElement('link');__hl.rel='stylesheet';__hl.href='css/hero2.css?v=20261129b';document.head.appendChild(__hl);
+  var __hl=document.createElement('link');__hl.rel='stylesheet';__hl.href='css/hero2.css?v=20261129d';document.head.appendChild(__hl);
 }
 </script>
 </head>
@@ -75,6 +76,27 @@ if(__SZ_H2){
   </defs></svg>
   <div class="sz-page on" id="pageHome" data-page="home">
   <span id="top" class="anchor-top"></span>
+  <section class="hero2" id="hero2" aria-labelledby="h2Title">
+    <div class="h2-stage" id="h2Stage">
+      <div class="h2-world" id="h2World" aria-hidden="true"><div class="h2-rec" id="h2Rec"><div class="h2-wall" id="h2Wall" role="img" aria-label=""></div></div></div>
+      <div class="h2-veil" aria-hidden="true"></div>
+      <div class="h2-code" id="h2Code" aria-hidden="true"></div>
+      <div class="h2-mark" id="h2Mark" aria-hidden="true"></div>
+      <div class="h2-final">
+        <div class="h2-copy">
+          <div class="eyebrow">SUBZERO <i>·</i> AXIS BANK DESIGN SYSTEM</div>
+          <h1 id="h2Title"><span>Change it once.</span><span>It changes everywhere.</span></h1>
+          <p class="h2-sub h2-late">Tokens, components and guidelines, defined once and applied across every Axis Bank product.</p>
+          <div class="ctas h2-late">
+            <a class="btn pri" href="#/start"><span>Get started</span><i data-ic="arrow-right-line"></i></a>
+            <a class="btn sec" href="#/components">Explore components</a>
+          </div>
+          <button class="h2-switch h2-late" id="h2Switch" type="button"><span class="h2-switch__dot" aria-hidden="true"></span><span>Switch theme</span></button>
+        </div>
+      </div>
+      <button class="cue h2-cue" id="h2Cue" type="button" aria-label="Skip to the end of the intro"><span>Scroll</span><span class="arr" aria-hidden="true" data-ic="arrow-down-line"></span></button>
+    </div>
+  </section>
   <section class="hero" id="hero" aria-labelledby="heroTitle">
     <div class="stage" id="stage">
       <div class="stage-grid" id="stageGrid" aria-hidden="true"></div>
@@ -461,7 +483,7 @@ if(__SZ_H2){
 <script>/* ordered loader: async=false keeps execution in this exact order. Hero 2 swaps hero.js for hero2.js and skips stage.js (the Hero 1 capture helper). */
 (function(){
   var L=['js/vendor/gsap.min.js','js/vendor/ScrollTrigger.min.js','js/icons.js?v=20261128z','js/data.js?v=20261129a','js/screen.js?v=20261128z','js/nav.js?v=20261128z','js/fragments.js?v=20261128z','js/hero.js?v=20261128z','js/sections.js?v=20261128z','js/content.js?v=20261128z','js/start.js?v=20261128z','js/pages.js?v=20261128z','js/stage.js?v=20261128s'];
-  if(window.__SZ_H2){L=L.filter(function(s){return s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero2.js?v=20261129b':s})}
+  if(window.__SZ_H2){L=L.filter(function(s){return s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero2.js?v=20261129d':s})}
   L.forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.body.appendChild(e)});
 })();
 </script>

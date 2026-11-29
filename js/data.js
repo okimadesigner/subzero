@@ -43,7 +43,11 @@ SZ.COPY2 = {
   headline: ['Change it once.', 'It changes everywhere.'],
   sub: 'Tokens, components and guidelines, defined once and applied across every Axis Bank product.',
   switchLabel: 'Switch theme',
-  wallLabel: 'The Axis Bank All Invoices screen, repeated across a wall of tiles in light, dark and high contrast, built with Subzero'
+  cue: 'Scroll',
+  themeCurrent: 'Current',
+  wallLabel: 'The Axis Bank All Invoices screen, repeated across a wall of tiles in light, dark and high contrast, built with Subzero',
+  dc: { tag: 'Invoice card', codeTitle: 'Markup', codeNote: 'As rendered by this page' },
+  ax: { label: 'Focus ring contrast', rule: 'WCAG non-text: 3 : 1', pass: 'Passes AA', fail: 'Below AA' }
 };
 
 /* ---------- Navigation ----------
