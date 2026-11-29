@@ -28,8 +28,8 @@
   $('#heroSub').innerHTML = `<span class="l"><span>${C_.sub}</span></span>`;
   $('#ctaStart span').textContent = C_.ctaPrimary; $('#ctaComp').textContent = C_.ctaSecondary;
   $$('[data-ic]').forEach(e => { e.innerHTML = SZ.icon(e.dataset.ic); });
-  const CARDS = `<a class="card" href="#/start/designers"><span class="hd">${SZ.icon('figma-line')}${SZ.icon('arrow-right-up-line', 'go')}</span><b>For designers</b><span>Figma library setup and design-system guidance.</span></a>
-    <a class="card" href="#/start/developers"><span class="hd">${SZ.icon('code-s-slash-line')}${SZ.icon('arrow-right-up-line', 'go')}</span><b>For developers</b><span>Explore component variants and code examples.</span></a>`;
+  const CARDS = `<a class="card" href="#/start/designers"><span class="hd">${SZ.icon('figma-line')}${SZ.icon('arrow-right-up-line', 'go')}</span><b>For designers</b><span>Figma library and design guidance.</span></a>
+    <a class="card" href="#/start/developers"><span class="hd">${SZ.icon('code-s-slash-line')}${SZ.icon('arrow-right-up-line', 'go')}</span><b>For developers</b><span>Component variants and code.</span></a>`;
   $('#cards').innerHTML = CARDS; $('#cardsFlow').innerHTML = CARDS;
   $('#ctaStart').href = SZ.LINKS.getStarted; $('#ctaComp').href = SZ.LINKS.components;
 

@@ -173,9 +173,9 @@ a{color:inherit}
 @media (max-height:700px){.proof{display:none}}
 .m .ctas{margin-top:18px;gap:10px}
 .m .btn{height:44px;padding:0 18px}
-.m .copy .cards{display:none}
+.m .copy .cards{display:grid;grid-template-columns:1fr;gap:10px;margin:24px 0 0;max-width:none;text-align:left}.m .copy .card{padding:14px 44px 14px 16px;gap:2px}.m .copy .card .hd{position:absolute;right:14px;top:14px}.m .copy .card .hd .ic:first-child{display:none}.m .copy .card b{margin:0;font-size:16px}.m .copy .card>span:last-child{font-size:14px;line-height:1.4}
 .m .hero-vis{margin-top:20px;gap:18px;padding-right:0}
-.m .cards-flow{display:grid;grid-template-columns:1fr;max-width:520px;margin:28px auto 0;padding:0 20px}
+.m .cards-flow{display:none}
 .m .after{padding:64px 20px 120px}
 .m .cue{bottom:18px}
 @media (min-width:600px){.m .cards-flow{grid-template-columns:1fr 1fr}}
@@ -195,7 +195,7 @@ a{color:inherit}
 .fg .fg-prop .dd{color:#1E1E1E}[data-dark] .fg .fg-prop .dd,[data-highcontrast] .fg .fg-prop .dd{color:#fff}
 .fg-prop svg{width:8px;height:8px}
 .m.wide .copy{text-align:center}.m.wide .copy .sub{margin-inline:auto}.m.wide .ctas{justify-content:center}
-.m.wide .copy .cards{display:grid;margin:24px auto 0;text-align:left}.m.wide .cards-flow{display:none}
+.m.wide .copy .cards{display:grid;margin:24px auto 0;text-align:left}
 /* theme rail: icon-only, vertical beside the phone (horizontal below it on mobile) */
 .hero-theme{--b:40px;position:absolute;z-index:5;right:50px;top:0;bottom:0;margin:auto 0;height:fit-content;display:flex;flex-direction:column;padding:4px;border-radius:var(--ds-radius-pill,999px);background:var(--ds-colour-surfaceSecondary);box-shadow:inset 0 0 0 1px var(--ds-colour-strokeDefault)}
 .hero-theme .ind{position:absolute;left:4px;top:4px;width:var(--b);height:var(--b);border-radius:999px;background:var(--ds-colour-surfacePrimary);box-shadow:var(--ds-elevation-2),inset 0 0 0 1px var(--ds-colour-strokeDefault);transform:translateY(calc(var(--i,0) * var(--b)));transition:transform .45s cubic-bezier(.34,1.4,.5,1)}
