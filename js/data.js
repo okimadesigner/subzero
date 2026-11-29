@@ -37,6 +37,17 @@ SZ.COPY = {
   ]
 };
 
+/* ---------- Section dots on the home page (dots.js) ----------
+   Labels navigate this page, so they differ from the top-nav labels. Ids that do not exist are skipped. */
+SZ.DOTS = [
+  { id: 'hero', label: 'Intro' },
+  { id: 'fnd', label: 'Building blocks' },
+  { id: 'write', label: 'Voice' },
+  { id: 'ai', label: 'AI-ready' },
+  { id: 'who', label: 'Impact' },
+  { id: 'news', label: 'Releases' }
+];
+
 /* ---------- Hero 2 copy (?hero=2) ----------
    No figures until the [N] placeholders above are verified. */
 SZ.COPY2 = {
