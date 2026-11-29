@@ -18,6 +18,7 @@
   };
   const logo = k => `<span class="st-logo st-logo--${k}">${LOGO[k]}</span>`;
   const href = k => (window.SZ.LINKS && SZ.LINKS[k]) || '#';
+  const targetAttrs = url => /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : '';
 
   const code = c => `<figure class="st-code"><figcaption><span>${esc(c.l)}</span><button type="button" class="st-cp" data-copy aria-label="Copy ${esc(c.l)}"><svg class="i st-cp__i"><use href="#i-copy"/></svg><svg class="i st-cp__ok"><use href="#i-check"/></svg><em>Copy</em></button></figcaption><pre><code>${esc(c.c)}</code></pre></figure>`;
 
@@ -50,7 +51,7 @@
   <section class="fs" id="st-designers"><div class="wrap st-sec">
     <div class="st-intro" data-rv><div class="k">${esc(ds.k)}</div><h2>${esc(ds.t)}</h2><p>${esc(ds.p)}</p></div>
     <div class="st-res" data-rv>
-      <a class="st-hero" href="${href(ds.card.link)}" target="_blank" rel="noopener">${logo(ds.card.logo)}<div><h3>${esc(ds.card.t)}</h3><p>${esc(ds.card.d)}</p></div><span class="st-btn">${esc(ds.card.cta)}${arrow}</span></a>
+      <a class="st-hero" href="${href(ds.card.link)}"${targetAttrs(href(ds.card.link))}>${logo(ds.card.logo)}<div><h3>${esc(ds.card.t)}</h3><p>${esc(ds.card.d)}</p></div><span class="st-btn">${esc(ds.card.cta)}${arrow}</span></a>
       <div class="st-inside">${ds.inside.map(x => `<a href="${x.href}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span>${arrow}</a>`).join('')}</div>
     </div>
   </div></section>
@@ -58,7 +59,7 @@
   <section class="fs alt" id="st-developers"><div class="wrap st-sec">
     <div class="st-intro" data-rv><div class="k">${esc(dv.k)}</div><h2>${esc(dv.t)}</h2><p>${esc(dv.p)}</p></div>
     <div class="st-res" data-rv>
-      <a class="st-hero" href="${href(dv.card.link)}">${logo(dv.card.logo)}<div><h3>${esc(dv.card.t)}</h3><p>${esc(dv.card.d)}</p></div><span class="st-btn">${esc(dv.card.cta)}${arrow}</span></a>
+      <a class="st-hero" href="${href(dv.card.link)}"${targetAttrs(href(dv.card.link))}>${logo(dv.card.logo)}<div><h3>${esc(dv.card.t)}</h3><p>${esc(dv.card.d)}</p></div><span class="st-btn">${esc(dv.card.cta)}${arrow}</span></a>
     </div>
   </div></section>
 

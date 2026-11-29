@@ -149,7 +149,7 @@
     cNone.hidden = n > 0; $('#cwS1').hidden = !$$('.csay').some(a => !a.hidden); $('#cwS2').hidden = !$$('.ccons').some(a => !a.hidden);
   });
 
-  /* ---------- 06 audit skill ---------- */
+  /* ---------- 06 content review ---------- */
   head(C.skill, 's');
   const S = C.skill;
   $('#cSkill').innerHTML = `<ol class="csteps">${S.steps.map((s, i) => `<li><span>${i + 1}</span><div><b>${esc(s[0])}</b><p>${esc(s[1])}</p></div></li>`).join('')}</ol>
@@ -159,6 +159,6 @@
   head(R, 'r');
   $('#cRoad').innerHTML = R.phases.map(p => { const done = p.topics.filter(t => R.statuses[t[1]] === 'done').length;
     return `<article class="crp"><header><span>${esc(p.n)}</span><h3>${esc(p.t)}</h3><em>${done} of ${p.topics.length}</em></header><div class="bar" role="img" aria-label="${done} of ${p.topics.length} topics complete"><i style="--w:${Math.round(done / p.topics.length * 100)}%"></i></div>
-      <ul>${p.topics.map(t => `<li><span class="tn">${esc(t[0])}</span><span class="st s-${R.statuses[t[1]]}">${esc(t[1])}</span><span class="tg${t[2] ? ' on' : ''}">${esc(t[2] ? R.onPage : R.soon)}</span></li>`).join('')}</ul></article>`; }).join('') + `<p class="fnote crnote">${esc(R.dates)}</p>`;
+      <ul>${p.topics.map(t => `<li><span class="tn">${esc(t[0])}</span><span class="st s-${R.statuses[t[1]]}">${esc(t[1])}</span><span class="tg${t[2] ? ' on' : ''}">${esc(t[2] ? R.onPage : R.soon)}</span></li>`).join('')}</ul></article>`; }).join('') + (R.dates ? `<p class="fnote crnote">${esc(R.dates)}</p>` : '');
   $('#cNotes').innerHTML = `<summary>${esc(C.notes.title)}</summary><p>${esc(C.notes.lead)}</p><ul>${C.notes.items.map(n => `<li>${esc(n)}</li>`).join('')}</ul>`;
 })();

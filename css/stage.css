@@ -556,7 +556,7 @@ html.sz-stage[data-stage="s7"] #lab .cr b {
 html.sz-stage[data-stage="s7"] #lab .cr em {
   font-size: 22px !important;
 }
-html.sz-stage[data-stage="s7"] #lab .ph {
+html.sz-stage[data-stage="s7"] #lab .pdev {
   transform: scale(1.12);
   transform-origin: 50% 50%;
 }

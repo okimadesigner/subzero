@@ -66,7 +66,10 @@
     }),
     { threshold: .5 }
   );
-  $$('[data-count]', subRoot).forEach(el => cio.observe(el));
+  $$('[data-count]', subRoot).forEach(el => {
+    if (RM) { el.textContent = el.dataset.count + (el.dataset.suf || ''); return; }
+    cio.observe(el);
+  });
 
   /* Segmented control helper */
   const segPlaces = [];
@@ -117,7 +120,7 @@
   let tsK = 1;
   const drawTs = () => {
     const txt = ($('#ttest').value || 'Send ₹25,000 to Riya').replace(/</g, '&lt;');
-    $('#tscale').innerHTML = TS.map(([n, t, s, l, w]) => `<div class="trow"><div class="m"><b>${n}</b><code>$sz-type-${t}</code><span>${Math.round(s * tsK)} / ${l}x · ${w}</span></div><div class="s" style="font-size:${Math.min(s * tsK, s > 40 ? 64 : 200)}px;line-height:${l};font-weight:${w};letter-spacing:${s >= 40 ? '-.03em' : '0'}">${txt}</div></div>`).join('') + '<div class="trow" style="display:block"><p class="fnote" style="margin:0">Sizes above are sample values for this concept. Display sizes are shown smaller to fit.</p></div>';
+    $('#tscale').innerHTML = TS.map(([n, t, s, l, w]) => `<div class="trow"><div class="m"><b>${n}</b><code>$sz-type-${t}</code><span>${Math.round(s * tsK)} / ${l}x · ${w}</span></div><div class="s" style="font-size:${Math.min(s * tsK, s > 40 ? 64 : 200)}px;line-height:${l};font-weight:${w};letter-spacing:${s >= 40 ? '-.03em' : '0'}">${txt}</div></div>`).join('') + '<div class="trow" style="display:block"><p class="fnote" style="margin:0">Display text is scaled down to fit this preview.</p></div>';
   };
   drawTs();
   $('#ttest').addEventListener('input', drawTs);
@@ -136,8 +139,13 @@
     ti = i;
     const [n, v] = SP[i];
     const nm = $('#tnm');
-    nm.classList.add('flip');
-    setTimeout(() => { nm.textContent = n; nm.classList.remove('flip'); }, 160);
+    if (RM) {
+      nm.textContent = n;
+      nm.classList.remove('flip');
+    } else {
+      nm.classList.add('flip');
+      setTimeout(() => { nm.textContent = n; nm.classList.remove('flip'); }, 160);
+    }
     $('#ttok').textContent = '$sz-spacing-' + n;
     const k = mob() ? 1.9 : Math.min(2.8, (innerHeight * .42) / 128);
     const s = Math.max(4, v * k);
@@ -160,7 +168,7 @@
     const b = e.target.closest('button');
     if (!b) return;
     const i = +b.dataset.i;
-    if (mob()) { setT(i); return; }
+    if (mob() || RM) { setT(i); return; }
     const r = temp.getBoundingClientRect(), top = scrollY + r.top, len = temp.offsetHeight - innerHeight;
     scrollTo({ top: top + len * (i + .5) / 20, behavior: 'smooth' });
   });
@@ -195,11 +203,11 @@
 
   /* ---------- Components ---------- */
   const CL = [
-    ['Button', 'actions', 'Primary, secondary and tertiary actions', 'Stable'], ['Button group', 'actions', 'Two or three actions side by side', 'Stable'], ['Hyperlink', 'actions', 'Inline links in text', 'Stable'], ['Chip', 'actions', 'Filters and quick choices', 'Stable'],
-    ['Input field', 'inputs', 'Text entry with label and help', 'Stable'], ['Amount input', 'inputs', 'Rupee amounts with words below', 'New'], ['Search', 'inputs', 'Find within a list or the app', 'Stable'], ['Checkbox', 'inputs', 'Pick any number of options', 'Stable'], ['Radio button', 'inputs', 'Pick exactly one option', 'Stable'], ['Switch', 'inputs', 'Turn a setting on or off', 'Stable'], ['Toggle', 'inputs', 'Switch between two views', 'Stable'], ['Slider', 'inputs', 'Choose a value in a range', 'Stable'], ['Date picker', 'inputs', 'Pick a date or a range', 'Stable'], ['File uploader', 'inputs', 'Add documents and photos', 'Stable'], ['Segmented control', 'inputs', 'Switch between related views', 'Stable'],
-    ['App bar', 'navigation', 'Title and actions at the top', 'Stable'], ['Header', 'navigation', 'Page title with context', 'Stable'], ['Bottom navigation', 'navigation', 'Main sections of the app', 'Stable'], ['Side navigation', 'navigation', 'Sections on larger screens', 'Beta'], ['Tabs', 'navigation', 'Switch content in place', 'Stable'], ['Breadcrumb', 'navigation', 'Show where you are', 'Stable'], ['Menu', 'navigation', 'A list of actions', 'Stable'],
-    ['Toast', 'feedback', 'Short confirmation that goes away', 'Stable'], ['Tooltip', 'feedback', 'A hint on press or hover', 'Stable'], ['Dialog', 'feedback', 'Ask before something important', 'Stable'], ['Bottom sheet', 'feedback', 'Extra options from below', 'Stable'], ['Loaders', 'feedback', 'Show that something is working', 'Stable'], ['Progress tracker', 'feedback', 'Steps in a longer journey', 'Stable'], ['Onboarding and coachmark', 'feedback', 'Point out what is new', 'Stable'],
-    ['Cards', 'data', 'Group related content', 'Stable'], ['List row', 'data', 'One item in a list', 'Stable'], ['Data tables', 'data', 'Rows of numbers you can sort', 'Beta'], ['Avatar', 'data', 'A person or a business', 'Stable'], ['Badge', 'data', 'Counts and alerts', 'Stable'], ['Tag', 'data', 'Status at a glance', 'Stable'], ['Bank logos', 'data', 'Logos for every partner bank', 'Stable'], ['Accordion', 'data', 'Show and hide detail', 'Stable'], ['Carousel', 'data', 'Swipe through offers', 'Stable'], ['Content slider', 'data', 'Step through short content', 'New'], ['Divider', 'data', 'Separate groups', 'Stable']
+    ['Button', 'actions', 'Primary, secondary and tertiary actions'], ['Button group', 'actions', 'Two or three actions side by side'], ['Hyperlink', 'actions', 'Inline links in text'], ['Chip', 'actions', 'Filters and quick choices'],
+    ['Input field', 'inputs', 'Text entry with label and help'], ['Amount input', 'inputs', 'Rupee amounts with words below'], ['Search', 'inputs', 'Find within a list or the app'], ['Checkbox', 'inputs', 'Pick any number of options'], ['Radio button', 'inputs', 'Pick exactly one option'], ['Switch', 'inputs', 'Turn a setting on or off'], ['Toggle', 'inputs', 'Switch between two views'], ['Slider', 'inputs', 'Choose a value in a range'], ['Date picker', 'inputs', 'Pick a date or a range'], ['File uploader', 'inputs', 'Add documents and photos'], ['Segmented control', 'inputs', 'Switch between related views'],
+    ['App bar', 'navigation', 'Title and actions at the top'], ['Header', 'navigation', 'Page title with context'], ['Bottom navigation', 'navigation', 'Main sections of the app'], ['Side navigation', 'navigation', 'Sections on larger screens'], ['Tabs', 'navigation', 'Switch content in place'], ['Breadcrumb', 'navigation', 'Show where you are'], ['Menu', 'navigation', 'A list of actions'],
+    ['Toast', 'feedback', 'Short confirmation that goes away'], ['Tooltip', 'feedback', 'A hint on press or hover'], ['Dialog', 'feedback', 'Ask before something important'], ['Bottom sheet', 'feedback', 'Extra options from below'], ['Loaders', 'feedback', 'Show that something is working'], ['Progress tracker', 'feedback', 'Steps in a longer journey'], ['Onboarding and coachmark', 'feedback', 'Point out what is new'],
+    ['Cards', 'data', 'Group related content'], ['List row', 'data', 'One item in a list'], ['Data tables', 'data', 'Rows of numbers you can sort'], ['Avatar', 'data', 'A person or a business'], ['Badge', 'data', 'Counts and alerts'], ['Tag', 'data', 'Status at a glance'], ['Bank logos', 'data', 'Logos for every partner bank'], ['Accordion', 'data', 'Show and hide detail'], ['Carousel', 'data', 'Swipe through offers'], ['Content slider', 'data', 'Step through short content'], ['Divider', 'data', 'Separate groups']
   ];
   const ln = (w, c) => `<div class="xln" style="width:${w}px${c ? ';background:' + c : ''}"></div>`;
   const PV = {
@@ -246,7 +254,7 @@
   };
   let ccat = 'all';
   const CATS = ['actions', 'inputs', 'navigation', 'feedback', 'data'];
-  $('#cgrid').innerHTML = CL.map(([n, c, d, s]) => `<button class="cc" data-c="${c}" data-n="${n.toLowerCase()}" ${n === 'Button' ? 'data-go="#/components/playground"' : `data-toast="Opening ${n}"`}><div class="cpv">${PV[n] || ''}</div><div class="cb"><div class="row"><b>${n}</b><span class="st ${s === 'New' ? 'new' : s === 'Beta' ? 'beta' : ''}">${s}</span></div><small>${d}</small></div></button>`).join('');
+  $('#cgrid').innerHTML = CL.map(([n, c, d]) => `<button class="cc" data-c="${c}" data-n="${n.toLowerCase()}" ${n === 'Button' ? 'data-go="#/components/playground"' : `data-toast="Opening ${n}"`}><div class="cpv">${PV[n] || ''}</div><div class="cb"><div class="row"><b>${n}</b></div><small>${d}</small></div></button>`).join('');
   const cfilter = () => {
     const q = $('#cq').value.trim().toLowerCase();
     let n = 0;
@@ -286,7 +294,7 @@
     requestAnimationFrame(() => setTimeout(() => { $('#selsz').textContent = `W ${Math.round(pbtn.offsetWidth)} × H ${Math.round(pbtn.offsetHeight)}`; }, 360));
     const L = [];
     if (ctab === 'react') {
-      L.push(`<span class="cm">// Generated from the Figma properties</span>`, `<span class="tg">import</span> { Button } <span class="tg">from</span> <span class="sv">'@subzero/react'</span>;`, '', `<span class="tg">&lt;Button</span>`, `  <span class="at">variant</span>=<span class="sv">"${ST.variant}"</span>`, `  <span class="at">size</span>=<span class="sv">"${ST.size}"</span>`);
+      L.push(`<span class="cm">// Button configuration</span>`, `<span class="tg">import</span> { Button } <span class="tg">from</span> <span class="sv">'@am92/react-design-system'</span>;`, '', `<span class="tg">&lt;Button</span>`, `  <span class="at">variant</span>=<span class="sv">"${ST.variant}"</span>`, `  <span class="at">size</span>=<span class="sv">"${ST.size}"</span>`);
       if (ST.icon !== 'none') L.push(`  <span class="at">icon</span>=<span class="sv">"${ST.icon === 'leading' ? 'wallet-3-line' : 'arrow-right-line'}"</span>`, `  <span class="at">iconPosition</span>=<span class="sv">"${ST.icon}"</span>`);
       if (ST.state === 'disabled') L.push(`  <span class="at">disabled</span>`);
       if (ST.state === 'pressed') L.push(`  <span class="cm">// pressed is a visual state, set on touch</span>`);
@@ -329,18 +337,21 @@
   pgRender(false);
 
   /* ---------- Accessibility ---------- */
-  const CK = [['Contrast', 'Text 4.5:1 and icons 3:1 in light, dark and high contrast'], ['Labels', 'Every control has a name a screen reader can say'], ['Keyboard', 'Works without touch, in a logical focus order'], ['Touch size', 'Tap areas are at least 48 by 48px'], ['Text size', 'Layout holds at Aa, Aa+ and Aa++']];
-  const CVD = [['Actions', [100, 98, 100, 100, 96]], ['Inputs', [97, 94, 92, 100, 88]], ['Navigation', [100, 96, 90, 98, 94]], ['Feedback', [95, 90, 86, 100, 92]], ['Data display', [98, 84, 95, 93, 90]]];
-  const ccol = v => v >= 95 ? 'var(--pos)' : v >= 85 ? '#E8A200' : '#D84008';
-  $('#cov').innerHTML = `<div class="cvr h"><div>Component family</div>${CK.map(k => `<div>${k[0]}</div>`).join('')}</div>` + CVD.map(([f, vs]) => `<div class="cvr"><div>${f}</div>${vs.map((v, i) => `<div class="cel"><span>${v}%</span><div class="bar"><i style="--w:${v}%;background:${ccol(v)}"></i></div><div class="tip">${CK[i][1]}</div></div>`).join('')}</div>`).join('');
-  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } }), { threshold: .3 }).observe($('#cov'));
+  const CK = [
+    ['Contrast', 'Use a contrast ratio of at least 4.5:1 for text and 3:1 for icons and controls.'],
+    ['Labels', 'Give controls clear names that communicate their purpose.'],
+    ['Keyboard', 'Keep interaction available by keyboard and preserve a logical focus order.'],
+    ['Touch size', 'Use a minimum recommended target of 48 by 48px.'],
+    ['Text size', 'Let layouts adapt to the available text sizes without clipping content.']
+  ];
+  $('#cov').innerHTML = CK.map(([t, d], i) => `<article class="gd"><div class="gi">${String(i + 1).padStart(2, '0')}</div><h3>${t}</h3><p class="rule">${d}</p></article>`).join('');
 
   const GD = [
-    ['01', 'Colour contrast', 'Text needs 4.5:1 against its background. Large text, icons and borders need 3:1.', 'Check every theme, not just light.', 'Use colour tokens, never raw hex values.'],
-    ['02', 'Touch targets', 'Anything you can tap is at least 48 by 48px, with 8px between targets.', 'Pad small icons up to the full target.', 'Set min-width and min-height on the hit area.'],
+    ['01', 'Colour contrast', 'Aim for 4.5:1 for text and 3:1 for large text, icons and controls.', 'Check every theme, not just light.', 'Use colour tokens, never raw hex values.'],
+    ['02', 'Touch targets', 'Use targets of at least 48 by 48px, with 8px between targets.', 'Pad small icons up to the full target.', 'Set min-width and min-height on the hit area.'],
     ['03', 'Screen reader labels', 'Every control says what it is, what state it is in and what it does.', 'Write the label in the spec, even for icon buttons.', 'Use aria-label on icon buttons and announce changes.'],
-    ['04', 'Keyboard and focus', 'Everything works without touch, in the order you see it.', 'Show the focus ring in your specs.', 'Keep DOM order the same as visual order.'],
-    ['05', 'Text size', 'Layouts hold at all three text sizes without cutting words.', 'Test the longest string at Aa++.', 'Size text in rem and let containers grow.'],
+    ['04', 'Keyboard and focus', 'Support keyboard interaction in a logical focus order.', 'Show the focus ring in your specs.', 'Keep DOM order the same as visual order.'],
+    ['05', 'Text size', 'Let layouts adapt to all three text sizes without clipping content.', 'Test the longest string at Aa++.', 'Size text in rem and let containers grow.'],
     ['06', 'Motion', 'Motion explains a change. It never blocks or distracts.', 'Keep transitions short and purposeful.', 'Respect prefers-reduced-motion.']
   ];
   $('#gdg').innerHTML = GD.map(([i, h, r, d, c]) => `<article class="gd"><span class="gi">${i}</span><h3>${h}</h3><p class="rule">${r}</p><div class="gn"><b>Design</b><span>${d}</span><b>Code</b><span>${c}</span></div></article>`).join('');
@@ -351,7 +362,7 @@
     hi: { title: 'पैसे भेजें', name: 'रिया शाह', acct: 'बचत ••4821', amount: 'राशि', words: 'पच्चीस हज़ार रुपये', fav: 'पसंदीदा में सेव करें', cta: 'आगे बढ़ें' },
     gu: { title: 'પૈસા મોકલો', name: 'રિયા શાહ', acct: 'બચત ••4821', amount: 'રકમ', words: 'પચીસ હજાર રૂપિયા', fav: 'મનપસંદમાં સેવ કરો', cta: 'આગળ વધો' }
   };
-  const ph = $('#ph');
+  const ph = $('#ph'), dev = $('#pdev');
   const lum = h => {
     const c = h.match(/\w\w/g).map(x => { x = parseInt(x, 16) / 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); });
     return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
@@ -370,15 +381,15 @@
   cr('light');
   $$('.lab .seg', subRoot).forEach(s => seg(s, b => {
     const g = s.dataset.g, v = b.dataset.v;
-    if (g === 'th') { ph.classList.remove('dark', 'hc'); if (v !== 'light') ph.classList.add(v); cr(v); }
+    if (g === 'th') { ph.classList.remove('dark', 'hc'); if (v !== 'light') ph.classList.add(v); dev.removeAttribute('data-light'); dev.removeAttribute('data-dark'); dev.removeAttribute('data-highcontrast'); dev.setAttribute(v === 'light' ? 'data-light' : v === 'dark' ? 'data-dark' : 'data-highcontrast', ''); cr(v); }
     else if (g === 'ts') ph.style.setProperty('--ts', v);
     else setLg(v);
-    if (ph.animate) ph.animate([{ transform: 'rotateY(-8deg) scale(.98)' }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (dev.animate && !RM) dev.animate([{ transform: 'scale(var(--ps)) rotateY(-8deg)' }, { transform: 'scale(var(--ps))' }], { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)' });
   }));
 
   /* ---------- Command Palette ---------- */
   const IDX = [
-    ['Page', 'Home', 'Overview & hero'], ['Page', 'Get started', 'Figma, Storybook, install guides'], ['Page', 'Foundations', 'Colour, type, spacing, radius'], ['Page', 'Components', 'All 45+ components'], ['Page', 'Accessibility', 'Coverage, research, guidelines'], ['Page', 'Content', 'Voice, tone, India rules, words'],
+    ['Page', 'Home', 'Overview & hero'], ['Page', 'Get started', 'Figma setup, component playground, install guides'], ['Page', 'Foundations', 'Colour, type, spacing, radius'], ['Page', 'Components', '64 components · 40 documented entries'], ['Page', 'Accessibility', 'Guidelines, themes and text sizes'], ['Page', 'Content', 'Voice, tone, India rules, words'],
     ['Component', 'Accordion', 'Components'], ['Component', 'Amount input', 'Components'], ['Component', 'App bar', 'Components'], ['Component', 'Avatar', 'Components'], ['Component', 'Badge', 'Components'], ['Component', 'Bank logos', 'Components'], ['Component', 'Bottom navigation', 'Components'], ['Component', 'Bottom sheet', 'Components'], ['Component', 'Breadcrumb', 'Components'], ['Component', 'Button', 'Components'], ['Component', 'Button group', 'Components'], ['Component', 'Cards', 'Components'], ['Component', 'Carousel', 'Components'], ['Component', 'Checkbox', 'Components'], ['Component', 'Chip', 'Components'], ['Component', 'Content slider', 'Components'], ['Component', 'Data tables', 'Components'], ['Component', 'Date picker', 'Components'], ['Component', 'Dialog', 'Components'], ['Component', 'Divider', 'Components'], ['Component', 'File uploader', 'Components'], ['Component', 'Header', 'Components'], ['Component', 'Hyperlink', 'Components'], ['Component', 'Input field', 'Components'], ['Component', 'List row', 'Components'], ['Component', 'Menu', 'Components'], ['Component', 'Onboarding and coachmark', 'Components'], ['Component', 'Progress tracker', 'Components'], ['Component', 'Radio button', 'Components'], ['Component', 'Search', 'Components'], ['Component', 'Segmented control', 'Components'], ['Component', 'Side navigation', 'Components'], ['Component', 'Slider', 'Components'], ['Component', 'Switch', 'Components'], ['Component', 'Tabs', 'Components'], ['Component', 'Tag', 'Components'], ['Component', 'Toast', 'Components'], ['Component', 'Toggle', 'Components'], ['Component', 'Tooltip', 'Components'], ['Component', 'Loaders', 'Components'],
     ['Token', '$sz-spacing-zero', '0px'], ['Token', '$sz-spacing-deepfreeze', '2px'], ['Token', '$sz-spacing-quickfreeze', '4px'], ['Token', '$sz-spacing-gelid', '6px'], ['Token', '$sz-spacing-glacial', '8px'], ['Token', '$sz-spacing-frostbite', '12px'], ['Token', '$sz-spacing-bittercold', '16px'], ['Token', '$sz-spacing-cool', '20px'], ['Token', '$sz-spacing-mild', '24px'], ['Token', '$sz-spacing-pleasant', '28px'], ['Token', '$sz-spacing-warm', '32px'], ['Token', '$sz-spacing-tepid', '36px'], ['Token', '$sz-spacing-tropical', '40px'], ['Token', '$sz-spacing-hot', '44px'], ['Token', '$sz-spacing-blazing', '48px'], ['Token', '$sz-spacing-molten', '64px'], ['Token', '$sz-spacing-superheated', '80px'], ['Token', '$sz-spacing-meltdown', '96px'], ['Token', '$sz-spacing-whitehot', '112px'], ['Token', '$sz-spacing-plasma', '128px'],
     ['Token', '$sz-radius-zero', '0px radius'], ['Token', '$sz-radius-quickfreeze', '4px radius'], ['Token', '$sz-radius-glacial', '8px radius'], ['Token', '$sz-radius-frostbite', '12px radius'], ['Token', '$sz-radius-mild', '24px radius'], ['Token', '$sz-radius-pill', '999px radius'],
@@ -387,7 +398,7 @@
     ['Pattern', 'OTP entry', 'Patterns'], ['Pattern', 'KYC progress', 'Patterns'], ['Pattern', 'UPI payment', 'Patterns'], ['Pattern', 'Autopay setup', 'Patterns'],
     ['Content', 'Error messages', 'Give a solution, avoid “error”'], ['Content', 'Empty states', 'Heading, body, verb CTA'], ['Content', 'Placeholders', 'Show the format'], ['Content', 'Voice and tone', 'Simple, trustworthy, purposeful'], ['Content', 'House rules', 'Dates, numbers, punctuation'],
     ['Foundation', 'High contrast mode', 'Accessibility'], ['Foundation', 'Colour', 'Action, support, neutral'], ['Foundation', 'Typography', 'Lato'], ['Foundation', 'Spacing', 'zero to plasma'], ['Foundation', 'Elevation', '0 to 24dp'],
-    ['Guide', 'Enable the Figma library', 'Get started'], ['Guide', 'Install for web (npm)', 'Get started'], ['Guide', 'Install for Android (Gradle)', 'Get started'], ['Guide', 'Install for iOS (XCFramework)', 'Get started']
+    ['Guide', 'View Figma setup guide', 'Get started'], ['Guide', 'Install for web (npm)', 'Get started'], ['Guide', 'Install for Android (Gradle)', 'Get started'], ['Guide', 'Install for iOS (XCFramework)', 'Get started']
   ];
   const pal = $('#pal'), q = $('#q');
   let sel = 0, hits = [];
@@ -399,7 +410,7 @@
       ? hits.map((h, i) => `<button role="option" aria-selected="${i === sel}" class="${i === sel ? 'on' : ''}" data-i="${i}"><span class="ty">${h[0]}</span><b>${h[1]}</b><span class="ds">${h[2]}</span></button>`).join('')
       : `<div class="none">Nothing matches "${q.value.replace(/</g, '&lt;')}". Try a component name, like Button, or a token, like glacial.</div>`;
   };
-  const FR = { 'Home': '#/', 'Colour': '#/foundations/colour', 'Typography': '#/foundations/type', 'Spacing': '#/foundations/spacing', 'Elevation': '#/foundations/elevation', 'High contrast mode': '#/accessibility/themes', 'Enable the Figma library': '#/start/designers', 'Install for web (npm)': '#/start/web', 'Install for Android (Gradle)': '#/start/android', 'Install for iOS (XCFramework)': '#/start/ios', 'Error messages': '#/content/tone', 'Empty states': '#/content/tone', 'Placeholders': '#/content/tone', 'Voice and tone': '#/content/voice', 'House rules': '#/content/india' };
+  const FR = { 'Home': '#/', 'Colour': '#/foundations/colour', 'Typography': '#/foundations/type', 'Spacing': '#/foundations/spacing', 'Elevation': '#/foundations/elevation', 'High contrast mode': '#/accessibility/themes', 'View Figma setup guide': '#/start/designers', 'Install for web (npm)': '#/start/web', 'Install for Android (Gradle)': '#/start/android', 'Install for iOS (XCFramework)': '#/start/ios', 'Error messages': '#/content/tone', 'Empty states': '#/content/tone', 'Placeholders': '#/content/tone', 'Voice and tone': '#/content/voice', 'House rules': '#/content/india' };
   const go = i => {
     const h = hits[i];
     if (!h) return;
@@ -509,7 +520,7 @@
 
   /* Spacing temperature scroll driver (only when Foundations is active) */
   function frame() {
-    if (curPage === 'foundations' && !mob()) {
+    if (curPage === 'foundations' && !mob() && !RM) {
       const r = temp.getBoundingClientRect(), len = temp.offsetHeight - innerHeight;
       if (len > 0) {
         const p = cl(-r.top / len);
