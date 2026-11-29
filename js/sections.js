@@ -438,6 +438,7 @@
   const impRun = r => {
     if (!r) return;
     [...r.querySelectorAll('.imp b')].forEach(b => {
+      if (b.dataset.n === undefined) { const m = b.textContent.trim().match(/^(\D*)([\d.]+)(.*)$/); if (!m) return; b.dataset.p = m[1]; b.dataset.n = m[2]; b.dataset.s = m[3]; }
       const n = +b.dataset.n, dec = String(b.dataset.n).includes('.') ? 1 : 0, pre = b.dataset.p || '', suf = b.dataset.s || '';
       const t0 = performance.now();
       const st = t => {
