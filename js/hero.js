@@ -99,6 +99,35 @@
     H.style.setProperty('--vh', vh + 'px');
     const reduced = RMQ.matches;
 
+    /* phones and portrait tablets: no pinned assembly. Text reveals on load; the device + theme switch live in their own full-viewport section. */
+    const heroVis = $('#heroVis'), dslot = $('#dsecSlot');
+    if (heroVis) { const home = mode === 'm' ? dslot : $('#final'); if (heroVis.parentNode !== home) home.appendChild(heroVis); }
+    if (mode === 'm') {
+      st = null; tl = null;
+      ctx = gsap.context(() => {
+        const head = $('#dsecHead'), top = 72, bottom = 28, gaps = 40 + 18 + 48 + 8;
+        const hh = head ? head.getBoundingClientRect().height : 140;
+        const dsc = Math.max(.26, Math.min(.9, (vh - top - bottom - gaps - hh) / 820, (vw - 48) / 380));
+        H.style.setProperty('--dsc', dsc.toFixed(4));
+        finalState();
+        gsap.set(heroThemeEl, { opacity: 1, y: 0, pointerEvents: 'auto' });
+        const h1l = $$('#heroTitle .l>span'), subl = $$('.copy .sub .l>span'), ctas = $$('.ctas .btn'), cards = $$('#cards .card');
+        if (!reduced) {
+          gsap.set([h1l, subl], { yPercent: 112 }); gsap.set(ctas, { opacity: 0, x: -14 }); gsap.set(eyebrowEl, { autoAlpha: 0 });
+          gsap.set(cards, { clipPath: 'inset(0 0 100% 0)', opacity: 0 });
+          gsap.timeline({ delay: .15 })
+            .to(eyebrowEl, { autoAlpha: 1, duration: .5, ease: 'none' }, 0)
+            .to(h1l, { yPercent: 0, duration: .8, stagger: .12, ease: 'power3.out' }, .1)
+            .to(subl, { yPercent: 0, duration: .7, stagger: .1, ease: 'power3.out' }, .6)
+            .to(ctas, { opacity: 1, x: 0, duration: .55, stagger: .12, ease: 'power2.out' }, .95)
+            .to(cards, { opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .7, stagger: .15, ease: 'power2.inOut' }, 1.15)
+            .set([...ctas, ...cards], { clearProps: 'transform,clipPath,opacity' });
+        }
+      }, stage);
+      built = true; H.classList.remove('js-pending', 'hero-static');
+      return;
+    }
+
     ctx = gsap.context(() => {
       const sr0 = stage.getBoundingClientRect(), W = stage.clientWidth, Hv = stage.clientHeight, NAV = parseFloat(getComputedStyle(H).getPropertyValue('--nav-h')) || 64, Hh = Hv - NAV;
       /* Hv: whole stage (the stage runs under the fixed nav). Hh: the usable area below it. */

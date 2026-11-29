@@ -87,7 +87,7 @@
     if (!mq || !mqPathEl) return;
     mqPathEl.setAttribute('d', `M0 ${MQ_Y} H${MQ_W * 8}`); /* visible window is x 0..1440; offsets are always <= 0; the path must outlast every unit */
     const unit = () => `<tspan class="mq-unit">${MQS.map(([n, l]) =>
-      `<tspan class="mq-num">${n}</tspan><tspan class="mq-lbl" dx="18">${l}</tspan><tspan class="mq-sep" dx="${MQ_GAP}">◆</tspan><tspan dx="${MQ_GAP}">&#160;</tspan>`).join('')}</tspan>`;
+      `<tspan class="mq-num">${n}</tspan><tspan class="mq-lbl" dx="18" dy="-1">${l}</tspan><tspan class="mq-sep" dx="${MQ_GAP}" dy="-1">◆</tspan><tspan dx="${MQ_GAP}" dy="2">&#160;</tspan>`).join('')}</tspan>`;
     mq.setAttribute('startOffset', '0');
     mq.innerHTML = unit() + unit();
     const units = mq.querySelectorAll('.mq-unit'), txt = mq.parentNode;
@@ -438,6 +438,7 @@
   const impRun = r => {
     if (!r) return;
     [...r.querySelectorAll('.imp b')].forEach(b => {
+      if (b.dataset.n === undefined) { const m = b.textContent.trim().match(/^(\D*)([\d.]+)(.*)$/); if (!m) return; b.dataset.p = m[1]; b.dataset.n = m[2]; b.dataset.s = m[3]; }
       const n = +b.dataset.n, dec = String(b.dataset.n).includes('.') ? 1 : 0, pre = b.dataset.p || '', suf = b.dataset.s || '';
       const t0 = performance.now();
       const st = t => {
