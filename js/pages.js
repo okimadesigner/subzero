@@ -269,13 +269,21 @@
     ccat = CATS.includes(c) ? c : 'all';
     $$('#cflt button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === ccat));
     cfilter();
+    const on = $('#cflt button[aria-pressed=true]');
+    if (on) requestAnimationFrame(() => centerChip(on));
   }
+  /* Bring the filtered grid into view when a category is picked from further down the page */
+  const showGrid = () => {
+    const g = $('#cgrid'), top = g.getBoundingClientRect().top;
+    if (top < 130 || top > innerHeight * .6) scrollTo({ top: top + scrollY - 140, behavior: RM ? 'auto' : 'smooth' });
+  };
   $$('#cflt button').forEach(b => {
     const k = b.dataset.c;
     b.querySelector('i').textContent = k === 'all' ? CL.length : CL.filter(x => x[1] === k).length;
     b.addEventListener('click', () => {
       history.replaceState(null, '', k === 'all' ? '#/components' : '#/components/' + k);
       setCat(k);
+      showGrid();
     });
   });
   $('#cq').addEventListener('input', cfilter);
@@ -448,6 +456,14 @@
 
   /* ---------- Subnav Scrollspy ---------- */
   const spies = $$('.subnav', subRoot).map(sn => ({ sn, links: [...sn.querySelectorAll('a[data-s]')] })).filter(x => x.links.length);
+  /* Keep the active chip centred inside its horizontally scrolling rail (never moves the page) */
+  const centerChip = el => {
+    const rail = el && el.closest('.sni');
+    if (!rail || rail.scrollWidth <= rail.clientWidth + 1) return;
+    const rr = rail.getBoundingClientRect(), er = el.getBoundingClientRect();
+    const left = Math.max(0, Math.min(rail.scrollWidth - rail.clientWidth, rail.scrollLeft + er.left - rr.left - (rr.width - er.width) / 2));
+    rail.scrollTo({ left, behavior: RM ? 'auto' : 'smooth' });
+  };
   const spy = () => {
     spies.forEach(({ sn, links }) => {
       if (!sn.offsetParent) return;
@@ -456,7 +472,9 @@
         const el = document.getElementById(a.dataset.s);
         if (el && el.getBoundingClientRect().top < innerHeight * .4) on = a;
       });
+      const prev = links.find(a => a.classList.contains('on'));
       links.forEach(a => a.classList.toggle('on', a === on));
+      if (on && on !== prev) centerChip(on);
     });
   };
   addEventListener('scroll', spy, { passive: true });
@@ -517,6 +535,11 @@
     }
   }
   addEventListener('hashchange', route);
+  /* Re-clicking a link whose hash is already current fires no hashchange, so scroll to it explicitly */
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="#/"]');
+    if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); route(); }
+  });
 
   /* Spacing temperature scroll driver (only when Foundations is active) */
   function frame() {

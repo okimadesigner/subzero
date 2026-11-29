@@ -275,9 +275,20 @@ html[data-highcontrast] .ctb,html[data-sz=hc] .ctb{background:#000;border:2px so
   .fintro{width:82vw;padding-right:0}
   .fc{width:82vw}.fc .md{height:62vw;max-height:34vh}
   .fc .rr{touch-action:pan-y}
-  .ctabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-24px;padding-inline:24px}
+  .ctabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .cbox .ctabs{margin-inline:-16px;padding-inline:16px}
   .ctabs::-webkit-scrollbar{display:none}
-  .ctabs button{flex:none;height:36px;padding:0 14px;font-size:13px}
+  .ctabs button{flex:none;height:34px;padding:0 14px;font-size:13px}
+  .cbox{padding:20px 16px;gap:18px;min-height:0;margin-top:32px;border-radius:24px}
+  .cbad,.cgood{font-size:24px;min-height:2.6em;margin-top:8px}
+  .rules{padding-top:14px;gap:6px}.rules span{padding:5px 10px;font-size:12px}
+  .rules .cnote,.rules .sp{margin-left:0;flex-basis:100%}
+  .fc .md:has(.mini){height:auto;max-height:none;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:18px 14px}
+  .fc .md:has(.mini) .live{position:static;display:block}
+  .fc .md:has(.mini) .mini{position:static;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+  .fc .md:has(.mini) .mini button{flex:none}
+  .a11y{width:100%;padding:20px}
+  .fc .bd{padding:20px 22px 22px}
   .fc:hover{transform:none;box-shadow:none}
   .fc p{min-height:0}
   .cont{padding:72px 0}.ai{padding:24px 0 72px}.who{padding:24px 0 72px}.news{padding:0 0 72px}
