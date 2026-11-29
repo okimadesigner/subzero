@@ -83,7 +83,7 @@
   const GATHER_M = { appbar: [-170, -190], card: [10, -215], chips: [-100, -120], 'c-appbar': [-170, 40], 'c-chips': [-12, 64] };
   const MASS = { appbar: .6, title: .3, card: .8, chips: .5, vars: 1, 'c-appbar': .8, 'c-chips': 1, 'c-card': .6, 'c-map': .5, 'c-fab': .4 };
 
-  let ctx = null, st = null, tl = null, auto = null, frags = [], mode = 'd', built = false;
+  let ctx = null, st = null, tl = null, auto = null, frags = [], mode = 'd', built = false, mobPlayed = false;
 
   const rel = (el, sr) => { const r = el.getBoundingClientRect(); return { left: r.left - sr.left, top: r.top - sr.top, right: r.right - sr.left, bottom: r.bottom - sr.top, width: r.width, height: r.height, cx: r.left - sr.left + r.width / 2, cy: r.top - sr.top + r.height / 2 }; };
   const slot = n => app.querySelector(`[data-slot="${n}"]`);
@@ -112,16 +112,23 @@
         finalState();
         gsap.set(heroThemeEl, { opacity: 1, y: 0, pointerEvents: 'auto' });
         const h1l = $$('#heroTitle .l>span'), subl = $$('.copy .sub .l>span'), ctas = $$('.ctas .btn'), cards = $$('#cards .card');
-        if (!reduced) {
-          gsap.set([h1l, subl], { yPercent: 112 }); gsap.set(ctas, { opacity: 0, x: -14 }); gsap.set(eyebrowEl, { autoAlpha: 0 });
-          gsap.set(cards, { clipPath: 'inset(0 0 100% 0)', opacity: 0 });
-          gsap.timeline({ delay: .15 })
-            .to(eyebrowEl, { autoAlpha: 1, duration: .5, ease: 'none' }, 0)
-            .to(h1l, { yPercent: 0, duration: .8, stagger: .12, ease: 'power3.out' }, .1)
-            .to(subl, { yPercent: 0, duration: .7, stagger: .1, ease: 'power3.out' }, .6)
-            .to(ctas, { opacity: 1, x: 0, duration: .55, stagger: .12, ease: 'power2.out' }, .95)
-            .to(cards, { opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .7, stagger: .15, ease: 'power2.inOut' }, 1.15)
-            .set([...ctas, ...cards], { clearProps: 'transform,clipPath,opacity' });
+        if (!reduced && !mobPlayed) {
+          const ready = document.fonts.status === 'loaded'; /* a late font load rebuilds: wait for it so the reveal is never cut short */
+          gsap.set(ctas, { opacity: 0, x: -14 }); gsap.set(cards, { clipPath: 'inset(0 0 100% 0)', opacity: 0 });
+          if (FX && FX.copyPlay) {
+            gsap.set([h1l, subl], { yPercent: 0 }); gsap.set(eyebrowEl, { autoAlpha: 1 });
+            FX.copyPlay(ready);
+          } else {
+            gsap.set([h1l, subl], { yPercent: 112 }); gsap.set(eyebrowEl, { autoAlpha: 0 });
+            if (ready) gsap.timeline({ delay: .15 }).to(eyebrowEl, { autoAlpha: 1, duration: .5, ease: 'none' }, 0).to(h1l, { yPercent: 0, duration: .8, stagger: .12, ease: 'power3.out' }, .1).to(subl, { yPercent: 0, duration: .7, stagger: .1, ease: 'power3.out' }, .6);
+          }
+          if (ready) {
+            mobPlayed = true;
+            gsap.timeline({ delay: FX && FX.copyPlay ? 1.5 : 1.0 })
+              .to(ctas, { opacity: 1, x: 0, duration: .55, stagger: .12, ease: 'power2.out' }, 0)
+              .to(cards, { opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .7, stagger: .15, ease: 'power2.inOut' }, .2)
+              .set([...ctas, ...cards], { clearProps: 'transform,clipPath,opacity' });
+          }
         }
       }, stage);
       built = true; H.classList.remove('js-pending', 'hero-static');
