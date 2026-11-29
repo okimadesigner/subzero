@@ -158,7 +158,7 @@
 
   /* ---------- copy reveal: letters for the eyebrow and headline, words for the sub (time-based, plays once the copy lands) ---------- */
   const COPY_AT = .83, COPY_RESET = .78;
-  let copyTL = null, copyShown = false;
+  let copyTL = null, copyShown = false, copyOut = null, copyParts = null;
   const splitInto = (root, unit) => {
     const out = [];
     const walk = node => {
@@ -194,18 +194,26 @@
       .fromTo(hc, { opacity: 0, yPercent: 55 }, { opacity: 1, yPercent: 0, duration: 1, stagger: .02, ease: 'expo.out' }, .12)
       .fromTo(sw, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .8, stagger: .035, ease: 'expo.out' }, .9)
       .call(swell, null, .05);
-    for (let k = 0; k < 12; k++) copyTL.call(() => { if (!copyTL.reversed()) sparkle(k); }, null, .2 + k * .08);
+    for (let k = 0; k < 12; k++) copyTL.call(() => sparkle(k), null, .2 + k * .08);
   };
   const copyUpdate = p => {
     if (!copyTL) return;
     if (p >= COPY_AT && !copyShown) {
       copyShown = true;
       const now = performance.now();
-      copyTL.timeScale(1).reversed(false);
+      if (copyOut) { copyOut.kill(); copyOut = null; }
       if (now < quietUntil || now < muteUntil) copyTL.progress(1); else copyTL.restart();
     } else if (p < COPY_RESET && copyShown) {
       copyShown = false;
-      if (performance.now() < quietUntil || performance.now() < muteUntil) copyTL.pause(0); else copyTL.timeScale(2.4).reverse();
+      if (performance.now() < quietUntil || performance.now() < muteUntil) { if (copyOut) { copyOut.kill(); copyOut = null; } copyTL.pause(0); } else {
+        /* exit mirrors the entrance: same order and stagger, letters settle back down as they fade */
+        const { ec, hc, sw } = copyParts, done = () => { copyOut = null; copyTL.pause(0); };
+        copyTL.pause();
+        copyOut = gsap.timeline({ onComplete: done })
+          .to(ec, { opacity: 0, y: 6, duration: .35, stagger: .01, ease: 'power2.inOut', overwrite: true }, 0)
+          .to(hc, { opacity: 0, yPercent: 55, duration: .55, stagger: .014, ease: 'power2.inOut', overwrite: true }, .05)
+          .to(sw, { opacity: 0, y: 10, duration: .4, stagger: .02, ease: 'power2.inOut', overwrite: true }, .3);
+      }
     }
   };
 
