@@ -215,7 +215,7 @@ html[data-highcontrast] .sz-subpages .ch button[aria-pressed=true],html[data-sz=
 .sz-subpages .ctabs{display:flex;align-items:center;gap:4px;padding:12px 12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
 .sz-subpages .ctabs button{height:38px;padding:0 14px;font-size:14px;font-weight:700;color:#A8A8A8;border-bottom:2px solid transparent}
 .sz-subpages .ctabs button[aria-pressed=true]{color:#fff;border-color:#ED1164}
-.sz-subpages .ctabs .cp{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:13px;color:#C9C9C9;height:32px;padding:0 10px;border:1px solid rgba(255,255,255,.18);border-radius:8px;margin-bottom:6px}
+.sz-subpages .ctabs .cp{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:13px;color:#C9C9C9;height:32px;padding:0 10px;border:1px solid rgba(255,255,255,.18);border-radius:8px;margin-bottom:6px;flex-direction:row;background:transparent;overflow:visible;white-space:nowrap;line-height:1}
 .sz-subpages pre{flex:1;padding:22px;font:400 14px/1.75 'JetBrains Mono',monospace;overflow:auto;white-space:pre;margin:0}
 .sz-subpages pre .ln{display:block;border-radius:4px;padding:0 6px;margin:0 -6px;transition:background 1.2s}
 .sz-subpages pre .ln.fl{background:rgba(237,17,100,.28);transition:none}

@@ -182,12 +182,18 @@
     return out;
   };
   const buildCopy = () => {
-    if (copyTL) return;
-    const eb = $('#eyebrow'), h1 = $('#heroTitle'), sub = $('#heroSub');
-    if (!eb || !h1 || !sub || !window.gsap) return;
-    const ebT = eb.textContent, h1T = h1.textContent;
-    h1.setAttribute('aria-label', h1T); eb.setAttribute('aria-label', ebT);
-    const ec = splitInto(eb, 'char'), hc = splitInto(h1, 'char'), sw = splitInto(sub, 'word');
+    /* hero.js builds inside a gsap context that reverts on rebuild, which wipes these tweens: re-create them whenever they are gone */
+    if (copyTL && copyTL.getChildren(false).length) return;
+    if (!window.gsap) return;
+    if (!copyParts) {
+      const eb = $('#eyebrow'), h1 = $('#heroTitle'), sub = $('#heroSub');
+      if (!eb || !h1 || !sub) return;
+      h1.setAttribute('aria-label', h1.textContent); eb.setAttribute('aria-label', eb.textContent);
+      copyParts = { ec: splitInto(eb, 'char'), hc: splitInto(h1, 'char'), sw: splitInto(sub, 'word') };
+    }
+    const { ec, hc, sw } = copyParts;
+    if (copyOut) { copyOut.kill(); copyOut = null; }
+    copyShown = false;
     gsap.set([...ec, ...hc, ...sw], { opacity: 0 });
     copyTL = gsap.timeline({ paused: true })
       .fromTo(ec, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .6, stagger: .014, ease: 'expo.out' }, 0)
@@ -195,8 +201,7 @@
       .fromTo(sw, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .8, stagger: .035, ease: 'expo.out' }, .9)
       .call(swell, null, .05);
     for (let k = 0; k < 12; k++) copyTL.call(() => sparkle(k), null, .2 + k * .08);
-  };
-  const copyUpdate = p => {
+  };  const copyUpdate = p => {
     if (!copyTL) return;
     if (p >= COPY_AT && !copyShown) {
       copyShown = true;
