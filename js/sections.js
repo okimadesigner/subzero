@@ -77,36 +77,30 @@
     ['3', 'Text sizes'],
     ['48px', 'Recommended touch target']
   ];
-  const mq = $('#mq'), mqSec = $('#mqSec'), mqPathEl = $('#mqPath'), mqSvg = $('#mqSvg');
-  const MQ_W = 1440, MQ_H = 100, MQ_Y = 50, MQ_GAP = 40;
+  const mq = $('#mq'), mqSec = $('#mqSec');
   let mqUnitLen = 0, mqHover = false, mqDir = -1, mqv = 0, mqx = 0, mqDrag = null, mqTry = 0;
 
   /* Seamless loop: the text is one repeating unit on a straight path. The unit's period is measured from the
      real glyph positions (getComputedTextLength() ignores dx), so wrapping by one period is exact. */
   function buildMq() {
-    if (!mq || !mqPathEl) return;
-    mqPathEl.setAttribute('d', `M0 ${MQ_Y} H${MQ_W * 8}`); /* visible window is x 0..1440; offsets are always <= 0; the path must outlast every unit */
-    const unit = () => `<tspan class="mq-unit">${MQS.map(([n, l]) =>
-      `<tspan class="mq-num">${n}</tspan><tspan class="mq-lbl" dx="18" dy="-1">${l}</tspan><tspan class="mq-sep" dx="${MQ_GAP}" dy="-1">◆</tspan><tspan dx="${MQ_GAP}" dy="2">&#160;</tspan>`).join('')}</tspan>`;
-    mq.setAttribute('startOffset', '0');
-    mq.innerHTML = unit() + unit();
-    const units = mq.querySelectorAll('.mq-unit'), txt = mq.parentNode;
-    if (units.length < 2 || !units[0].getComputedTextLength()) { mqUnitLen = 0; return; } /* not rendered yet (another page is showing, or fonts pending): retried from the frame loop */
-    const first = units[0].textContent.length;
-    const L = txt.getStartPositionOfChar(first).x - txt.getStartPositionOfChar(0).x;
-    if (!(L > 50)) { mqUnitLen = 0; return; }
-    const n = Math.ceil(MQ_W / L) + 1; /* enough units to cover the window at any offset */
+    if (!mq) return;
+    const unit = () => `<span class="mq-unit">${MQS.map(([n, l]) =>
+      `<span class="mq-item"><b class="mq-num">${n}</b><span class="mq-lbl">${l}</span><i class="mq-sep" aria-hidden="true">◆</i></span>`).join('')}</span>`;
+    mq.innerHTML = unit();
+    const L = mq.firstElementChild.getBoundingClientRect().width;
+    if (!(L > 50)) { mqUnitLen = 0; return; } /* not rendered yet (another page is showing, or fonts pending): retried from the frame loop */
+    const n = Math.ceil(Math.max(innerWidth, mqSec.clientWidth) / L) + 1;
     mq.innerHTML = Array.from({ length: n }, unit).join('');
-    mq.setAttribute('startOffset', mqx.toFixed(2));
     mqUnitLen = L;
+    mq.style.transform = `translate3d(${mqx.toFixed(2)}px,0,0)`;
   }
   if (mq) {
     buildMq();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildMq);
-    addEventListener('resize', () => { if (!mqUnitLen) buildMq(); });
+    addEventListener('resize', buildMq);
 
     /* hover slows it; drag moves it with momentum, then it eases back to cruising in the direction you threw it */
-    const mqScale = () => { const r = mqSvg.getBoundingClientRect(); return Math.max(r.width / MQ_W, r.height / MQ_H) || 1; };
+    const mqScale = () => 1;
     let lastT = 0;
     mqSec.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') mqHover = true; });
     mqSec.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') mqHover = false; });
@@ -497,7 +491,7 @@
       }
       mqx = ((mqx % mqUnitLen) - mqUnitLen) % mqUnitLen;
       const off = mqx.toFixed(2);
-      if (off !== lastOff) { lastOff = off; mq.setAttribute('startOffset', off); }
+      if (off !== lastOff) { lastOff = off; mq.style.transform = `translate3d(${off}px,0,0)`; }
     }
 
     if (fnd && ftrack) {
