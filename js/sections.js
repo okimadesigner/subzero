@@ -87,7 +87,7 @@
     if (!mq || !mqPathEl) return;
     mqPathEl.setAttribute('d', `M0 ${MQ_Y} H${MQ_W * 8}`); /* visible window is x 0..1440; offsets are always <= 0; the path must outlast every unit */
     const unit = () => `<tspan class="mq-unit">${MQS.map(([n, l]) =>
-      `<tspan class="mq-num">${n}</tspan><tspan class="mq-lbl" dx="18" dy="-4">${l}</tspan><tspan class="mq-sep" dx="${MQ_GAP}" dy="-3">◆</tspan><tspan dx="${MQ_GAP}" dy="7">&#160;</tspan>`).join('')}</tspan>`;
+      `<tspan class="mq-num">${n}</tspan><tspan class="mq-lbl" dx="18" dy="-1">${l}</tspan><tspan class="mq-sep" dx="${MQ_GAP}" dy="-1">◆</tspan><tspan dx="${MQ_GAP}" dy="2">&#160;</tspan>`).join('')}</tspan>`;
     mq.setAttribute('startOffset', '0');
     mq.innerHTML = unit() + unit();
     const units = mq.querySelectorAll('.mq-unit'), txt = mq.parentNode;
