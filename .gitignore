@@ -1,0 +1,8 @@
+teaser/
+.agents/
+skills-lock.json
+serve.py
+*.png
+.vscode/
+.DS_Store
+Thumbs.db

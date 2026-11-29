@@ -1,0 +1,856 @@
+/* Subzero 2.0 — Film Stage Routes (?capture&stage=<scene>)
+   Strictly scoped under html.sz-stage so the normal website is 100% untouched. */
+
+html.sz-stage,
+html.sz-stage body {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden !important;
+  scrollbar-width: none !important;
+}
+html.sz-stage::-webkit-scrollbar,
+html.sz-stage body::-webkit-scrollbar {
+  display: none !important;
+}
+
+html.sz-stage[data-stage-bg="transparent"],
+html.sz-stage[data-stage-bg="transparent"] body,
+html.sz-stage[data-stage-bg="transparent"] .page,
+html.sz-stage[data-stage-bg="transparent"] .stage,
+html.sz-stage[data-stage-bg="transparent"] .sz-page,
+html.sz-stage[data-stage-bg="transparent"] .fs,
+html.sz-stage[data-stage-bg="transparent"] .lab,
+html.sz-stage[data-stage-bg="transparent"] .pg,
+html.sz-stage[data-stage-bg="transparent"] .cont,
+html.sz-stage[data-stage-bg="transparent"] .ai,
+html.sz-stage[data-stage-bg="transparent"] .who,
+html.sz-stage[data-stage-bg="transparent"] .temp .pin {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+html.sz-stage[data-stage-bg="near-white"] body { background: #F8F8FA !important; }
+html.sz-stage[data-stage-bg="graphite"] body { background: #161618 !important; }
+html.sz-stage[data-stage-bg="crimson-tint"] body { background: #230914 !important; }
+
+/* Disable non-deterministic CSS transitions during frame-by-frame capture */
+html.sz-stage *,
+html.sz-stage *::before,
+html.sz-stage *::after {
+  transition: none !important;
+  cursor: none !important;
+}
+
+/* Never show top navbar, palette, toast, footer, or cue on film stage */
+html.sz-stage #szNav,
+html.sz-stage #pal,
+html.sz-stage #tst,
+html.sz-stage footer,
+html.sz-stage #cue,
+html.sz-stage #cardsFlow,
+html.sz-stage #mqSec,
+html.sz-stage #fnd,
+html.sz-stage #news,
+html.sz-stage .phd,
+html.sz-stage .subnav {
+  display: none !important;
+}
+
+/* Force any [data-rv] elements inside active stage to full visibility */
+html.sz-stage [data-rv] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Disable the subtle noise overlay on .stage::before when capturing transparent plates (Remotion adds Grain) */
+html.sz-stage[data-stage-bg="transparent"] .stage::before,
+html.sz-stage[data-stage-bg="transparent"] .stage-light {
+  display: none !important;
+}
+
+/* ---------- Default hide all main sections on stage; enable per active scene ---------- */
+html.sz-stage #pageHome > .hero,
+html.sz-stage #pageHome > .sz-sections > section,
+html.sz-stage .sz-subpages .sz-page {
+  display: none !important;
+}
+
+/* ---------- S1 & S11: Mark & Hero Assembly ---------- */
+html.sz-stage[data-stage="s1"] #pageHome,
+html.sz-stage[data-stage="s11"] #pageHome {
+  display: block !important;
+}
+html.sz-stage[data-stage="s1"] #pageHome > .hero,
+html.sz-stage[data-stage="s11"] #pageHome > .hero {
+  display: block !important;
+}
+html.sz-stage[data-stage="s1"] .stage,
+html.sz-stage[data-stage="s11"] .stage {
+  height: 100vh !important;
+  width: 100vw !important;
+}
+html.sz-stage[data-stage="s1"][data-sub="mark"] .frags,
+html.sz-stage[data-stage="s1"][data-sub="mark"] .final,
+html.sz-stage[data-stage="s1"][data-sub="mark"] .stage-grid,
+html.sz-stage[data-stage="s11"] .frags,
+html.sz-stage[data-stage="s11"] .final,
+html.sz-stage[data-stage="s11"] .stage-grid {
+  display: none !important;
+}
+html.sz-stage[data-stage="s1"][data-sub="mark"] .logo {
+  --mk: 410px !important;
+  --mk-face: #ED1164;
+  --mk-deep: #7B103F;
+  --mk-edge: #5C0A2E;
+  --mk-edge-o: 0.92;
+  --mk-sw: 0.42;
+  --mk-o0: 0.84;
+  --mk-o1: 0.98;
+  --mk-shadow: transparent;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+html.sz-stage[data-stage="s11"] .logo {
+  --mk: 420px !important;
+  --mk-shadow: transparent;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+html.sz-stage[data-stage="s1"][data-sub="mark"] .logo .wm {
+  fill: var(--sz-stage-wm, var(--ds-colour-typoPrimary)) !important;
+}
+html.sz-stage[data-stage="s11"] .logo .wm {
+  display: none !important;
+}
+html.sz-stage[data-stage="s1"][data-sub="assembly"] #copy {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+html.sz-stage[data-stage="s1"][data-sub="assembly"] .logo,
+html.sz-stage[data-stage="s1"][data-sub="assembly"] .hero-theme {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* ---------- S2: Theme Ripple (Matched phone geometry with S1b end; only #heroTheme appears) ---------- */
+html.sz-stage[data-stage="s2"] #pageHome { display: block !important; }
+html.sz-stage[data-stage="s2"] #pageHome > .hero { display: block !important; }
+html.sz-stage[data-stage="s2"] .stage { height: 100vh !important; width: 100vw !important; }
+html.sz-stage[data-stage="s2"] .logo,
+html.sz-stage[data-stage="s2"] .frags,
+html.sz-stage[data-stage="s2"] #fragsCode,
+html.sz-stage[data-stage="s2"] #phs,
+html.sz-stage[data-stage="s2"] #screenSheen,
+html.sz-stage[data-stage="s2"] .payload,
+html.sz-stage[data-stage="s2"] .fly-chip,
+html.sz-stage[data-stage="s2"] .stage-grid {
+  display: none !important;
+}
+html.sz-stage[data-stage="s2"] #copy {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+html.sz-stage[data-stage="s2"] #devWrap,
+html.sz-stage[data-stage="s2"] #bezel,
+html.sz-stage[data-stage="s2"] #screen,
+html.sz-stage[data-stage="s2"] #app {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+html.sz-stage[data-stage="s2"] #heroTheme {
+  visibility: visible !important;
+}
+html.sz-stage[data-stage="s2"] .app [data-slot] {
+  visibility: visible !important;
+  opacity: 1 !important;
+  clip-path: none !important;
+}
+
+/* ---------- S3: Language Morph & 3:2:2 (Single hero: Toggle + Amount card >=45% H) ---------- */
+html.sz-stage[data-stage="s3"] .sz-page[data-page="accessibility"] {
+  display: block !important;
+  animation: none !important;
+}
+html.sz-stage[data-stage="s3"] .sz-page[data-page="accessibility"] > section:not(#lab) {
+  display: none !important;
+}
+html.sz-stage[data-stage="s3"] #lab {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 0 !important;
+}
+html.sz-stage[data-stage="s3"] #lab .phw {
+  display: none !important;
+}
+html.sz-stage[data-stage="s3"] #lab .wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+}
+html.sz-stage[data-stage="s3"] #lab .wrap > div:first-child {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 28px !important;
+  width: 660px !important;
+}
+html.sz-stage[data-stage="s3"] #lab .k,
+html.sz-stage[data-stage="s3"] #lab h2.h,
+html.sz-stage[data-stage="s3"] #lab .lead,
+html.sz-stage[data-stage="s3"] #lab .cr,
+html.sz-stage[data-stage="s3"] #lab .ctl > div:not(:nth-child(3)),
+html.sz-stage[data-stage="s3"] #lab .wrap > div:first-child > p {
+  display: none !important;
+}
+html.sz-stage[data-stage="s3"] #lab .ctl {
+  margin-top: 0 !important;
+  width: 100%;
+  display: flex !important;
+  justify-content: center;
+}
+html.sz-stage[data-stage="s3"] #lab .ctl > div:nth-child(3) {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+html.sz-stage[data-stage="s3"] #lab .ctl label {
+  font-size: 18px !important;
+  margin: 0 !important;
+  letter-spacing: 0.04em;
+}
+html.sz-stage[data-stage="s3"] #lab .seg[data-g="lg"] {
+  padding: 6px !important;
+}
+html.sz-stage[data-stage="s3"] #lab .seg[data-g="lg"] button {
+  height: 54px !important;
+  padding: 0 28px !important;
+  font-size: 25px !important;
+}
+html.sz-stage[data-stage="s3"] #lab .seg[data-g="lg"] .ind {
+  top: 6px !important;
+  height: 54px !important;
+}
+html.sz-stage[data-stage="s3"] .s3-num-mount {
+  border-radius: 28px;
+  background: var(--card, #FFFFFF);
+  border: 1.5px solid var(--line, #E2E2E2);
+  padding: 28px 32px;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 36px 80px rgba(0, 0, 0, 0.14);
+}
+html.sz-stage[data-stage="s3"] .s3-num-mount .cn-out {
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+html.sz-stage[data-stage="s3"] .s3-num-mount .cn-out > div {
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: #F9F9F9;
+  border: 1px solid #E6E6E6;
+}
+html.sz-stage[data-stage="s3"] .s3-num-mount .cn-out .hi {
+  background: #97144D;
+  border-color: #97144D;
+  color: #FFFFFF;
+}
+html.sz-stage[data-stage="s3"] .s3-num-mount dt {
+  font: 700 18px 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+html.sz-stage[data-stage="s3"] .s3-num-mount dd {
+  margin: 6px 0 0;
+  font: 900 42px/1.15 Lato, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- S4: Button Playground ---------- */
+html.sz-stage[data-stage="s4"] .sz-page[data-page="components"] {
+  display: block !important;
+  animation: none !important;
+}
+html.sz-stage[data-stage="s4"] .sz-page[data-page="components"] > section:not(#play) {
+  display: none !important;
+}
+html.sz-stage[data-stage="s4"] #play {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 0 !important;
+}
+html.sz-stage[data-stage="s4"] #play .pgh,
+html.sz-stage[data-stage="s4"] #play .cnote {
+  display: none !important;
+}
+html.sz-stage[data-stage="s4"] #play .wrap {
+  width: 1280px !important;
+  transform: scale(1.22);
+  transform-origin: 50% 50%;
+}
+html.sz-stage[data-stage="s4"] #play .pgg {
+  min-height: 540px;
+}
+html.sz-stage[data-stage="s4"][data-macro="1"] #play .wrap {
+  width: 1460px !important;
+  transform: none !important;
+}
+html.sz-stage[data-stage="s4"][data-macro="1"] #play .pgg {
+  grid-template-columns: 270px 340px 1fr !important;
+  min-height: 600px !important;
+}
+html.sz-stage[data-stage="s4"][data-macro="1"] #play .props {
+  gap: 18px !important;
+}
+html.sz-stage[data-stage="s4"][data-macro="1"] #play .prow label {
+  font-size: 16px !important;
+}
+html.sz-stage[data-stage="s4"][data-macro="1"] #play .ch button {
+  font-size: 15px !important;
+  height: 36px !important;
+}
+html.sz-stage[data-stage="s4"][data-macro="1"] #play .ctabs button {
+  font-size: 17px !important;
+}
+html.sz-stage[data-stage="s4"][data-macro="1"] #play pre {
+  font: 400 28px/1.55 'JetBrains Mono', monospace !important;
+  padding: 28px 32px !important;
+  overflow: hidden !important;
+}
+html.sz-stage[data-stage="s4"] #play .ctabs .cp {
+  background: transparent !important;
+  color: #E2E2E2 !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  flex-direction: row !important;
+  padding: 0 12px !important;
+  gap: 6px !important;
+  height: 32px !important;
+  align-items: center !important;
+}
+
+/* ---------- S5: Token Propagation (1 token -> 3 live components) ---------- */
+html.sz-stage[data-stage="s5"] .sz-page[data-page="foundations"] {
+  display: block !important;
+  animation: none !important;
+}
+html.sz-stage[data-stage="s5"] .sz-page[data-page="foundations"] > section {
+  display: none !important;
+}
+html.sz-stage[data-stage="s5"] .s5-stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 40px 80px;
+  font-family: Lato, sans-serif;
+}
+html.sz-stage[data-stage="s5"] .s5-token-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 28px;
+  border-radius: 20px;
+  background: #222226;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  color: #FFFFFF;
+}
+html.sz-stage[data-stage="s5"] .s5-swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--ds-colour-actionPrimary);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+html.sz-stage[data-stage="s5"] .s5-swatch-old {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #97144D;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.3);
+}
+html.sz-stage[data-stage="s5"] .s5-tname {
+  font: 700 28px 'JetBrains Mono', monospace;
+  color: #FFFFFF;
+}
+html.sz-stage[data-stage="s5"] .s5-diff {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 18px;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+html.sz-stage[data-stage="s5"] .s5-oldhex {
+  font: 700 26px 'JetBrains Mono', monospace;
+  color: #A8A8B2;
+  text-decoration: line-through;
+}
+html.sz-stage[data-stage="s5"] .s5-arrow {
+  font: 700 26px Lato, sans-serif;
+  color: #FFFFFF;
+  opacity: 0.7;
+}
+html.sz-stage[data-stage="s5"] .s5-thex {
+  font: 700 28px 'JetBrains Mono', monospace;
+  color: #68EBB2;
+}
+html.sz-stage[data-stage="s5"] .s5-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  width: 1620px;
+}
+html.sz-stage[data-stage="s5"] .s5-card {
+  border-radius: 28px;
+  background: #FFFFFF;
+  border: 1px solid rgba(40, 40, 40, 0.12);
+  box-shadow: 0 36px 90px -20px rgba(0, 0, 0, 0.55);
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 430px;
+  color: #282828;
+}
+html.sz-stage[data-stage="s5"] .s5-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 700 18px 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #575757;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ECECEC;
+}
+html.sz-stage[data-stage="s5"] .s5-card-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0 8px;
+}
+
+/* ---------- S6: Foundations (Macro Temperature Spacing Square) ---------- */
+html.sz-stage[data-stage="s6"] .sz-page[data-page="foundations"] {
+  display: block !important;
+  animation: none !important;
+}
+html.sz-stage[data-stage="s6"] .sz-page[data-page="foundations"] > section:not(#temp) {
+  display: none !important;
+}
+html.sz-stage[data-stage="s6"] #temp {
+  height: 100vh !important;
+}
+html.sz-stage[data-stage="s6"] #temp .pin {
+  position: relative !important;
+  height: 100vh !important;
+  background: transparent !important;
+}
+html.sz-stage[data-stage="s6"] #temp .wrap {
+  width: 1580px !important;
+  gap: 72px !important;
+}
+html.sz-stage[data-stage="s6"] #temp .k,
+html.sz-stage[data-stage="s6"] #temp h2.h,
+html.sz-stage[data-stage="s6"] #temp .lead,
+html.sz-stage[data-stage="s6"] #temp #tcp,
+html.sz-stage[data-stage="s6"] #temp .tprog {
+  display: none !important;
+}
+html.sz-stage[data-stage="s6"] #temp .tname {
+  margin-top: 0 !important;
+  font-size: 112px !important;
+}
+html.sz-stage[data-stage="s6"] #temp .tok {
+  font-size: 28px !important;
+  padding: 10px 18px !important;
+}
+html.sz-stage[data-stage="s6"] #temp .sq .dim {
+  font-size: 28px !important;
+}
+html.sz-stage[data-stage="s6"] #temp .ladder span {
+  font-size: 14px !important;
+}
+
+/* ---------- S7: Accessibility Lab (Aa -> Aa++, HC, >=28px badges) ---------- */
+html.sz-stage[data-stage="s7"] .sz-page[data-page="accessibility"] {
+  display: block !important;
+  animation: none !important;
+}
+html.sz-stage[data-stage="s7"] .sz-page[data-page="accessibility"] > section:not(#lab) {
+  display: none !important;
+}
+html.sz-stage[data-stage="s7"] #lab {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 0 !important;
+}
+html.sz-stage[data-stage="s7"] #lab .k,
+html.sz-stage[data-stage="s7"] #lab h2.h,
+html.sz-stage[data-stage="s7"] #lab .lead,
+html.sz-stage[data-stage="s7"] #lab .ctl > div:nth-child(3),
+html.sz-stage[data-stage="s7"] #lab .wrap > div:first-child > p {
+  display: none !important;
+}
+html.sz-stage[data-stage="s7"] #lab .wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 88px !important;
+  width: auto !important;
+}
+html.sz-stage[data-stage="s7"] #lab .ctl {
+  margin-top: 0 !important;
+  gap: 26px !important;
+}
+html.sz-stage[data-stage="s7"] #lab .ctl label {
+  font-size: 20px !important;
+  color: #E6D6DD !important;
+}
+html.sz-stage[data-stage="s7"] #lab .seg button {
+  height: 48px !important;
+  padding: 0 22px !important;
+  font-size: 22px !important;
+}
+html.sz-stage[data-stage="s7"] #lab .seg .ind {
+  height: 48px !important;
+}
+html.sz-stage[data-stage="s7"] #lab .cr {
+  gap: 18px !important;
+  margin-top: 28px !important;
+}
+html.sz-stage[data-stage="s7"] #lab .cr div {
+  padding: 18px 22px !important;
+  min-width: 240px !important;
+}
+html.sz-stage[data-stage="s7"] #lab .cr span {
+  font-size: 18px !important;
+}
+html.sz-stage[data-stage="s7"] #lab .cr b {
+  font-size: 36px !important;
+}
+html.sz-stage[data-stage="s7"] #lab .cr em {
+  font-size: 22px !important;
+}
+html.sz-stage[data-stage="s7"] #lab .ph {
+  transform: scale(1.12);
+  transform-origin: 50% 50%;
+}
+
+/* ---------- S8: India Rules (Single Subject Macro #write .cbox >=48% H, >=28px) ---------- */
+html.sz-stage[data-stage="s8"] #pageHome {
+  display: block !important;
+  animation: none !important;
+}
+html.sz-stage[data-stage="s8"] #pageHome > .sz-sections > section:not(#write) {
+  display: none !important;
+}
+html.sz-stage[data-stage="s8"] #pageHome > .sz-sections > #write {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  height: 100vh !important;
+  padding: 0 !important;
+}
+html.sz-stage[data-stage="s8"] #write .wrap {
+  width: 1580px !important;
+  max-width: none !important;
+  padding: 0 !important;
+}
+html.sz-stage[data-stage="s8"] #write .wrap > div:first-child,
+html.sz-stage[data-stage="s8"] #write .cnote {
+  display: none !important;
+}
+html.sz-stage[data-stage="s8"] #write .cbox {
+  margin: 0 !important;
+  padding: 46px 52px !important;
+  border-radius: 32px !important;
+  min-height: 510px !important;
+  gap: 36px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 36px 80px rgba(0, 0, 0, 0.12) !important;
+}
+html.sz-stage[data-stage="s8"] #write .ctabs button {
+  height: 48px !important;
+  padding: 0 22px !important;
+  font-size: 19px !important;
+}
+html.sz-stage[data-stage="s8"] #write .cl {
+  font-size: 22px !important;
+}
+html.sz-stage[data-stage="s8"] #write .cbad,
+html.sz-stage[data-stage="s8"] #write .cgood {
+  font-size: 46px !important;
+  line-height: 1.28 !important;
+  min-height: 2.9em !important;
+}
+html.sz-stage[data-stage="s8"] #write .rules span {
+  font-size: 22px !important;
+  padding: 10px 20px !important;
+}
+
+/* ---------- S9: Ready for AI (3 cards: cc, mcp, lint; skip card 03 Illustrative & card numbers) ---------- */
+html.sz-stage[data-stage="s9"] #pageHome { display: block !important; }
+html.sz-stage[data-stage="s9"] #pageHome > .sz-sections > section:not(#ai) { display: none !important; }
+html.sz-stage[data-stage="s9"] #pageHome > .sz-sections > #ai {
+  height: 100vh;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+}
+html.sz-stage[data-stage="s9"] #ai .wrap {
+  width: auto !important;
+  max-width: none !important;
+  padding: 0 !important;
+}
+html.sz-stage[data-stage="s9"] #ai .aih,
+html.sz-stage[data-stage="s9"] #ai .aic[data-ai="aic"],
+html.sz-stage[data-stage="s9"] #ai .aic .no,
+html.sz-stage[data-stage="s9"] #ai .aic .aibtn {
+  display: none !important;
+}
+html.sz-stage[data-stage="s9"] #ai .aig {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 28px !important;
+  margin-top: 0 !important;
+  width: 1580px !important;
+}
+html.sz-stage[data-stage="s9"] .vcc .lnk i,
+html.sz-stage[data-stage="s9"] .vmcp .t1,
+html.sz-stage[data-stage="s9"] .vmcp .t2,
+html.sz-stage[data-stage="s9"] .vlint .fx {
+  animation-delay: 0s !important;
+  animation-play-state: paused !important;
+}
+html.sz-stage[data-stage="s9"] #ai .aic {
+  min-height: 505px !important;
+  padding: 36px !important;
+  border-radius: 30px !important;
+  background: #222226 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 36px 90px -20px rgba(0, 0, 0, 0.65) !important;
+}
+html.sz-stage[data-stage="s9"] #ai .aiv {
+  min-height: 220px !important;
+}
+html.sz-stage[data-stage="s9"] #ai .aic h3 {
+  font-size: 36px !important;
+  margin-top: 24px !important;
+  color: #FFFFFF !important;
+}
+html.sz-stage[data-stage="s9"] #ai .aic p {
+  font-size: 24px !important;
+  line-height: 1.42 !important;
+  margin-top: 10px !important;
+  margin-bottom: 0 !important;
+  color: #C9C9C9 !important;
+}
+html.sz-stage[data-stage="s9"] #ai .vmcp span,
+html.sz-stage[data-stage="s9"] #ai .vlint span,
+html.sz-stage[data-stage="s9"] #ai .vcc .p1,
+html.sz-stage[data-stage="s9"] #ai .vcc .p2 {
+  font-size: 20px !important;
+}
+
+/* ---------- S10: Audiences (#racc 4 roles, zero numbers & zero impact numbers) ---------- */
+html.sz-stage[data-stage="s10"] #pageHome { display: block !important; }
+html.sz-stage[data-stage="s10"] #pageHome > .sz-sections > section:not(#who) { display: none !important; }
+html.sz-stage[data-stage="s10"] #pageHome > .sz-sections > #who {
+  height: 100vh;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+}
+html.sz-stage[data-stage="s10"] #who .wrap {
+  width: auto !important;
+  max-width: none !important;
+  padding: 0 !important;
+}
+html.sz-stage[data-stage="s10"] #who .wrap > div:first-child,
+html.sz-stage[data-stage="s10"] #who .fnote,
+html.sz-stage[data-stage="s10"] #who .role .imp,
+html.sz-stage[data-stage="s10"] #who .role .ll,
+html.sz-stage[data-stage="s10"] #who .role .no {
+  display: none !important;
+}
+html.sz-stage[data-stage="s10"] #racc {
+  margin-top: 0 !important;
+  height: 520px !important;
+  width: 1580px !important;
+}
+html.sz-stage[data-stage="s10"] #who .role h3 {
+  font-size: 42px !important;
+}
+html.sz-stage[data-stage="s10"] #who .role.on .more p {
+  font-size: 29px !important;
+  line-height: 1.42 !important;
+  max-width: 720px !important;
+}
+
+/* ---------- 1:1 Square Single-Column Stage Layouts (S4, S5, S10) ---------- */
+html.sz-stage[data-stage="s4"][data-layout="square"] #play {
+  align-items: flex-start !important;
+  padding-top: 215px !important;
+}
+html.sz-stage[data-stage="s4"][data-layout="square"] #play .wrap {
+  width: 900px !important;
+  transform: none !important;
+}
+html.sz-stage[data-stage="s4"][data-layout="square"] #play .pgg {
+  grid-template-columns: 1fr !important;
+  grid-template-rows: auto auto auto !important;
+  min-height: 0 !important;
+  gap: 10px !important;
+}
+html.sz-stage[data-stage="s4"][data-layout="square"] #play .props {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px 16px !important;
+  padding: 10px 16px !important;
+}
+html.sz-stage[data-stage="s4"][data-layout="square"] #play .props > .phd2,
+html.sz-stage[data-stage="s4"][data-layout="square"] #play .prow:nth-of-type(2),
+html.sz-stage[data-stage="s4"][data-layout="square"] #play .prow:nth-of-type(3),
+html.sz-stage[data-stage="s4"][data-layout="square"] #play .prow:nth-of-type(5) {
+  display: none !important;
+}
+html.sz-stage[data-stage="s4"][data-layout="square"] #play .prow label {
+  font-size: 14px !important;
+}
+html.sz-stage[data-stage="s4"][data-layout="square"] #play .ch button {
+  height: 32px !important;
+  font-size: 14px !important;
+}
+html.sz-stage[data-stage="s4"][data-layout="square"] #play .pv {
+  height: 136px !important;
+  min-height: 0 !important;
+  max-height: 136px !important;
+  overflow: hidden !important;
+  padding: 10px 16px !important;
+}
+html.sz-stage[data-stage="s4"][data-layout="square"] #play .sel .tag,
+html.sz-stage[data-stage="s4"][data-layout="square"] #play .sel .szb-meta,
+html.sz-stage[data-stage="s4"][data-layout="square"] #play #selsz {
+  display: none !important;
+}
+html.sz-stage[data-stage="s4"][data-layout="square"] #play pre {
+  font: 400 28px/1.38 'JetBrains Mono', monospace !important;
+  padding: 16px 22px !important;
+  overflow: hidden !important;
+}
+
+html.sz-stage[data-stage="s5"][data-layout="square"] .s5-stage {
+  padding: 270px 90px 90px !important;
+  gap: 12px !important;
+  justify-content: flex-start !important;
+}
+html.sz-stage[data-stage="s5"][data-layout="square"] .s5-token-bar {
+  width: 900px !important;
+  box-sizing: border-box !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 6px !important;
+  padding: 14px 20px !important;
+}
+html.sz-stage[data-stage="s5"][data-layout="square"] .s5-tname {
+  font-size: 28px !important;
+}
+html.sz-stage[data-stage="s5"][data-layout="square"] .s5-diff {
+  padding-left: 0 !important;
+  border-left: 0 !important;
+}
+html.sz-stage[data-stage="s5"][data-layout="square"] .s5-oldhex,
+html.sz-stage[data-stage="s5"][data-layout="square"] .s5-thex {
+  font-size: 28px !important;
+}
+html.sz-stage[data-stage="s5"][data-layout="square"] .s5-trio {
+  grid-template-columns: 1fr !important;
+  width: 900px !important;
+  gap: 12px !important;
+}
+html.sz-stage[data-stage="s5"][data-layout="square"] .s5-card {
+  min-height: 0 !important;
+  padding: 16px 22px !important;
+  border-radius: 20px !important;
+}
+html.sz-stage[data-stage="s5"][data-layout="square"] .s5-card-head {
+  display: none !important;
+}
+html.sz-stage[data-stage="s5"][data-layout="square"] .s5-card-body {
+  padding: 0 !important;
+}
+html.sz-stage[data-stage="s5"][data-layout="square"] #s5Card1 .s5-card-body > div {
+  flex-direction: row !important;
+  gap: 14px !important;
+}
+html.sz-stage[data-stage="s5"][data-layout="square"] #s5Card1 .s5-card-body > div > div:last-child {
+  display: none !important;
+}
+html.sz-stage[data-stage="s5"][data-layout="square"] #s5Card1 button {
+  height: 58px !important;
+}
+html.sz-stage[data-stage="s5"][data-layout="square"] #s5Card2 .s5-card-body > div > div:first-child {
+  height: 46px !important;
+}
+html.sz-stage[data-stage="s5"][data-layout="square"] #s5Card2 .s5-card-body > div > div:last-child {
+  padding: 12px 18px !important;
+}
+html.sz-stage[data-stage="s5"][data-layout="square"] #s5Card2 .s5-card-body > div > div:last-child > div:nth-child(2) {
+  font-size: 32px !important;
+  padding: 4px 0 6px !important;
+}
+html.sz-stage[data-stage="s5"][data-layout="square"] #s5Card2 .s5-card-body > div > div:last-child > div:last-child {
+  display: none !important;
+}
+html.sz-stage[data-stage="s5"][data-layout="square"] #s5Card3 .s5-card-body > div {
+  gap: 12px !important;
+}
+html.sz-stage[data-stage="s5"][data-layout="square"] #s5Card3 .s5-card-body > div > div:last-child {
+  display: none !important;
+}
+
+html.sz-stage[data-stage="s10"][data-layout="square"] #racc {
+  width: 900px !important;
+  height: 460px !important;
+}
+html.sz-stage[data-stage="s10"][data-layout="square"] #who .role:not(.on) {
+  display: none !important;
+}
+html.sz-stage[data-stage="s10"][data-layout="square"] #who .role.on {
+  flex: 1 1 100% !important;
+  padding: 40px 44px !important;
+}
+html.sz-stage[data-stage="s10"][data-layout="square"] #who .role.on h3 {
+  font-size: 46px !important;
+}
+html.sz-stage[data-stage="s10"][data-layout="square"] #who .role.on .more p {
+  font-size: 32px !important;
+  line-height: 1.42 !important;
+  max-width: 100% !important;
+}

@@ -1,0 +1,34 @@
+/* ---------- Pixel-class Android ----------
+   Body 380×820, glass 360×800 logical (20:9; Pixel 8 is 1080×2400 at 3×). Illustrative device, not a replica.
+   Radii are concentric: screen 42 + bezel 8.5 + rim 1.5 = body 52.
+   Hardware finish is physical-object paint, not UI colour, so it lives in --hw-* and is the only literal-colour block. */
+:root,[data-light]{--hw-rim-a:#ececef;--hw-rim-b:#a3a3aa;--hw-rim-c:#cfcfd4;--hw-glass:#0b0b0d;--hw-hi:rgba(255,255,255,.9);--hw-sheen:.06}
+[data-dark]{--hw-rim-a:#8e8e96;--hw-rim-b:#4b4b52;--hw-rim-c:#787880;--hw-glass:#050506;--hw-hi:rgba(255,255,255,.5);--hw-sheen:.07}
+[data-highcontrast]{--hw-rim-a:#fff;--hw-rim-b:#fff;--hw-rim-c:#fff;--hw-glass:#000;--hw-hi:#fff;--hw-sheen:0}
+
+.bezel{position:absolute;inset:0;border-radius:52px;background:conic-gradient(from 200deg at 50% 50%,var(--hw-rim-a),var(--hw-rim-b) 25%,var(--hw-rim-c) 50%,var(--hw-rim-b) 75%,var(--hw-rim-a));box-shadow:var(--ds-elevation-24),var(--ds-elevation-12),inset 0 0 0 1px var(--hw-hi)}
+.bezel::before{content:"";position:absolute;inset:1.5px;border-radius:50.5px;background:var(--hw-glass)}
+.bezel::after{content:"";position:absolute;inset:0;border-radius:52px;pointer-events:none;opacity:var(--glare,0);background:radial-gradient(240px circle at var(--gx,50%) var(--gy,20%),var(--hw-hi) 0,transparent 65%);mix-blend-mode:soft-light;transition:opacity .35s ease}
+[data-highcontrast] .bezel{box-shadow:inset 0 0 0 1.5px #fff}
+[data-highcontrast] .bezel::before{inset:2px;border-radius:50px}
+[data-highcontrast] .bezel::after{display:none}
+.key{position:absolute;right:-3px;width:3px;border-radius:0 2px 2px 0;background:linear-gradient(90deg,var(--hw-rim-b),var(--hw-rim-a));box-shadow:inset 0 1px 0 var(--hw-hi)}
+.key--pwr{top:196px;height:56px}
+.key--vol{top:284px;height:104px}
+
+.screen{position:absolute;left:10px;top:10px;width:360px;height:800px;border-radius:42px;overflow:hidden;background:var(--ds-colour-surfacePrimary)}
+.screen-sheen{position:absolute;inset:-20% -60%;z-index:14;pointer-events:none;background:linear-gradient(108deg,transparent 38%,rgba(255,255,255,.22) 50%,transparent 62%);transform:translateX(-110%);opacity:0;will-change:transform,opacity}
+[data-highcontrast] .screen-sheen{display:none}
+.screen::after{content:"";position:absolute;inset:0;z-index:15;pointer-events:none;background:radial-gradient(320px circle at var(--gx,24%) var(--gy,18%),rgba(255,255,255,calc(var(--hw-sheen) * 2.2 * var(--glare,0))) 0,rgba(255,255,255,0) 62%),linear-gradient(118deg,rgba(255,255,255,var(--hw-sheen)) 0,rgba(255,255,255,0) 32%)}
+
+/* system UI: one persistent layer above the app. Never part of an app fragment, never rebuilt. */
+.scr-wipe{position:absolute;inset:0;z-index:11;pointer-events:none;background:var(--ds-colour-surfacePrimary)}
+.sys{position:absolute;inset:0;z-index:12;pointer-events:none;font-family:Inter,system-ui,sans-serif}
+.sys__status{position:absolute;left:0;right:0;top:0;height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;color:var(--ds-colour-typoOnSurface);transition:color .2s}
+.sys__status.pre{color:var(--ds-colour-typoPrimary)}
+.sys__time{font:500 13px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.sys__icons{display:flex;align-items:center;gap:6px}
+.sys__icons svg{display:block;width:16px;height:16px}
+.sys__cam{position:absolute;left:50%;top:10.5px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:radial-gradient(circle at 36% 34%,#1d2433 0,#07080c 55%);box-shadow:0 0 0 1.5px rgba(0,0,0,.28)}
+.sys__nav{position:absolute;left:0;right:0;bottom:0;height:54px;background:linear-gradient(to top,var(--ds-colour-surfacePrimary) 44%,color-mix(in srgb,var(--ds-colour-surfacePrimary) 0%,transparent))}
+.sys__handle{position:absolute;left:50%;bottom:10px;width:108px;height:4px;margin-left:-54px;border-radius:2px;background:var(--ds-colour-typoPrimary);opacity:.9}

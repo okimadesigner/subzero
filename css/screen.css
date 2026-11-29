@@ -1,0 +1,44 @@
+/* ---------- Axis Bank "All Invoices" screen (360 × 800 logical) ---------- */
+.app{position:absolute;inset:0;overflow:hidden;background:var(--ds-colour-surfacePrimary);color:var(--ds-colour-typoPrimary);font-family:var(--ds-typo-fontFamily);text-align:left;-webkit-font-smoothing:antialiased}
+.app .ic{width:20px;height:20px;display:block;flex:none}
+.app-top{position:absolute;left:0;top:0;width:360px;height:88px;padding-top:32px;background:var(--ds-colour-actionPrimary)}
+.app-bar{position:relative;height:56px;background:var(--ds-colour-surfacePrimary);border-top-left-radius:18px;margin-left:44px;display:flex;align-items:center}
+.app-brandbg{position:absolute;left:-44px;top:0;width:66px;height:56px;fill:var(--ds-colour-actionPrimary)}
+.app-brandbg svg{display:block;width:100%;height:100%}
+.xi{display:flex;flex:none}
+.app-axis{position:absolute;left:-28px;top:17px;width:22px;height:19px;fill:var(--ds-colour-typoOnSurface)}
+.app-axis svg{width:100%;height:100%;display:block}
+.app-product{margin-left:37px;font-size:var(--ds-typo-supportBlackProductName-fontSize);font-weight:var(--ds-typo-supportBlackProductName-fontWeight);letter-spacing:var(--ds-typo-supportBlackProductName-letterSpacing);text-transform:uppercase;font-style:italic;color:var(--ds-colour-typoActionPrimary)}
+.app-avatar{position:absolute;right:52px;top:14px;color:var(--ds-colour-typoTertiary)}
+.app-avatar .ic{width:28px;height:28px}
+.app-menu{position:absolute;right:16px;top:16px;color:var(--ds-colour-typoPrimary)}
+.app-menu .ic{width:24px;height:24px}
+.app-title{position:absolute;left:0;top:88px;width:360px;height:56px;display:flex;align-items:center;gap:15px;padding:0 18px 0 var(--ds-spacing-bitterCold);background:var(--ds-colour-surfacePrimary);box-shadow:var(--ds-elevation-2);z-index:2}
+.app-title .ic{width:24px;height:24px}
+.app-title h3{flex:1;margin:0;font-size:var(--ds-typo-headingBoldSmall-fontSize);font-weight:700;line-height:var(--ds-typo-headingBoldSmall-lineHeight);letter-spacing:var(--ds-typo-headingBoldSmall-letterSpacing)}
+.app-list{position:absolute;inset:0;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 84%,rgba(0,0,0,0) 95.5%);mask-image:linear-gradient(to bottom,#000 0%,#000 84%,rgba(0,0,0,0) 95.5%)}
+.app-card{position:absolute;left:0;width:360px;height:130px;padding:var(--ds-spacing-mild) var(--ds-spacing-bitterCold) 0;border-bottom:1px solid var(--ds-colour-strokeDefault);background:var(--ds-colour-surfacePrimary)}
+.app-card.has-rem{height:189px}
+.app-card .r1,.app-card .r2,.app-card .r3{display:flex;align-items:center;justify-content:space-between}
+.app-card .r1{height:22px;font-size:var(--ds-typo-bodyBoldMedium-fontSize);letter-spacing:var(--ds-typo-bodyBoldMedium-letterSpacing)}
+.app-card .r1 b{font-weight:700}
+.app-card .r2{height:20px;margin-top:5px;font-size:var(--ds-typo-bodyRegularMedium-fontSize);letter-spacing:var(--ds-typo-bodyRegularMedium-letterSpacing)}
+.app-card .r3{height:20px;margin-top:17px;font-size:var(--ds-typo-bodyRegularMedium-fontSize);letter-spacing:var(--ds-typo-bodyRegularMedium-letterSpacing);color:var(--ds-colour-typoTertiary)}
+.app-card .r3 .dt{margin-left:16px;margin-right:auto}
+.chip,.tag{display:inline-flex;align-items:center;height:20px;padding:0 var(--ds-spacing-glacial);border-radius:var(--ds-radius-quickFreeze);font-size:var(--ds-typo-supportRegularMetadata-fontSize);letter-spacing:var(--ds-typo-supportRegularMetadata-letterSpacing);text-transform:uppercase;line-height:1;white-space:nowrap}
+.tag{background:var(--ds-colour-neutral1);color:var(--ds-colour-typoPrimary)}
+.st-paid{background:var(--ds-colour-supportPositiveNeutral);color:var(--ds-colour-supportPositive)}
+.st-writtenOff{background:var(--ds-colour-supportTypicalNeutral);color:var(--ds-colour-supportTypical)}
+.st-cancelled,.st-overdue{background:var(--ds-colour-supportNegativeNeutral);color:var(--ds-colour-supportNegative)}
+.rem{position:absolute;left:var(--ds-spacing-bitterCold);right:var(--ds-spacing-bitterCold);top:122px;height:44px;border-radius:var(--ds-radius-glacial);background:var(--ds-colour-supportWarningNeutral);display:flex;align-items:center;justify-content:space-between;padding:0 var(--ds-spacing-cool) 0 var(--ds-spacing-bitterCold)}
+.rem .od{font-size:var(--ds-typo-bodyRegularMedium-fontSize);color:var(--ds-colour-supportNegative)}
+.rem .send{display:flex;align-items:center;gap:8px;font-size:var(--ds-typo-supportBoldTextButton-fontSize);font-weight:700;letter-spacing:var(--ds-typo-supportBoldTextButton-letterSpacing);text-transform:uppercase;color:var(--ds-colour-typoActionSecondary)}
+.rem .send .ic{width:16px;height:16px}
+.app-fab{position:absolute;left:284px;top:700px;width:56px;height:56px;border-radius:50%;background:var(--ds-colour-actionSecondary);color:var(--ds-colour-typoOnSurface);display:grid;place-items:center;box-shadow:var(--ds-elevation-6);z-index:3}
+.app-fab .ic{width:30px;height:30px}
+/* high contrast: the live tokens put white-on-dark surfaces; keep chips readable on black */
+[data-highcontrast] .app-card{background:var(--ds-colour-surfacePrimary)}
+[data-highcontrast] .chip,[data-highcontrast] .tag{box-shadow:inset 0 0 0 1px currentColor}
+[data-highcontrast] .tag{color:var(--ds-colour-typoPrimary)}
+[data-highcontrast] .rem{box-shadow:inset 0 0 0 1px var(--ds-colour-strokeDefault)}
+[data-highcontrast] .app-title{box-shadow:0 1px 0 var(--ds-colour-strokeDefault)}

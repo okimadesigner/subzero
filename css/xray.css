@@ -1,0 +1,193 @@
+/* ---------- X-ray inspection lens ----------
+   .xray is a class, not a layout: it only changes paint (colour, outline, shadow, pseudo-element overlays).
+   Apply it to any ancestor of the screen (the clone layer, or #screen itself) and nothing moves. */
+@property --x{syntax:'<length>';inherits:false;initial-value:0px}
+@property --y{syntax:'<length>';inherits:false;initial-value:0px}
+@property --r{syntax:'<length>';inherits:false;initial-value:0px}
+
+.xray{
+  --xr-field:color-mix(in srgb,var(--ds-colour-typoPrimary) 93%,var(--ds-colour-actionPrimary));
+  --xr-panel:color-mix(in srgb,var(--xr-ink) 7%,var(--xr-field));
+  --xr-ink:var(--ds-colour-surfacePrimary);
+  --xr-soft:color-mix(in srgb,var(--xr-ink) 62%,transparent);
+  --xr-hair:color-mix(in srgb,var(--xr-ink) 16%,transparent);
+  --xr-line:color-mix(in srgb,var(--ds-colour-strokeHover) 62%,transparent);
+  --xr-accent:var(--ds-colour-strokeSelected);
+  --xr-red:color-mix(in srgb,var(--ds-colour-strokeHover) 34%,transparent);
+  --xr-measure:var(--ds-colour-supportTypicalNeutral);
+}
+[data-dark] .xray{
+  --xr-field:color-mix(in srgb,var(--ds-colour-surfaceSecondary) 80%,var(--ds-colour-surfacePrimary));
+  --xr-ink:var(--ds-colour-typoPrimary);
+  --xr-measure:var(--ds-colour-iconTypical);
+}
+[data-highcontrast] .xray{
+  --xr-field:var(--ds-colour-surfacePrimary);
+  --xr-panel:var(--ds-colour-surfacePrimary);
+  --xr-ink:var(--ds-colour-typoPrimary);
+  --xr-soft:var(--ds-colour-typoPrimary);
+  --xr-hair:var(--ds-colour-strokeDefault);
+  --xr-line:var(--ds-colour-strokeDefault);
+  --xr-accent:var(--ds-colour-actionPrimary);
+  --xr-red:color-mix(in srgb,var(--ds-colour-iconTypical) 38%,transparent);
+  --xr-measure:var(--ds-colour-iconTypical);
+}
+
+/* ---- the layer: a masked second render of the same screen ---- */
+.xray-layer{position:absolute;inset:0;z-index:13;pointer-events:none;opacity:0;visibility:hidden;
+  -webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 0,#000 58%,rgba(0,0,0,.55) 82%,transparent 100%);
+  mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 0,#000 58%,rgba(0,0,0,.55) 82%,transparent 100%)}
+.xray-layer.on{opacity:1;visibility:visible}
+
+/* ---- fills become a technical field; the screen stays recognisable ---- */
+.xray .app{background:var(--xr-field);color:var(--xr-ink)}
+.xray .sys{background:none}
+.xray .app-top{background:color-mix(in srgb,var(--ds-colour-actionPrimary) 58%,var(--xr-field))}
+.xray .app-bar{background:var(--xr-panel)}
+.xray .app-brandbg{fill:color-mix(in srgb,var(--ds-colour-actionPrimary) 58%,var(--xr-field))}
+.xray .app-axis{fill:var(--xr-ink)}
+.xray .app-product,.xray .nm,.xray .amt,.xray .no,.xray .app-title h3,.xray .xi,.xray .app-avatar,.xray .app-menu{color:var(--xr-ink)}
+.xray .dt,.xray .due{color:var(--xr-soft)}
+.xray .app-title{background:var(--xr-panel);box-shadow:none}
+.xray .app-card{background:var(--xr-panel);border-bottom-color:var(--xr-hair)}
+.xray .chip{--xr-c:var(--ds-colour-supportNegative);color:color-mix(in srgb,var(--xr-c) 52%,var(--xr-ink));background:color-mix(in srgb,var(--xr-c) 26%,transparent)}
+.xray .st-paid{--xr-c:var(--ds-colour-supportPositive)}
+.xray .st-writtenOff{--xr-c:var(--ds-colour-supportTypical)}
+.xray .tag{background:color-mix(in srgb,var(--xr-ink) 14%,transparent);color:var(--xr-ink)}
+.xray .rem{background:color-mix(in srgb,var(--ds-colour-supportWarning) 22%,transparent)}
+.xray .rem .od{color:color-mix(in srgb,var(--ds-colour-supportNegative) 55%,var(--xr-ink))}
+.xray .rem .send{color:color-mix(in srgb,var(--ds-colour-actionSecondary) 58%,var(--xr-ink))}
+.xray .app-fab{background:color-mix(in srgb,var(--ds-colour-actionSecondary) 70%,var(--xr-field));color:var(--xr-ink);box-shadow:0 0 0 1px var(--xr-accent)}
+.xray .sys__status,.xray .sys__status.pre{color:var(--xr-ink)}
+.xray .sys__cam{background:var(--xr-field);box-shadow:0 0 0 1px var(--xr-accent)}
+.xray .sys__nav{background:linear-gradient(to top,var(--xr-field) 35%,color-mix(in srgb,var(--xr-field) 0%,transparent))}
+.xray .sys__handle{background:var(--xr-ink)}
+.xray .xi svg{display:block}
+[data-highcontrast] .xray .app-top,[data-highcontrast] .xray .app-brandbg{background:var(--xr-field)}
+[data-highcontrast] .xray .app-brandbg{fill:var(--xr-field)}
+[data-highcontrast] .xray .chip,[data-highcontrast] .xray .tag,[data-highcontrast] .xray .rem{background:none}
+
+/* ---- component boundaries: 1px outlines, drawn inside the box ---- */
+:where(.xray) :where([data-kind]){position:relative}
+.xray [data-comp]{outline:1px solid var(--xr-line);outline-offset:-1px}
+.xray [data-kind=text]{outline:1px dotted var(--xr-hair)}
+.xray [data-kind=icon]{outline:1px dashed var(--xr-accent)}
+.xray [data-kind=chip]{outline-color:color-mix(in srgb,var(--xr-c,var(--xr-ink)) 70%,transparent)}
+.xray .sys__cam,.xray .sys__handle{outline:0}
+
+/* ---- redlines, baselines, gaps: full detail near the lens centre (data-near=1) ---- */
+.xray [data-comp]::before,.xray [data-comp]::after{content:"";position:absolute;pointer-events:none;opacity:0;transition:opacity .2s}
+.xray [data-near="1"]::before,.xray [data-near="1"]::after{opacity:1}
+.xray [data-kind=text]::before{inset:0;background:linear-gradient(var(--xr-accent),var(--xr-accent)) 0 calc(50% + .387em)/100% 1px no-repeat}
+.xray .app-card::before{inset:0;background:
+  linear-gradient(var(--xr-red),var(--xr-red)) 0 0/var(--ds-spacing-bitterCold) 100% no-repeat,
+  linear-gradient(var(--xr-red),var(--xr-red)) 100% 0/var(--ds-spacing-bitterCold) 100% no-repeat,
+  linear-gradient(var(--xr-red),var(--xr-red)) 0 0/100% var(--ds-spacing-mild) no-repeat}
+.xray .app-card::after{content:attr(data-pl);left:2px;top:50%;font:400 calc(9px * var(--xs,1))/1 'JetBrains Mono',ui-monospace,monospace;color:var(--xr-ink)}
+.xray .app-card .r1::before{content:attr(data-pt);position:absolute;left:50%;top:calc(var(--ds-spacing-mild) * -1 + 2px);font:400 calc(9px * var(--xs,1))/1 'JetBrains Mono',ui-monospace,monospace;color:var(--xr-ink);opacity:0;transition:opacity .2s}
+.xray .app-card[data-near="1"] .r1::before{opacity:1}
+.xray .app-card .r1{position:relative}
+.xray .app-title::before{inset:0;background:linear-gradient(var(--xr-red),var(--xr-red)) 0 0/var(--ds-spacing-bitterCold) 100% no-repeat}
+.xray .rem::before{inset:0;background:
+  linear-gradient(var(--xr-red),var(--xr-red)) 0 0/var(--ds-spacing-bitterCold) 100% no-repeat,
+  linear-gradient(var(--xr-red),var(--xr-red)) 100% 0/var(--ds-spacing-cool) 100% no-repeat}
+.xray [data-kind=chip]::before{inset:0;background:
+  linear-gradient(var(--xr-red),var(--xr-red)) 0 0/var(--ds-spacing-glacial) 100% no-repeat,
+  linear-gradient(var(--xr-red),var(--xr-red)) 100% 0/var(--ds-spacing-glacial) 100% no-repeat}
+.xray .app-fab::before{inset:-6px;border-radius:50%;border:1px solid color-mix(in srgb,var(--xr-accent) 55%,transparent)}
+/* measured gap between sibling rows */
+.xray [data-gap]{position:relative}
+.xray [data-gap]::before{content:attr(data-gap);position:absolute;left:0;top:calc(var(--g) * -1px);height:calc(var(--g) * 1px);padding-left:calc(8px * var(--xs,1));font:400 calc(9px * var(--xs,1))/calc(var(--g) * 1px) 'JetBrains Mono',ui-monospace,monospace;color:var(--xr-measure);opacity:0;transition:opacity .2s;pointer-events:none;
+  background:linear-gradient(var(--xr-measure),var(--xr-measure)) calc(2px * var(--xs,1)) 0/1px 100% no-repeat,linear-gradient(var(--xr-measure),var(--xr-measure)) 0 0/calc(5px * var(--xs,1)) 1px no-repeat,linear-gradient(var(--xr-measure),var(--xr-measure)) 0 100%/calc(5px * var(--xs,1)) 1px no-repeat}
+.xray .app-card[data-near="1"] [data-gap]::before{opacity:1}
+
+/* ---- hit outline and in-lens labels (at most 8, short names only) ---- */
+.xray-hit{position:absolute;left:0;top:0;width:0;height:0;z-index:20;box-sizing:border-box;border:calc(1.5px * var(--xs,1)) solid var(--xr-accent);box-shadow:0 0 0 calc(1px * var(--xs,1)) var(--xr-field);opacity:0;pointer-events:none;transition:left .18s,top .18s,width .18s,height .18s,opacity .15s;
+  --c:calc(5px * var(--xs,1));
+  background:linear-gradient(var(--xr-ink),var(--xr-ink)) 0 0/var(--c) var(--c) no-repeat,linear-gradient(var(--xr-ink),var(--xr-ink)) 100% 0/var(--c) var(--c) no-repeat,linear-gradient(var(--xr-ink),var(--xr-ink)) 0 100%/var(--c) var(--c) no-repeat,linear-gradient(var(--xr-ink),var(--xr-ink)) 100% 100%/var(--c) var(--c) no-repeat}
+.xray-hit.on{opacity:1}
+.xl-label{position:absolute;left:0;top:0;z-index:21;display:flex;align-items:center;gap:calc(4px * var(--xs,1));padding:calc(2px * var(--xs,1)) calc(4px * var(--xs,1));border-radius:calc(2px * var(--xs,1));background:var(--xr-ink);color:var(--xr-field);font:400 calc(10px * var(--xs,1))/1 'JetBrains Mono',ui-monospace,monospace;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.xl-label.on{opacity:1}
+.xl-label i{display:none;width:calc(6px * var(--xs,1));height:calc(6px * var(--xs,1));border-radius:1px;background:var(--sw,transparent);box-shadow:0 0 0 1px var(--xr-field)}
+.xl-label.has-sw i{display:block}
+
+/* ---- the instrument: 1px ring, ticks, coordinates, one mono label ---- */
+.xray-lens,.xray-wake{position:absolute;left:0;top:0;pointer-events:none;opacity:0;--R0:96px}
+.xray-lens{z-index:16;transition:opacity .2s}
+.xray-lens.on{opacity:1}
+.xl-ring{position:absolute;left:0;top:0;width:calc(var(--R0) * 2);height:calc(var(--R0) * 2);border-radius:50%;transform:translate(-50%,-50%) scale(0);
+  border:calc(1px * var(--xs,1)) solid var(--xr-ink);
+  box-shadow:0 0 0 calc(1px * var(--xs,1)) color-mix(in srgb,var(--xr-field) 70%,transparent);
+  background:
+    linear-gradient(var(--xr-ink),var(--xr-ink)) 50% 0/calc(1px * var(--xs,1)) calc(9px * var(--xs,1)) no-repeat,
+    linear-gradient(var(--xr-ink),var(--xr-ink)) 50% 100%/calc(1px * var(--xs,1)) calc(9px * var(--xs,1)) no-repeat,
+    linear-gradient(var(--xr-ink),var(--xr-ink)) 0 50%/calc(9px * var(--xs,1)) calc(1px * var(--xs,1)) no-repeat,
+    linear-gradient(var(--xr-ink),var(--xr-ink)) 100% 50%/calc(9px * var(--xs,1)) calc(1px * var(--xs,1)) no-repeat}
+.xl-ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -.4deg,var(--xr-ink) 0 .8deg,transparent .8deg 7.5deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px * var(--xs,1)),#000 calc(100% - 4px * var(--xs,1)));mask:radial-gradient(farthest-side,transparent calc(100% - 4px * var(--xs,1)),#000 calc(100% - 4px * var(--xs,1)));opacity:.8}
+.xl-xy,.xl-name{position:absolute;left:0;top:0;white-space:nowrap;font:400 calc(9px * var(--xs,1))/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.02em}
+.xl-xy{padding:calc(2px * var(--xs,1)) calc(4px * var(--xs,1));color:var(--xr-ink);background:color-mix(in srgb,var(--xr-field) 82%,transparent);border-radius:calc(2px * var(--xs,1))}
+.xl-name{padding:calc(3px * var(--xs,1)) calc(6px * var(--xs,1));background:var(--xr-ink);color:var(--xr-field);border-radius:calc(2px * var(--xs,1));box-shadow:0 0 0 calc(1px * var(--xs,1)) var(--xr-field)}
+.xl-name:empty{display:none}
+.xray-wake.on{opacity:.6}
+.xray-wake{z-index:15;width:calc(var(--R0) * 2);height:calc(var(--R0) * 2);margin:0;border-radius:50%;border:calc(1px * var(--xs,1)) solid color-mix(in srgb,var(--xr-accent) 60%,transparent);background:radial-gradient(closest-side,transparent 72%,color-mix(in srgb,var(--xr-accent) 14%,transparent))}
+.xray-lens.touch .xl-ring{pointer-events:auto;touch-action:none;cursor:grab}
+.screen{touch-action:pan-y pinch-zoom}
+
+/* ---- inspector: side column on wide desktop, bottom sheet elsewhere. Always 12px or larger. ---- */
+.xp{display:flex;flex-direction:column;gap:12px;width:264px;height:min(640px,calc(820px * var(--dsc,1)));padding:16px;border-radius:var(--ds-radius-bitterCold);background:var(--ds-colour-surfacePrimary);color:var(--ds-colour-typoPrimary);box-shadow:inset 0 0 0 1px var(--ds-colour-strokeDefault);font:400 13px/1.45 var(--ds-typo-fontFamily);letter-spacing:.1px;overflow:hidden}
+.xp:not(.is-sheet){display:none}
+.xside .xp:not(.is-sheet){display:flex}
+.xp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.xp-eyebrow{margin:0;font:400 12px/1.4 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;color:var(--ds-colour-typoSecondary)}
+.xp-close{display:none;width:44px;height:44px;margin:-8px -8px 0 0;padding:0;font-size:22px;line-height:1;border:0}
+.xp-actions{display:flex;gap:8px}
+.xp-btn{height:36px;padding:0 12px;border-radius:var(--ds-radius-glacial);border:1px solid var(--ds-colour-strokeDefault);background:var(--ds-colour-surfacePrimary);color:var(--ds-colour-typoPrimary);font:700 13px/1 var(--ds-typo-fontFamily);cursor:pointer;transition:background-color .2s,border-color .2s}
+.xp-btn:hover{border-color:var(--ds-colour-strokeHover);background:var(--ds-colour-surfaceSecondary)}
+.xp-btn[aria-pressed=true],.xp-btn[aria-expanded=true]{background:var(--ds-colour-actionPrimary);border-color:var(--ds-colour-actionPrimary);color:var(--ds-colour-typoOnSurface)}
+.xp :focus-visible,.xp-actions :focus-visible{outline:2px solid var(--ds-colour-strokeSelected);outline-offset:2px}
+.xp-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.xp-title{margin:0 0 8px;font:700 18px/1.3 var(--ds-typo-fontFamily)}
+.xp-idle{margin:0;color:var(--ds-colour-typoSecondary)}
+.xp dl{margin:0}
+.xp dt{margin-top:10px;font-size:12px;line-height:1.4;color:var(--ds-colour-typoTertiary)}
+.xp dd{margin:2px 0 0;overflow-wrap:anywhere}
+.xp code,.xp pre{font:400 12px/1.5 'JetBrains Mono',ui-monospace,monospace}
+.xp pre{margin:0;padding:8px 10px;border-radius:var(--ds-radius-glacial);background:var(--ds-colour-surfaceSecondary);white-space:pre-wrap;overflow-wrap:anywhere}
+.xp-tokens{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.xp-tokens li{display:grid;grid-template-columns:14px 1fr;column-gap:8px;align-items:start}
+.xp-tokens li span{grid-column:2;font:400 12px/1.4 'JetBrains Mono',ui-monospace,monospace;color:var(--ds-colour-typoSecondary)}
+.xp-sw{width:14px;height:14px;margin-top:2px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--ds-colour-strokeActive)}
+.xp-sw--none{box-shadow:none;border:1px dashed var(--ds-colour-strokeActive)}
+.xp-list{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:34%;overflow:auto}
+.xp-item{display:block;width:100%;min-height:40px;padding:6px 10px;border:0;border-radius:var(--ds-radius-glacial);background:none;color:var(--ds-colour-typoPrimary);font:700 13px/1.3 var(--ds-typo-fontFamily);text-align:left;cursor:pointer}
+.xp-item span{display:block;font-weight:400;font-size:12px;color:var(--ds-colour-typoSecondary)}
+.xp-item:hover,.xp-item:focus-visible{background:var(--ds-colour-stateSelectedPrimaryHover)}
+.xp-all{max-height:40%;overflow:auto;font-size:12px}
+.xp-all h4{margin:0 0 6px;font:700 13px/1.3 var(--ds-typo-fontFamily)}
+.xp-all ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.xp-all li{padding-bottom:10px;border-bottom:1px solid var(--ds-colour-strokeDefault);overflow-wrap:anywhere}
+.xp-foot{margin:0;padding-top:10px;border-top:1px solid var(--ds-colour-strokeDefault);font:400 12px/1.4 'JetBrains Mono',ui-monospace,monospace;color:var(--ds-colour-typoSecondary)}
+.xside .final{grid-template-columns:minmax(0,600px) auto 264px;column-gap:clamp(28px,3.4vw,56px)}
+.xside .copy h1{font-size:clamp(44px,min(4.9vw,8.6vh),76px)}
+
+/* bottom sheet (touch, mobile, narrow desktop) */
+.xp.is-sheet{position:fixed;left:0;right:0;bottom:0;z-index:1150;width:auto;height:auto;max-height:62vh;border-radius:var(--ds-radius-bitterCold) var(--ds-radius-bitterCold) 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-shadow:var(--ds-elevation-24),0 0 0 1px var(--ds-colour-strokeDefault);transform:translate3d(0,105%,0);transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s;visibility:hidden}
+.xp.is-sheet.is-open{transform:none;visibility:visible;transition-delay:0s}
+.xp.is-sheet .xp-close{display:inline-grid;place-items:center}
+.xp.is-sheet .xp-actions{display:none}
+.xp-actions.is-floating{position:absolute;left:50%;bottom:10px;z-index:30;display:flex;transform:translateX(-50%)}
+.xp-actions.is-floating .xp-btn{height:40px;padding:0 16px;box-shadow:var(--ds-elevation-6)}
+
+/* connector and one-time touch cue */
+.xp-link{position:absolute;inset:0;width:100%;height:100%;z-index:24;overflow:visible;pointer-events:none;opacity:0;transition:opacity .2s}
+.xp-link.on{opacity:1}
+.xp-link path{fill:none;stroke:var(--ds-colour-typoActionPrimary);stroke-width:1}
+.xp-link circle{fill:var(--ds-colour-typoActionPrimary)}
+.xp-cue{position:absolute;z-index:30;transform:translate(-50%,-50%);padding:8px 14px;border-radius:999px;background:var(--ds-colour-actionPrimary);color:var(--ds-colour-typoOnSurface);font:700 13px/1 var(--ds-typo-fontFamily);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s}
+.xp-cue.on{opacity:1}
+[data-highcontrast] .xp-cue{box-shadow:0 0 0 1px var(--ds-colour-typoPrimary)}
+
+@media (prefers-reduced-motion:reduce){
+  .xray-hit,.xray [data-comp]::before,.xray [data-comp]::after,.xl-label,.xp.is-sheet,.xp-link{transition-duration:.01ms}
+  .xray-wake{display:none}
+}
