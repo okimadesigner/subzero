@@ -37,6 +37,15 @@ SZ.COPY = {
   ]
 };
 
+/* ---------- Hero 2 copy (?hero=2) ----------
+   No figures until the [N] placeholders above are verified. */
+SZ.COPY2 = {
+  headline: ['Change it once.', 'It changes everywhere.'],
+  sub: 'Tokens, components and guidelines, defined once and applied across every Axis Bank product.',
+  switchLabel: 'Switch theme',
+  wallLabel: 'The Axis Bank All Invoices screen, repeated across a wall of tiles in light, dark and high contrast, built with Subzero'
+};
+
 /* ---------- Navigation ----------
    Routes marked '#/…' are placeholders until the real Subzero routes are supplied.
    '#foundations', '#components', '#content', '#accessibility' and '#resources' exist on this page. */

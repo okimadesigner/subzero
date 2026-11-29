@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Subzero 2.0 · Hero (Karan&#39;s brief) (Copy)</title>
+<title>Subzero 2.0 - Axis Bank Design System</title>
 <link rel="preload" href="fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css?v=20261128z">
 <link rel="stylesheet" href="css/topnav.css?v=20261128z">
@@ -32,6 +32,14 @@ if(!__SZ_CAP){try{var t=localStorage.getItem('sz-theme');if(t==='dark'||t==='hig
 try{history.scrollRestoration='manual'}catch(e){}
 /* failsafe: if the hero script has not revealed the stage in 4s, show the static hero instead of an empty stage */
 setTimeout(function(){var r=document.documentElement;if(r.classList.contains('js-pending')){r.classList.remove('js-pending');r.classList.add('hero-static')}},4000);</script>
+<script>/* Hero 2 flag (?hero=2). Without it nothing below runs and the page is exactly Hero 1. */
+var __SZ_H2=/[?&]hero=2\b/.test(location.search);
+if(__SZ_H2){
+  document.documentElement.classList.add('h2');
+  var __hs=document.createElement('style');__hs.textContent='html.h2 #hero,html.h2 #cardsFlow{display:none}';document.head.appendChild(__hs);
+  var __hl=document.createElement('link');__hl.rel='stylesheet';__hl.href='css/hero2.css?v=20261129b';document.head.appendChild(__hl);
+}
+</script>
 </head>
 <body>
 <!-- Premium responsive navigation -->
@@ -450,18 +458,12 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('js
   <div id="tst" role="status" aria-live="polite"></div>
 </main>
 
-<script src="js/vendor/gsap.min.js"></script>
-<script src="js/vendor/ScrollTrigger.min.js"></script>
-<script src="js/icons.js?v=20261128z"></script>
-<script src="js/data.js?v=20261128z"></script>
-<script src="js/screen.js?v=20261128z"></script>
-<script src="js/nav.js?v=20261128z"></script>
-<script src="js/fragments.js?v=20261128z"></script>
-<script src="js/hero.js?v=20261128z"></script>
-<script src="js/sections.js?v=20261128z"></script>
-<script src="js/content.js?v=20261128z"></script>
-<script src="js/start.js?v=20261128z"></script>
-<script src="js/pages.js?v=20261128z"></script>
-<script src="js/stage.js?v=20261128s"></script>
+<script>/* ordered loader: async=false keeps execution in this exact order. Hero 2 swaps hero.js for hero2.js and skips stage.js (the Hero 1 capture helper). */
+(function(){
+  var L=['js/vendor/gsap.min.js','js/vendor/ScrollTrigger.min.js','js/icons.js?v=20261128z','js/data.js?v=20261129a','js/screen.js?v=20261128z','js/nav.js?v=20261128z','js/fragments.js?v=20261128z','js/hero.js?v=20261128z','js/sections.js?v=20261128z','js/content.js?v=20261128z','js/start.js?v=20261128z','js/pages.js?v=20261128z','js/stage.js?v=20261128s'];
+  if(window.__SZ_H2){L=L.filter(function(s){return s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero2.js?v=20261129b':s})}
+  L.forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.body.appendChild(e)});
+})();
+</script>
 </body>
 </html>

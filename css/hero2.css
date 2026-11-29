@@ -1,0 +1,47 @@
+/* Hero 2 (?hero=2). Colour comes only from --ds-* tokens. */
+.hero2{position:relative}
+.h2-stage{--h2s:.5;position:relative;height:var(--vh,100vh);overflow:hidden;background:var(--ds-colour-surfaceBackground);color:var(--ds-colour-typoPrimary)}
+
+/* the wall: one plane, one tilt. Light falls from the upper left, so every shadow falls down and to the right. */
+.h2-world{position:absolute;inset:0;perspective:3400px;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse 80% 86% at 71% 54%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 80% 86% at 71% 54%,#000 52%,transparent 100%)}
+.h2-wall{--h2-shadow:color-mix(in srgb,var(--ds-colour-typoPrimary) 16%,transparent);--h2-ring:color-mix(in srgb,var(--ds-colour-typoPrimary) 14%,transparent);
+  position:absolute;left:71%;top:calc(var(--h2nav,64px) + (100% - var(--h2nav,64px)) / 2);width:1960px;height:1640px;margin:-820px 0 0 -980px;
+  transform:scale(var(--h2s)) rotateX(5deg) rotateY(-12deg) rotateZ(-1deg)}
+.h2-dof{position:absolute;inset:0}
+.h2-dof--mid{filter:blur(1.5px);opacity:.9}
+.h2-dof--far{filter:blur(4px);opacity:.7}
+.h2-tile{position:absolute;width:360px;height:800px;border-radius:42px;box-shadow:22px 34px 54px -14px var(--h2-shadow),6px 10px 16px -6px var(--h2-shadow)}
+.h2-tile::before{content:"";position:absolute;inset:0;z-index:20;border-radius:42px;pointer-events:none;box-shadow:inset 0 0 0 1px var(--h2-ring)}
+.h2-tile .h2-scr{left:0;top:0;contain:layout paint}
+.h2-tile .app-list{clip-path:inset(144px 0 0 0)}
+.h2-scroll{position:absolute;inset:0}
+
+/* the left side of the wall dissolves into the page so the headline always sits on a clean surface */
+.h2-veil{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,var(--ds-colour-surfaceBackground) 0,var(--ds-colour-surfaceBackground) 50%,color-mix(in srgb,var(--ds-colour-surfaceBackground) 80%,transparent) 58%,color-mix(in srgb,var(--ds-colour-surfaceBackground) 0%,transparent) 74%)}
+
+.h2-final{position:absolute;inset:var(--h2nav,64px) 0 0;display:flex;align-items:center;z-index:10;pointer-events:none;
+  padding:0 max(clamp(24px,5vw,80px),calc((100vw - 1280px)/2))}
+.h2-copy{position:relative;max-width:680px;pointer-events:auto}
+.h2-copy .eyebrow{margin-bottom:24px}
+.h2-copy h1{margin:0;font:900 clamp(38px,min(4.6vw,7.8vh),68px)/1.08 var(--ds-typo-fontFamily);letter-spacing:-.035em;color:var(--ds-colour-typoPrimary)}
+.h2-copy h1 span{display:block;white-space:nowrap}
+.h2-copy h1 span:last-child{color:var(--ds-colour-typoActionPrimary)}
+.h2-sub{margin:24px 0 0;max-width:500px;font:400 clamp(17px,1.4vw,20px)/1.5 var(--ds-typo-fontFamily);letter-spacing:.1px;color:var(--ds-colour-typoSecondary)}
+
+.h2-switch{position:absolute;z-index:11;right:max(clamp(24px,5vw,80px),calc((100vw - 1280px)/2));bottom:28px;display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 18px 0 14px;border-radius:999px;border:1px solid var(--ds-colour-strokeDefault);background:var(--ds-colour-surfacePrimary);color:var(--ds-colour-typoPrimary);font:700 13px/1 var(--ds-typo-fontFamily);letter-spacing:.02em;cursor:pointer;transition:box-shadow .2s}
+.h2-switch:hover{box-shadow:var(--ds-elevation-4)}
+.h2-switch:focus-visible{outline:2px solid var(--ds-colour-actionPrimary);outline-offset:3px}
+.h2-switch__dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(90deg,var(--ds-colour-typoPrimary) 50%,var(--ds-colour-surfacePrimary) 50%);box-shadow:inset 0 0 0 1.5px var(--ds-colour-typoPrimary)}
+[data-highcontrast] .h2-switch{border-color:currentColor}
+
+@media (max-width:759px){
+  .h2-stage{min-height:640px}
+  .h2-world{-webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 80%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 90% 60% at 50% 80%,#000 50%,transparent 100%)}
+  .h2-wall{left:50%;top:78%}
+  .h2-veil{background:linear-gradient(180deg,var(--ds-colour-surfaceBackground) 0,var(--ds-colour-surfaceBackground) 40%,color-mix(in srgb,var(--ds-colour-surfaceBackground) 0%,transparent) 70%)}
+  .h2-final{align-items:flex-start;padding-top:28px}
+  .h2-copy h1 span{white-space:normal}
+  .h2-switch{right:auto;left:24px}
+}
