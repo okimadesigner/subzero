@@ -484,7 +484,7 @@ if(__SZ_H2){
 
 <script>/* ordered loader: async=false keeps execution in this exact order. Hero 2 swaps hero.js for hero2.js and skips stage.js (the Hero 1 capture helper). */
 (function(){
-  var L=['js/vendor/gsap.min.js','js/vendor/ScrollTrigger.min.js','js/icons.js?v=20261128z','js/data.js?v=20261130b','js/screen.js?v=20261128z','js/nav.js?v=20261128z','js/fragments.js?v=20261128z','js/hero-fx.js?v=20261130c','js/hero.js?v=20261128z','js/sections.js?v=20261128z','js/content.js?v=20261128z','js/start.js?v=20261128z','js/pages.js?v=20261128z','js/dots.js?v=20261130b','js/stage.js?v=20261128s'];
+  var L=['js/vendor/gsap.min.js','js/vendor/ScrollTrigger.min.js','js/icons.js?v=20261128z','js/data.js?v=20261130b','js/screen.js?v=20261128z','js/nav.js?v=20261128z','js/fragments.js?v=20261128z','js/hero-fx.js?v=20261130d','js/hero.js?v=20261128z','js/sections.js?v=20261128z','js/content.js?v=20261128z','js/start.js?v=20261128z','js/pages.js?v=20261128z','js/dots.js?v=20261130b','js/stage.js?v=20261128s'];
   if(window.__SZ_H2||/[?&]fx=off\b/.test(location.search)){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0})}
   if(window.__SZ_H2){L=L.filter(function(s){return s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero2.js?v=20261129d':s})}
   L.forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.body.appendChild(e)});

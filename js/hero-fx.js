@@ -41,7 +41,21 @@
     o.type = type; o.frequency.value = freq; env(g, t, peak, atk || .006, dur);
     o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + .05);
   };
-  const live = () => soundOn && actx && actx.state === 'running' && master;
+  const live = () => soundOn && actx && actx.state === 'running' && master && heroLive();
+  /* sound belongs to the hero only: the home page, and not further down than the pinned stage */
+  const onHome = () => { const h = document.getElementById('pageHome'); return !!h && h.classList.contains('on'); };
+  const heroLive = () => onHome() && !document.hidden && (!st || scrollY <= st.end + 40);
+  let gateOn = null;
+  const gate = () => {
+    if (!actx || !master || !soundOn) return;
+    const on = heroLive();
+    if (on === gateOn) return;
+    gateOn = on;
+    master.gain.cancelScheduledValues(actx.currentTime);
+    master.gain.setTargetAtTime(on ? .8 : 0, actx.currentTime, on ? .3 : .6); /* leaving the hero: a slow fade, not a cut */
+  };
+  addEventListener('scroll', gate, { passive: true });
+  addEventListener('hashchange', gate);
   const bell = (midi, k) => { const f = HZ(midi); voice(f, .05 * k, 1.8, 'sine'); voice(f * 2.01, .018 * k, .7, 'sine'); voice(f * 3.99, .006 * k, .25, 'sine'); };
   /* a short rising glide under each note: the "system acknowledges" cue */
   const chirp = () => { const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(1800, t); o.frequency.exponentialRampToValueAtTime(2900, t + .09); env(g, t, .008, .01, .11); o.connect(g); g.connect(master); o.start(t); o.stop(t + .14); };
@@ -82,10 +96,24 @@
   };
   const soundOnNow = () => {
     if (!master) buildBus();
-    master.gain.cancelScheduledValues(actx.currentTime); master.gain.setTargetAtTime(.8, actx.currentTime, .05);
-    powerUp(); padStart(); padUpdate(tl ? tl.progress() : 0);
+    gateOn = null; master.gain.cancelScheduledValues(actx.currentTime);
+    if (heroLive()) { gateOn = true; master.gain.setTargetAtTime(.8, actx.currentTime, .05); powerUp(); padStart(); padUpdate(tl ? tl.progress() : 0); }
+    else gateOn = false;
   };
-  const soundOffNow = () => { if (master) master.gain.setTargetAtTime(0, actx.currentTime, .08); padStop(); };
+  const soundOffNow = () => { gateOn = null; if (master) master.gain.setTargetAtTime(0, actx.currentTime, .08); padStop(); };
+  /* sparkle: tiny high bells that climb the D major pentatonic while the words appear, over an airy swell */
+  const SPARK = [86, 88, 90, 93, 95, 98];
+  const sparkle = k => { if (!live()) return; voice(HZ(SPARK[Math.min(SPARK.length - 1, Math.floor(k / 2))]), .011, .8, 'sine'); };
+  let noiseBuf = null;
+  const swell = () => {
+    if (!live()) return;
+    const c = actx, t = c.currentTime;
+    if (!noiseBuf) { noiseBuf = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = noiseBuf; f.type = 'bandpass'; f.Q.value = 1.1; f.frequency.setValueAtTime(500, t); f.frequency.exponentialRampToValueAtTime(5200, t + 1.5);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.022, t + .9); g.gain.exponentialRampToValueAtTime(.0001, t + 1.9);
+    s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + 2);
+  };
   document.addEventListener('visibilitychange', () => { if (!actx || !soundOn) return; if (document.hidden) actx.suspend(); else actx.resume(); });
 
   /* ---------- landing moments ---------- */
@@ -126,6 +154,55 @@
     const [a, b] = capEl.children, on = a.classList.contains('on') ? a : b, off = on === a ? b : a;
     if (i < 0) { on.classList.remove('on'); return; }
     off.innerHTML = `<b>${CAPS[i][1]}</b>${CAPS[i][2]}`; off.classList.add('on'); on.classList.remove('on');
+  };
+
+  /* ---------- copy reveal: letters for the eyebrow and headline, words for the sub (time-based, plays once the copy lands) ---------- */
+  const COPY_AT = .83, COPY_RESET = .78;
+  let copyTL = null, copyShown = false;
+  const splitInto = (root, unit) => {
+    const out = [];
+    const walk = node => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createElement('span'); /* one wrapper per text run keeps flex parents (the eyebrow) laid out as before */
+          n.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            if (unit === 'char') {
+              const w = document.createElement('span'); w.style.cssText = 'display:inline-block;white-space:nowrap'; w.setAttribute('aria-hidden', 'true');
+              [...part].forEach(ch => { const s = document.createElement('span'); s.className = 'fx-ch'; s.textContent = ch; w.appendChild(s); out.push(s); });
+              frag.appendChild(w);
+            } else { const s = document.createElement('span'); s.className = 'fx-ch'; s.textContent = part; frag.appendChild(s); out.push(s); }
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) walk(n);
+      });
+    };
+    walk(root);
+    return out;
+  };
+  const buildCopy = () => {
+    if (copyTL) return;
+    const eb = $('#eyebrow'), h1 = $('#heroTitle'), sub = $('#heroSub');
+    if (!eb || !h1 || !sub || !window.gsap) return;
+    const ebT = eb.textContent, h1T = h1.textContent;
+    h1.setAttribute('aria-label', h1T); eb.setAttribute('aria-label', ebT);
+    const ec = splitInto(eb, 'char'), hc = splitInto(h1, 'char'), sw = splitInto(sub, 'word');
+    gsap.set([...ec, ...hc, ...sw], { opacity: 0 });
+    copyTL = gsap.timeline({ paused: true })
+      .fromTo(ec, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .6, stagger: .014, ease: 'expo.out' }, 0)
+      .fromTo(hc, { opacity: 0, yPercent: 55 }, { opacity: 1, yPercent: 0, duration: 1, stagger: .02, ease: 'expo.out' }, .12)
+      .fromTo(sw, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .8, stagger: .035, ease: 'expo.out' }, .9)
+      .call(swell, null, .05);
+    for (let k = 0; k < 12; k++) copyTL.call(() => sparkle(k), null, .2 + k * .08);
+  };
+  const copyUpdate = p => {
+    if (!copyTL) return;
+    if (p >= COPY_AT && !copyShown) {
+      copyShown = true;
+      const now = performance.now();
+      if (now < quietUntil || now < muteUntil) copyTL.progress(1); else copyTL.restart();
+    } else if (p < COPY_RESET && copyShown) { copyShown = false; copyTL.pause(0); }
   };
 
   /* ---------- intro: slices settle, fragments fade in ---------- */
@@ -226,7 +303,7 @@
     timeline(t, o) {
       tl = t;
       const prev = t.eventCallback('onUpdate');
-      t.eventCallback('onUpdate', () => { if (prev) prev(); capUpdate(); padUpdate(t.progress()); });
+      t.eventCallback('onUpdate', () => { if (prev) prev(); capUpdate(); padUpdate(t.progress()); copyUpdate(t.progress()); });
       const slotEls = names => () => names.map(n => [n, o.slot(n)]);
       LAND = [
         { name: 'appbar', t: .34, mass: MASSN.appbar, els: slotEls(['appbar']) },
@@ -244,7 +321,7 @@
       const pts = [0, .39, .61, .8, 1];
       const off = () => {
         const now = performance.now();
-        return RMQ.matches || H.classList.contains('m') || now < kbdUntil || now < quietUntil || (SZ.hero && SZ.hero.auto);
+        return RMQ.matches || H.classList.contains('m') || !onHome() || now < kbdUntil || now < quietUntil || (SZ.hero && SZ.hero.auto);
       };
       return {
         snapTo: v => { if (off()) return v; if (v >= CAP_END) return 1; return pts.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a); },
@@ -256,7 +333,7 @@
       muteUntil = performance.now() + 300;
       if (!ringHost) { ringHost = document.createElement('div'); ringHost.className = 'fx-rings'; ringHost.setAttribute('aria-hidden', 'true'); screenEl.insertBefore(ringHost, $('#sys')); }
       if (!capEl) { capEl = document.createElement('div'); capEl.className = 'fx-cap'; capEl.setAttribute('aria-hidden', 'true'); capEl.innerHTML = '<span></span><span></span>'; stage.appendChild(capEl); }
-      capIdx = -2; capUpdate();
+      capIdx = -2; capUpdate(); buildCopy(); copyUpdate(tl.progress());
       buildToggle();
       startIntro(o.frags, o.logo);
     }
