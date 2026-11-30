@@ -40,7 +40,7 @@ SZ.DOTS = [
   { id: 'write', label: 'Voice' },
   { id: 'ai', label: 'AI-ready' },
   { id: 'who', label: 'Impact' },
-  { id: 'news', label: 'Explore' }
+  { id: 'news', label: 'What’s new' }
 ];
 
 /* ---------- Hero 2 copy (?hero=2) ----------
@@ -103,8 +103,8 @@ SZ.NAV = {
       links: [
         { t: 'Designer setup', d: 'Figma library setup guide', href: '#/start/designers' },
         { t: 'Developer guide', d: 'Install steps and component playground', href: '#/start/developers' },
-        { t: 'Explore SubZero', d: 'Foundations, components and accessibility', href: '#/whatsnew' },
-        { t: 'Component playground', d: 'Explore interactive component variants', href: '#/components/playground' }
+        { t: 'What’s new', d: 'Release notes', href: '#/whatsnew' },
+        { t: 'Contribute', d: 'Propose a component or report an issue', href: '#/contribute' }
       ]
     } }
   ]
@@ -465,9 +465,9 @@ SZ.START = {
     card: { logo: 'storybook', t: 'Component playground', d: 'Explore interactive component variants and code examples.', cta: 'Open the playground', link: 'storybook' },
     setupT: 'How to set up and install Subzero',
     setupP: 'Everything you need to get up and running as a developer.',
-    releaseT: 'Explore SubZero',
-    releaseP: 'Browse the foundations, components and accessibility guidance.',
-    releaseCta: 'Explore the design system',
+    releaseT: 'Release notes',
+    releaseP: 'The latest updates and enhancements to Subzero, and everything that changed.',
+    releaseCta: 'Read the release notes',
     releaseHref: '#/whatsnew',
     platforms: [
       { id: 'web', logo: 'web', t: 'Web', h: 'Install Subzero for React', quick: { label: 'Default installation', code: 'npm install @am92/react-design-system' },
