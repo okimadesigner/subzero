@@ -148,7 +148,7 @@
     if (!b || !elv) return;
     const dp = +b.dataset.dp;
     $$('#elvb button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    elv.style.boxShadow = `0 ${dp * 1.2 + 1}px ${dp * 3 + 3}px rgba(40,40,40,${.1 + dp * .012}), 0 ${dp * .4}px ${dp}px rgba(40,40,40,.06)`;
+    elv.style.boxShadow = `0 ${dp * 1.2 + 1}px ${dp * 3 + 3}px rgba(var(--elv-rgb,40,40,40),${.1 + dp * .012}), 0 ${dp * .4}px ${dp}px rgba(var(--elv-rgb,40,40,40),.06)`;
     elv.style.transform = `translateY(${-dp * 1.6}px)`;
     $('#elvn').textContent = '$sz-elevation-' + b.dataset.n;
   };
