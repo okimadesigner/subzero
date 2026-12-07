@@ -201,7 +201,10 @@
       .fromTo(sw, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .8, stagger: .035, ease: 'expo.out' }, .9)
       .call(swell, null, .05);
     for (let k = 0; k < 12; k++) copyTL.call(() => sparkle(k), null, .2 + k * .08);
-  };  const copyUpdate = p => {
+  };
+  const copyUpdate = p => {
+    /* the reveal must never run without its tweens (that would leave the copy blank): rebuild first */
+    if (!copyTL || !copyTL.getChildren(false).length) buildCopy();
     if (!copyTL) return;
     if (p >= COPY_AT && !copyShown) {
       copyShown = true;
@@ -215,9 +218,9 @@
         const { ec, hc, sw } = copyParts, done = () => { copyOut = null; copyTL.pause(0); };
         copyTL.pause();
         copyOut = gsap.timeline({ onComplete: done })
-          .to(ec, { opacity: 0, y: 6, duration: .35, stagger: .01, ease: 'power2.inOut', overwrite: true }, 0)
-          .to(hc, { opacity: 0, yPercent: 55, duration: .55, stagger: .014, ease: 'power2.inOut', overwrite: true }, .05)
-          .to(sw, { opacity: 0, y: 10, duration: .4, stagger: .02, ease: 'power2.inOut', overwrite: true }, .3);
+          .to(ec, { opacity: 0, y: 6, duration: .35, stagger: .01, ease: 'power2.inOut' }, 0)
+          .to(hc, { opacity: 0, yPercent: 55, duration: .55, stagger: .014, ease: 'power2.inOut' }, .05)
+          .to(sw, { opacity: 0, y: 10, duration: .4, stagger: .02, ease: 'power2.inOut' }, .3);
       }
     }
   };

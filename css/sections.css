@@ -91,13 +91,37 @@ html[data-highcontrast] .mq-sep,html[data-sz=hc] .mq-sep{color:var(--ds-colour-a
 .sz-sections .mini{position:absolute;left:16px;right:16px;bottom:16px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;overflow:visible}
 .sz-sections .mini button{height:32px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(255,255,255,.85);color:#282828;border:1px solid rgba(40,40,40,.12)}
 .sz-sections .mini button[aria-pressed=true]{background:#282828;color:#fff}
-.rshape{width:150px;height:150px;background:#97144D;transition:border-radius .5s cubic-bezier(.2,.8,.2,1)}
-.rlab{position:absolute;top:18px;left:18px;font:700 14px 'JetBrains Mono',monospace;color:#282828}
-.rr{position:absolute;left:24px;right:24px;bottom:22px;accent-color:#97144D}
+.rshape{width:150px;height:150px;background:var(--acc);transition:border-radius .5s cubic-bezier(.2,.8,.2,1)}
+.rlab{position:absolute;top:18px;left:18px;font:700 14px 'JetBrains Mono',monospace;color:var(--ink)}
+.rr{position:absolute;left:24px;right:24px;bottom:22px;accent-color:var(--acc)}
+.fc .md.tone-n2{background:var(--n2)}.fc .md.tone-n5{background:var(--n5)}
 .a11y{padding:26px;background:#fff;border-radius:18px;width:300px;transition:background .4s,color .4s}
 .a11y p{color:#282828;line-height:1.5;font-size:calc(16px*var(--as,1));transition:font-size .4s;min-height:0}
 .a11y .ab{margin-top:14px;height:40px;border-radius:10px;background:#97144D;color:#fff;font-weight:700;width:100%;font-size:calc(15px*var(--as,1));transition:all .4s}
 .a11y.hc{background:#000}.a11y.hc p{color:#fff}.a11y.hc .ab{background:#68EBB2;color:#000}
+
+/* Inside SubZero demo cards: the light-only demo surfaces follow the active theme. Videos are pre-rendered light, so they are inverted
+   (hue kept) rather than shown as bright panels; the colour video already shows all three themes and is left alone. */
+html[data-dark] .fc .md,html[data-sz=dark] .fc .md{background:var(--n1)}
+html[data-highcontrast] .fc .md,html[data-sz=hc] .fc .md{background:#000}
+html[data-dark] .fc video.lt-only,html[data-sz=dark] .fc video.lt-only{filter:invert(.92) hue-rotate(180deg) brightness(.92)}
+html[data-highcontrast] .fc video.lt-only,html[data-sz=hc] .fc video.lt-only{filter:invert(1) hue-rotate(180deg) contrast(1.25)}
+html[data-dark] .elv,html[data-sz=dark] .elv{background:#3A3A3A;--elv-rgb:0,0,0}
+html[data-dark] .elv b,html[data-sz=dark] .elv b{color:#fff}
+html[data-dark] .elv small,html[data-sz=dark] .elv small{color:#C9C9C9}
+html[data-highcontrast] .elv,html[data-sz=hc] .elv{background:#000;border:2px solid #fff;box-shadow:none!important}
+html[data-highcontrast] .elv b,html[data-sz=hc] .elv b,html[data-highcontrast] .elv small,html[data-sz=hc] .elv small{color:#fff}
+html[data-dark] .sz-sections .mini button,html[data-sz=dark] .sz-sections .mini button{background:rgba(0,0,0,.6);color:#fff;border-color:rgba(255,255,255,.22)}
+html[data-dark] .sz-sections .mini button[aria-pressed=true],html[data-sz=dark] .sz-sections .mini button[aria-pressed=true]{background:#fff;color:#282828}
+html[data-highcontrast] .sz-sections .mini button,html[data-sz=hc] .sz-sections .mini button{background:#000;color:#fff;border:1px solid #fff}
+html[data-highcontrast] .sz-sections .mini button[aria-pressed=true],html[data-sz=hc] .sz-sections .mini button[aria-pressed=true]{background:#fff;color:#000}
+html[data-dark] .a11y:not(.hc),html[data-sz=dark] .a11y:not(.hc){background:#1A1A1A}
+html[data-dark] .a11y:not(.hc) p,html[data-sz=dark] .a11y:not(.hc) p{color:#fff}
+html[data-dark] .a11y:not(.hc) .ab,html[data-sz=dark] .a11y:not(.hc) .ab{background:#ED1164}
+html[data-highcontrast] .a11y,html[data-sz=hc] .a11y{border:2px solid #fff}
+html[data-highcontrast] .a11y:not(.hc),html[data-sz=hc] .a11y:not(.hc){background:#000}
+html[data-highcontrast] .a11y:not(.hc) p,html[data-sz=hc] .a11y:not(.hc) p{color:#fff}
+html[data-highcontrast] .a11y:not(.hc) .ab,html[data-sz=hc] .a11y:not(.hc) .ab{background:#68EBB2;color:#000}
 
 /* ---- 2. content design ---- */
 .cont{padding:140px 0}
