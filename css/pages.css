@@ -14,7 +14,8 @@
 .sz-subpages .wrap{width:min(1360px,100% - 2*clamp(24px,5vw,80px));margin:0 auto}
 .sz-subpages :focus-visible{outline:2.5px solid var(--pink);outline-offset:3px;border-radius:8px}
 .sz-subpages .k{font:700 14px 'JetBrains Mono',monospace;color:var(--pink);display:inline-flex;gap:10px;align-items:center;margin-bottom:20px}
-.sz-subpages .k:before{content:'';width:22px;height:2px;background:currentColor}
+.sz-subpages .k:after{content:'';order:-2;width:28px;height:2px;margin-right:-6px;background:linear-gradient(90deg,transparent,currentColor)}
+.sz-subpages .k:before{content:'';order:-1;width:7px;height:7px;background:currentColor;transform:rotate(45deg)}
 .sz-subpages h2.h{font-weight:900;font-size:clamp(40px,5.2vw,76px);line-height:1.1;letter-spacing:-.035em;margin:0}
 .sz-subpages .lead{font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:var(--ink2);max-width:540px;margin:0}
 .sz-subpages .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:12px;font-weight:700;font-size:16px;white-space:nowrap;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s}
