@@ -295,7 +295,7 @@ html[data-highcontrast] .role.on,html[data-sz=hc] .role.on{background:#000;borde
 .ctb h3{font-size:clamp(30px,3vw,44px);font-weight:900;line-height:1.1;letter-spacing:-.03em;max-width:380px;margin:0}
 .ctb p{line-height:1.5;margin:14px 0 24px;max-width:360px;font-size:17px}
 html .sz-sections .ctb .ctas{flex-wrap:nowrap;gap:10px}
-@media (max-width:520px){html .sz-sections .ctb .ctas{flex-wrap:wrap}}
+@media (max-width:520px){html .sz-sections .ctb .ctas{flex-wrap:wrap}html .sz-sections .ctb .ctas .btn{flex:1 1 100%;justify-content:center;text-align:center}}
 .ctb .ctas .btn{padding:0 clamp(12px,1.3vw,20px);font-size:clamp(14px,1.2vw,16px);min-width:0}
 .ctb .btn.w{background:#fff;color:#97144D}
 .ctb .btn.o{border:1.5px solid rgba(255,255,255,.6);color:#fff}
@@ -330,6 +330,9 @@ html[data-highcontrast] .ctb,html[data-sz=hc] .ctb{background:#000;border:2px so
   .fc{width:82vw}.fc .md{height:auto;aspect-ratio:4/3;max-height:none}
   .fc .md:has(.mini){aspect-ratio:4/3;min-height:0}
   .fc .rr{touch-action:pan-y}
+  .fc .rshape{width:104px;height:104px}
+  .fc .rlab{top:14px;left:16px;font-size:13px}
+  .fc .md:has(#rr) .live{top:34px;bottom:44px}
   .ctabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .cbox .ctabs{margin-inline:-16px;padding-inline:16px}
   .ctabs::-webkit-scrollbar{display:none}

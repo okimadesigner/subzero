@@ -20,7 +20,8 @@
 .st-hero{display:grid;grid-template-columns:auto 1fr;gap:20px 22px;align-items:center;padding:28px;border-radius:28px;background:var(--card);border:1px solid var(--line);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .3s}
 .st-hero:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 30px 60px -36px rgba(40,40,40,.45)}
 .st-hero .st-logo{width:72px;height:72px;border-radius:22px;background:var(--bg2)}
-.st-hero .st-logo--storybook{background:none;width:72px;height:72px}.st-hero .st-logo--storybook svg{width:72px;height:72px}
+.st-hero .st-logo--storybook{border:1px solid var(--line);background:var(--bg2)}
+.st-hero .st-logo--storybook svg{width:42px;height:42px}
 .st-hero .st-logo--figma svg{width:28px;height:42px}
 .st-hero h3{font-size:24px;font-weight:900;letter-spacing:-.02em;margin:0}
 .st-hero p{margin:6px 0 0;color:var(--ink2);font-size:16px;line-height:1.45}
@@ -95,7 +96,7 @@ html[data-highcontrast] .st-hero,html[data-highcontrast] .st-path,html[data-high
 @media (max-width:640px){
   .sz-subpages .st-paths{grid-template-columns:1fr;margin-top:40px}
   .st-inside{grid-template-columns:1fr}
-  .st-hero{padding:22px}.st-hero .st-logo{width:56px;height:56px}
+  .st-hero{padding:22px}.st-hero .st-logo{width:56px;height:56px}.st-hero .st-logo--storybook svg{width:32px;height:32px}.st-hero .st-logo--figma svg{width:22px;height:32px}
   .st-step{grid-template-columns:36px minmax(0,1fr);gap:14px}.st-step__n{width:36px;height:36px;font-size:11px}.st-step:not(:last-child):before{left:17px;top:36px}
   .st-step__b h4{font-size:19px}
   .sz-subpages #stTabs{display:flex;flex-wrap:nowrap;width:100%;gap:0}.sz-subpages #stTabs button{flex:1;justify-content:center;padding:0 8px}
