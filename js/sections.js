@@ -293,16 +293,16 @@
   /* ---------- AI readiness: details drawer ---------- */
   const AIG = {
     cc: {
-      t: 'Design and development', who: ['Design', 'Development'], href: '#/components', cta: 'Browse components',
-      intro: 'Use consistent component names, variants and design tokens to support clear handoffs between design and development.',
-      details: [['64', 'components in the SubZero library'], ['Variants', 'compare component options'], ['Tokens', 'reference shared foundations']],
-      use: ['Refer to components by their shared names.', 'Review variants and states before implementation.', 'Use design tokens to keep interface decisions consistent.']
+      t: 'Figma Code Connect', who: ['Design', 'Development'], href: '#/components', cta: 'Browse components',
+      intro: 'Code Connect links SubZero components in Figma to their code counterparts. Dev Mode then shows real, production-ready snippets instead of generated approximations, so design to development moves faster.',
+      details: [['1:1', 'Figma component to code component'], ['Dev Mode', 'real snippets, props and imports'], ['AI', 'agents reuse the same mapping']],
+      use: ['Map each SubZero component to its code, with variant props.', 'Inspect the real snippet and import in Dev Mode.', 'Let AI tools generate code with your actual components.']
     },
     mcp: {
-      t: 'AI-ready guidance', who: ['Design', 'Development'], href: '#/foundations', cta: 'Explore foundations',
-      intro: 'Structured component, token and content guidance gives AI-assisted workflows a consistent design-system reference.',
-      details: [['Components', 'names and usage guidance'], ['Tokens', 'shared design foundations'], ['Content rules', 'clear writing standards']],
-      use: ['Reference the component library when exploring interface options.', 'Use token names to describe colour, type and spacing.', 'Apply content guidance when drafting interface copy.']
+      t: 'Figma MCP and code layers', who: ['Design', 'Development'], href: '#/foundations', cta: 'Explore foundations',
+      intro: 'The Figma MCP server gives AI agents design context, including Code Connect mappings and tokens, and can write back to the canvas. Code layers put running code on the canvas, so the live site or web app can be tried and refined next to the designs.',
+      details: [['Context', 'components, tokens and layout for agents'], ['Capture', 'live pages into editable design layers'], ['Play', 'try the web app on the canvas']],
+      use: ['Generate code from Figma with real SubZero components.', 'Bring a live page into Figma as editable layers.', 'Try flows in a code layer and push changes back to code.']
     },
     aic: {
       t: 'AI experience patterns', who: ['Design', 'Development'], href: '#/accessibility', cta: 'Explore accessibility',
@@ -311,10 +311,10 @@
       use: ['Identify content created or suggested by AI.', 'Ask users to confirm consequential actions.', 'Make help and support easy to find.']
     },
     lint: {
-      t: 'Content design rules', who: ['Content design', 'Product design'], href: '#/content', cta: 'Explore content guidance',
-      intro: 'Shared writing guidance helps teams create clear, consistent interface copy.',
-      details: [['Voice and tone', 'write with clarity and purpose'], ['Local conventions', 'format dates, times and currency consistently'], ['Useful messages', 'give people a clear next step']],
-      use: ['Prefer plain language and sentence case.', 'Use the SubZero writing conventions.', 'Make errors clear and actionable.']
+      t: 'Content lint', who: ['Content design', 'Product design'], href: '#/content', cta: 'Explore content guidance',
+      intro: 'Our content design audit workflow is now AI-assisted. A SubZero Figma plugin and a Figma agent, loaded with our rules, knowledge and skills, check copy against content guidance so the content team can audit faster.',
+      details: [['Plugin', 'audits copy right in Figma'], ['Agent', 'rules, knowledge and skills'], ['Audit', 'faster, consistent reviews']],
+      use: ['Run the plugin on a screen to flag copy that breaks the rules.', 'Ask the agent for fixes in the SubZero voice.', 'Review suggestions, then apply the ones that fit.']
     }
   };
   const aid = $('#aid'), aipb = $('#aipb');
