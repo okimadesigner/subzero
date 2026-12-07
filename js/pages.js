@@ -272,10 +272,15 @@
     const on = $('#cflt button[aria-pressed=true]');
     if (on) requestAnimationFrame(() => centerChip(on));
   }
+  /* Distance from the viewport top to where the grid should start: site nav + sticky filter bar + a little air */
+  const gridOff = () => {
+    const sn = $('.sz-page.on .subnav');
+    return (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 64) + (sn ? sn.offsetHeight : 62) + 20;
+  };
   /* Bring the filtered grid into view when a category is picked from further down the page */
   const showGrid = () => {
-    const g = $('#cgrid'), top = g.getBoundingClientRect().top;
-    if (top < 130 || top > innerHeight * .6) scrollTo({ top: top + scrollY - 140, behavior: RM ? 'auto' : 'smooth' });
+    const g = $('#cgrid'), top = g.getBoundingClientRect().top, off = gridOff();
+    if (top < off - 10 || top > innerHeight * .6) scrollTo({ top: top + scrollY - off, behavior: RM ? 'auto' : 'smooth' });
   };
   $$('#cflt button').forEach(b => {
     const k = b.dataset.c;
@@ -520,7 +525,7 @@
     if (window.SZ && window.SZ.nav && window.SZ.nav.close) window.SZ.nav.close();
 
     let target = null, off = 64;
-    if (p === 'components' && CATS.includes(s)) { setCat(s); target = 'cgrid'; off = 84; }
+    if (p === 'components' && CATS.includes(s)) { setCat(s); target = 'cgrid'; off = gridOff(); }
     else if (p === 'components' && !s) setCat('all');
     else if (s) { target = (SECT[p] || {})[s] || s; if (p === 'home') off = 80; else off = 124; }
 
