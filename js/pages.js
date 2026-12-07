@@ -490,6 +490,8 @@
     content: { principles: 'c-principles', voice: 'c-voice', tone: 'c-tone', india: 'c-india', words: 'c-words', skill: 'c-skill', roadmap: 'c-roadmap' }
   };
   let curPage = 'home';
+  /* the pinned hero intro plays once; false only when the visit starts on another page */
+  let homeSeen = !/^#\/(?!home\b)[^/]/.test(location.hash);
   const baseTitle = document.title;
 
   function route() {
@@ -532,7 +534,9 @@
       changed ? setTimeout(goEl, 30) : goEl();
     } else if (changed) {
       scrollTo(0, 0);
+      if (p === 'home' && homeSeen) requestAnimationFrame(() => { if (SZ.hero && SZ.hero.settle) SZ.hero.settle(); });
     }
+    if (p === 'home') homeSeen = true;
   }
   addEventListener('hashchange', route);
   /* Re-clicking a link whose hash is already current fires no hashchange, so scroll to it explicitly */

@@ -492,5 +492,11 @@
   safeBuild();
   if (!fontsReady) document.fonts.ready.then(rebuild);
   if (DEV) addEventListener('load', () => setTimeout(devSeek, 50));
-  SZ.hero = { get progress() { return tl ? tl.progress() : 1; }, get st() { return st; }, get auto() { return !!auto; }, playToEnd, rebuild: () => { build(); refreshAll(); } };
+  /* coming back to Home from another page: show the finished hero instead of replaying the pinned intro */
+  const settle = () => {
+    if (!st || !tl) return;
+    if (auto) { auto.kill(); auto = null; }
+    jump(st.end); tl.progress(1); sysStatus.classList.remove('pre');
+  };
+  SZ.hero = { get progress() { return tl ? tl.progress() : 1; }, get st() { return st; }, get auto() { return !!auto; }, playToEnd, settle, rebuild: () => { build(); refreshAll(); } };
 })();
