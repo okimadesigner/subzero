@@ -68,6 +68,9 @@
 
 /* drawer */
 .nav__drawer{display:none}
+@media (max-width:1199.98px) and (min-width:900px){.nav__item{padding:0 8px}.nav__search{padding:0;width:40px}.nav__searchLabel,.nav__search kbd{display:none}}
+@media (max-width:1023.98px) and (min-width:900px){.nav__item{padding:0 5px;font-size:13px}}
+@media (max-width:959.98px) and (min-width:900px){.nav__item{padding:0 3px;font-size:12.5px}}
 @media (max-width:1099.98px){.nav__searchLabel,.nav__search kbd{display:none}.nav__search{padding:0;width:40px}}
 @media (max-width:899.98px){
   .nav__bar{grid-template-columns:1fr auto}

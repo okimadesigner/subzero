@@ -89,6 +89,7 @@ SZ.NAV = {
       feature: { tag: 'All components', t: 'Every building block', d: 'Browse component details, variants and examples.', href: '#/components' }
     } },
     { id: 'content', label: 'Content', href: '#/content', badge: 'New' },
+    { id: 'releases', label: 'Releases', href: '#/releases' },
     { id: 'accessibility', label: 'Accessibility', menu: {
       cols: 1,
       links: [
@@ -103,7 +104,7 @@ SZ.NAV = {
       links: [
         { t: 'Designer setup', d: 'Figma library setup guide', href: '#/start/designers' },
         { t: 'Developer guide', d: 'Install steps and component playground', href: '#/start/developers' },
-        { t: 'What’s new', d: 'Release notes', href: '#/whatsnew' },
+        { t: 'Release notes', d: 'Every update, by platform', href: '#/releases' },
         { t: 'Contribute', d: 'Propose a component or report an issue', href: '#/contribute' }
       ]
     } }
@@ -438,6 +439,69 @@ tag: 'AI assistant',
     { t: 'ai', title: 'Review your application', body: 'Check the details before you continue.', chips: ['Review details'] }
   ]
 };
+/* ---------- Release notes page.
+   Entries are SAMPLE content: replace dates, versions and changes with real release data.
+   `b` lists the builds a change ships in; the page derives the Web / iOS / Android filters from it. ---------- */
+SZ.RELEASES = {
+  title: 'Release notes',
+  h1: ['What’s new', 'in SubZero.'],
+  lead: 'Every release, for every build. See what is new, what improved and what to update, by platform.',
+  builds: {
+    react: { g: 'web', l: 'React' },
+    uikit: { g: 'ios', l: 'UIKit' },
+    swiftui: { g: 'ios', l: 'SwiftUI' },
+    kmm: { g: 'android', l: 'Arctic KMM' },
+    compose: { g: 'android', l: 'Jetpack Compose' }
+  },
+  groups: [
+    { id: 'web', t: 'Web', logo: 'web' },
+    { id: 'ios', t: 'iOS', logo: 'ios' },
+    { id: 'android', t: 'Android', logo: 'android' }
+  ],
+  types: [
+    { id: 'new', t: 'New' },
+    { id: 'improved', t: 'Improved' },
+    { id: 'fixed', t: 'Fixed' },
+    { id: 'deprecated', t: 'Deprecated' }
+  ],
+  items: [
+    { id: 'v2-0', v: '2.0', date: '14 Nov 2026', t: 'New foundations and themes',
+      p: 'Six foundations now ship as named tokens, with light, dark and high contrast built in.',
+      builds: { react: '2.0.0', uikit: '2.0.0', swiftui: '2.0.0', kmm: '2.2.3', compose: '2.0.0' },
+      changes: [
+        { type: 'new', area: 'Foundations', t: 'Colour, type, spacing, radius, border and elevation published as named tokens.', b: ['react', 'uikit', 'swiftui', 'kmm', 'compose'] },
+        { type: 'new', area: 'Accessibility', t: 'High contrast theme, alongside light and dark.', b: ['react', 'uikit', 'swiftui', 'kmm', 'compose'] },
+        { type: 'improved', area: 'Foundations', t: 'Spacing and radius follow the temperature scale, from zero to plasma.', b: ['react', 'uikit', 'swiftui', 'kmm', 'compose'] },
+        { type: 'deprecated', area: 'Foundations', t: 'Numeric spacing tokens. Move to the temperature names before 3.0.', b: ['react', 'kmm'] }
+      ] },
+    { id: 'v1-9', v: '1.9', date: '20 Oct 2026', t: 'Amount input and OTP patterns',
+      p: 'Two patterns that most money flows need, ready to drop in.',
+      builds: { react: '1.9.2', uikit: '1.9.0', swiftui: '1.9.0', kmm: '2.1.0', compose: '1.9.1' },
+      changes: [
+        { type: 'new', area: 'Components', t: 'Amount input with rupee formatting and inline validation.', b: ['react', 'uikit', 'swiftui', 'kmm', 'compose'] },
+        { type: 'new', area: 'Patterns', t: 'OTP entry with auto-fill and a resend timer.', b: ['react', 'uikit', 'swiftui', 'compose'] },
+        { type: 'improved', area: 'Components', t: 'Input field error messages say what to do next.', b: ['react', 'uikit', 'swiftui', 'kmm', 'compose'] },
+        { type: 'fixed', area: 'Components', t: 'Input field label no longer overlaps helper text at the largest text size.', b: ['uikit', 'swiftui'] }
+      ] },
+    { id: 'v1-8', v: '1.8', date: '18 Sep 2026', t: 'High contrast mode for all buttons',
+      p: 'Buttons, chips and links now hold their contrast in the high contrast theme.',
+      builds: { react: '1.8.0', uikit: '1.8.0', swiftui: '1.8.0', kmm: '2.0.4', compose: '1.8.0' },
+      changes: [
+        { type: 'improved', area: 'Accessibility', t: 'Buttons, chips and links meet the high contrast target in every state.', b: ['react', 'uikit', 'swiftui', 'kmm', 'compose'] },
+        { type: 'fixed', area: 'Components', t: 'Focus ring is no longer clipped inside cards.', b: ['react'] },
+        { type: 'fixed', area: 'Components', t: 'Switch thumb now has a visible border in high contrast.', b: ['kmm', 'compose'] }
+      ] },
+    { id: 'v1-7', v: '1.7', date: '21 Aug 2026', t: 'Content guidance and motion',
+      p: 'Content rules arrive in the system, and feedback components get consistent motion.',
+      builds: { react: '1.7.1', uikit: '1.7.0', swiftui: '1.7.0', kmm: '2.0.0', compose: '1.7.0' },
+      changes: [
+        { type: 'new', area: 'Content', t: 'Voice and tone, and house rules for dates, numbers and punctuation.', b: ['react', 'uikit', 'swiftui', 'kmm', 'compose'] },
+        { type: 'improved', area: 'Components', t: 'Toast and dialog share one set of motion timings.', b: ['react', 'uikit', 'swiftui', 'kmm', 'compose'] },
+        { type: 'fixed', area: 'Components', t: 'Bottom sheet no longer jumps when the keyboard opens.', b: ['kmm', 'compose'] }
+      ] }
+  ]
+};
+
 /* ---------- Get started page. ---------- */
 SZ.START = {
   title: 'Get started',
@@ -468,7 +532,7 @@ SZ.START = {
     releaseT: 'Release notes',
     releaseP: 'The latest updates and enhancements to Subzero, and everything that changed.',
     releaseCta: 'Read the release notes',
-    releaseHref: '#/whatsnew',
+    releaseHref: '#/releases',
     platforms: [
       { id: 'web', logo: 'web', t: 'Web', h: 'Install Subzero for React', quick: { label: 'Default installation', code: 'npm install @am92/react-design-system' },
         steps: [
