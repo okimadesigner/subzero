@@ -346,6 +346,7 @@ html[data-highcontrast] .ctb,html[data-sz=hc] .ctb{background:#000;border:2px so
   .a11y{width:100%;padding:20px}
   .fc .bd{padding:20px 22px 22px}
   .fc:hover{transform:none;box-shadow:none}
+  .fc{display:flex;flex-direction:column}.fc .bd{flex:1;display:flex;flex-direction:column}.fc .go{margin-top:auto;padding-top:16px;align-self:flex-start}
   .fc p{min-height:0}
   .cont{padding:72px 0}.ai{padding:24px 0 72px}.who{padding:24px 0 72px}.news{padding:0 0 72px}
   .mq{margin:40px 0}
