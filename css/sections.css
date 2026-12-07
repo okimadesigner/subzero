@@ -265,7 +265,7 @@ html[data-highcontrast] .aipb .aimp>div,html[data-sz=hc] .aipb .aimp>div{border:
 .role h3{font-size:clamp(24px,2.2vw,34px);font-weight:900;letter-spacing:-.02em;line-height:1.3;margin:auto 0 0}
 .role .more{max-height:0;opacity:0;overflow:hidden;transition:opacity .4s,max-height .7s}
 .role.on .more{max-height:470px;opacity:1;transition:opacity .5s .25s,max-height .7s}
-.role .more p{line-height:1.3;margin:12px 0 22px;max-width:520px;font-size:clamp(20px,1.9vw,28px);font-weight:500;letter-spacing:-.01em}
+.role .more p{line-height:1.3;margin:12px 0 22px;max-width:520px;font-size:clamp(16px,1.25vw,18px);font-weight:500;letter-spacing:0}
 .plat{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;max-width:560px}
 .plat div{border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:7px 12px;background:rgba(255,255,255,.08)}
 .plat small{display:block;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
