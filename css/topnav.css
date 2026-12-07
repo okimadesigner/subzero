@@ -17,7 +17,7 @@
 .nav.is-pilled .nav__pill{opacity:1}
 /* "New" badge and current-section bar */
 .nav__new{margin-left:7px;padding:3px 6px 2px;border-radius:999px;font:900 9px/1 var(--ds-typo-fontFamily);letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:var(--ds-colour-typoActionPrimary);background:color-mix(in srgb,var(--ds-colour-typoActionPrimary) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ds-colour-typoActionPrimary) 35%,transparent)}
-.nav__item::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;border-radius:2px;background:var(--ds-colour-typoActionPrimary);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease-out)}
+.nav__item::after{content:"";position:absolute;left:14px;right:14px;bottom:calc((40px - var(--nav-h)) / 2 - 1px);height:2px;border-radius:2px;background:var(--ds-colour-typoActionPrimary);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease-out)}
 .nav__item.is-current::after{transform:scaleX(1)}
 [data-highcontrast] .nav__item.is-current::after{height:3px;background:currentColor}
 [data-highcontrast] .nav__new{color:currentColor;box-shadow:inset 0 0 0 1px currentColor;background:none}
