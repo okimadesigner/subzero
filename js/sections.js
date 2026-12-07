@@ -300,9 +300,9 @@
     },
     mcp: {
       t: 'Figma MCP and code layers', who: ['Design', 'Development'], href: '#/foundations', cta: 'Explore foundations',
-      intro: 'The Figma MCP server gives AI agents design context, including Code Connect mappings and tokens, and can write back to the canvas. Code layers put running code on the canvas, so the live site or web app can be tried and refined next to the designs.',
-      details: [['Context', 'components, tokens and layout for agents'], ['Capture', 'live pages into editable design layers'], ['Play', 'try the web app on the canvas']],
-      use: ['Generate code from Figma with real SubZero components.', 'Bring a live page into Figma as editable layers.', 'Try flows in a code layer and push changes back to code.']
+      intro: 'Designers now create directly in Figma from a code editor like VS Code with Copilot, through the Figma MCP server. SubZero knowledge and skills guide every step, so designs arrive fast and stay consistent with our standards. The same server gives agents design context, and code layers run the live app on the canvas.',
+      details: [['Design', 'in Figma, from VS Code with Copilot'], ['Skills', 'SubZero knowledge keeps designs on standard'], ['Play', 'try the live web app on the canvas']],
+      use: ['Prompt Copilot in VS Code to create screens in Figma with real SubZero components.', 'Let SubZero skills apply tokens, spacing and content rules for you.', 'Bring a live page into Figma as editable layers, then push changes back to code.']
     },
     aic: {
       t: 'AI experience patterns', who: ['Design', 'Development'], href: '#/accessibility', cta: 'Explore accessibility',
