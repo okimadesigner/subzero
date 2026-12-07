@@ -14,6 +14,11 @@
   themeBtn.addEventListener('click', () => SZ.setTheme(THEMES[(THEMES.indexOf(SZ.theme()) + 1) % 3]));
   paintTheme();
 
+  /* ---------- range sliders: --p drives the filled part of the track ---------- */
+  SZ.fill = el => { if (el) el.style.setProperty('--p', ((el.value - (el.min || 0)) / ((el.max || 100) - (el.min || 0)) * 100) + '%'); };
+  document.addEventListener('input', e => { if (e.target.matches && e.target.matches('input[type=range]')) SZ.fill(e.target); });
+  $$('input[type=range]').forEach(SZ.fill);
+
   /* ---------- markup ---------- */
   $('#navBrand').setAttribute('aria-label', N.brand);
   $('#navBrand').innerHTML = `<svg class="nav__mark" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="${SZ.MARK}"/></svg><svg class="nav__word" viewBox="59 13 136 23" aria-hidden="true">${SZ.LETTERS.map(p => `<path d="${p}"/>`).join('')}</svg>`;
@@ -26,16 +31,17 @@
   const linkHtml = l => `<li><a class="nav__link" href="${l.href}"><b>${l.t}</b><span>${l.d}</span></a></li>`;
   const featureHtml = f => `<a class="nav__feature" href="${f.href}"><small>${f.tag}</small><b>${f.t}</b><span>${f.d}</span>${arrow}</a>`;
 
+  const newTag = it => it.badge ? `<i class="nav__new">${it.badge}</i>` : '';
   menuEl.innerHTML = '<span class="nav__pill" aria-hidden="true"></span>' + N.items.map(it => it.menu
-    ? `<button class="nav__item" type="button" data-id="${it.id}" aria-expanded="false" aria-controls="navPanel" aria-haspopup="true"><span>${it.label}</span>${SZ.icon('arrow-down-s-line', 'nav__chev')}</button>`
-    : `<a class="nav__item" href="${it.href}" data-id="${it.id}"><span>${it.label}</span></a>`).join('');
+    ? `<button class="nav__item" type="button" data-id="${it.id}" aria-expanded="false" aria-controls="navPanel" aria-haspopup="true"><span>${it.label}</span>${newTag(it)}${SZ.icon('arrow-down-s-line', 'nav__chev')}</button>`
+    : `<a class="nav__item" href="${it.href}" data-id="${it.id}"><span>${it.label}</span>${newTag(it)}</a>`).join('');
 
   shell.innerHTML = N.items.filter(it => it.menu).map(it => { const m = it.menu;
     return `<div class="nav__pane nav__pane--${m.cols}" data-id="${it.id}" role="group" aria-label="${it.label}"><div class="nav__links">${m.label ? `<p class="nav__label">${m.label}</p>` : ''}<ul>${m.links.map(linkHtml).join('')}</ul></div>${m.feature ? featureHtml(m.feature) : ''}</div>`; }).join('');
 
   drawer.innerHTML = N.items.map(it => it.menu
     ? `<div class="nav__acc"><button class="nav__accBtn" type="button" aria-expanded="false" aria-controls="acc-${it.id}"><span>${it.label}</span>${SZ.icon('arrow-down-s-line', 'nav__chev')}</button><div class="nav__accBody" id="acc-${it.id}" role="region" aria-label="${it.label}"><div class="nav__accInner">${it.menu.label ? `<p class="nav__label">${it.menu.label}</p>` : ''}<ul>${it.menu.links.map(linkHtml).join('')}</ul>${it.menu.feature ? featureHtml(it.menu.feature) : ''}</div></div></div>`
-    : `<div class="nav__acc"><a class="nav__accBtn" href="${it.href}"><span>${it.label}</span></a></div>`).join('');
+    : `<div class="nav__acc"><a class="nav__accBtn" href="${it.href}" data-id="${it.id}"><span>${it.label}</span>${newTag(it)}</a></div>`).join('');
 
   /* ---------- desktop panel ---------- */
   const items = $$('.nav__item', menuEl), triggers = items.filter(b => b.matches('button')), pill = $('.nav__pill', menuEl), panes = {};
@@ -129,6 +135,26 @@
     b.setAttribute('aria-expanded', String(on)); b.parentElement.classList.toggle('is-open', on);
   }));
   drawer.addEventListener('click', e => { if (e.target.closest('a')) setDrawer(false); });
+
+  /* ---------- current section marker ---------- */
+  /* Subpages map to their nav item; on Home, the Foundations and Content sections mark theirs while in view. */
+  const HOME_SEC = [['fnd', 'foundations'], ['write', 'content']];
+  let curId = null;
+  const markCurrent = () => {
+    const pg = $('.sz-page.on'), page = pg ? pg.dataset.page : 'home';
+    let id = page === 'home' ? null : page;
+    if (page === 'home') {
+      const mid = innerHeight * .45;
+      for (const [sec, nid] of HOME_SEC) { const el = document.getElementById(sec); if (!el) continue; const r = el.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) id = nid; }
+    }
+    if (id === curId) return;
+    curId = id;
+    $$('.nav__item, .nav__accBtn[data-id]').forEach(el => { const on = el.dataset.id === id; el.classList.toggle('is-current', on); if (on) el.setAttribute('aria-current', 'location'); else el.removeAttribute('aria-current'); });
+  };
+  let spyRaf = 0;
+  const spy = () => { if (!spyRaf) spyRaf = requestAnimationFrame(() => { spyRaf = 0; markCurrent(); }); };
+  addEventListener('scroll', spy, { passive: true }); addEventListener('hashchange', spy); addEventListener('resize', spy);
+  markCurrent(); setTimeout(markCurrent, 300);
 
   /* ---------- global ---------- */
   document.addEventListener('keydown', e => {

@@ -17,6 +17,18 @@ html[data-highcontrast],html[data-sz=hc]{
   --glass:rgba(0,0,0,.9);--n1:#000;--n3:#000;--sh:none;
 }
 
+/* Range sliders (radius, spacing): pill track with filled progress and a soft thumb */
+.rr,.rr2,.trange{-webkit-appearance:none;appearance:none;height:22px;background:transparent;cursor:pointer;--p:0%;outline:none}
+.rr::-webkit-slider-runnable-track,.rr2::-webkit-slider-runnable-track,.trange::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(var(--acc),var(--acc)) 0/var(--p) 100% no-repeat,var(--line2)}
+.rr::-moz-range-track,.rr2::-moz-range-track,.trange::-moz-range-track{height:6px;border-radius:99px;background:var(--line2)}
+.rr::-moz-range-progress,.rr2::-moz-range-progress,.trange::-moz-range-progress{height:6px;border-radius:99px;background:var(--acc)}
+.rr::-webkit-slider-thumb,.rr2::-webkit-slider-thumb,.trange::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--card);border:2px solid var(--acc);box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .18s,box-shadow .18s}
+.rr::-moz-range-thumb,.rr2::-moz-range-thumb,.trange::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--card);border:2px solid var(--acc);box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .18s,box-shadow .18s}
+.rr:hover::-webkit-slider-thumb,.rr2:hover::-webkit-slider-thumb,.trange:hover::-webkit-slider-thumb{transform:scale(1.12)}
+.rr:active::-webkit-slider-thumb,.rr2:active::-webkit-slider-thumb,.trange:active::-webkit-slider-thumb{transform:scale(1.2);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 22%,transparent),0 2px 8px rgba(0,0,0,.25)}
+.rr:focus-visible::-webkit-slider-thumb,.rr2:focus-visible::-webkit-slider-thumb,.trange:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 35%,transparent)}
+.rr:focus-visible::-moz-range-thumb,.rr2:focus-visible::-moz-range-thumb,.trange:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 35%,transparent)}
+
 /* Ensure position:sticky works in Inside SubZero horizontal scroll */
 html,body{overflow-x:clip}
 

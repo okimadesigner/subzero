@@ -153,7 +153,7 @@
     $('#sq').style.height = s + 'px';
     $('#sqd').textContent = v + ' px';
     $$('#ladder button').forEach((b, j) => b.classList.toggle('on', j === i));
-    $('#trange').value = i;
+    $('#trange').value = i; SZ.fill($('#trange'));
     if (isLightTheme()) {
       const p = i / 19;
       tpin.style.background = p < .5 ? mixc([235, 240, 249], [255, 255, 255], p * 2) : mixc([255, 255, 255], [249, 246, 235], (p - .5) * 2);
@@ -181,7 +181,7 @@
     $('#rs2').style.borderRadius = (v === 999 ? 90 : v * 2) + 'px';
     $('#rbl').textContent = `${n} · ${v === 999 ? '999' : v}px`;
     $('#rtok').textContent = '$sz-radius-' + n;
-    $('#rr2').value = i;
+    $('#rr2').value = i; SZ.fill($('#rr2'));
     $$('#rtiles .rt').forEach((t, j) => t.classList.toggle('on', j === i));
   };
   $('#rtiles').innerHTML = RAD.map(([n, v], i) => `<button class="rt" data-i="${i}"><i style="border-top-left-radius:${v === 999 ? 44 : Math.min(44, v * 1.5)}px"></i><b>${n}</b><span>${v === 999 ? '999' : v}px</span></button>`).join('');

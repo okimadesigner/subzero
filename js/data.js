@@ -88,7 +88,7 @@ SZ.NAV = {
       ],
       feature: { tag: 'All components', t: 'Every building block', d: 'Browse component details, variants and examples.', href: '#/components' }
     } },
-    { id: 'content', label: 'Content', href: '#/content' },
+    { id: 'content', label: 'Content', href: '#/content', badge: 'New' },
     { id: 'accessibility', label: 'Accessibility', menu: {
       cols: 1,
       links: [

@@ -175,7 +175,7 @@
     const [n, v] = RAD[i];
     $('#rshape').style.borderRadius = (v === 999 ? 75 : v * 1.6) + 'px';
     $('#rlab').textContent = `${n} · ${v === 999 ? '999' : v}px`;
-    $('#rr').value = i;
+    $('#rr').value = i; SZ.fill($('#rr'));
   };
   if ($('#rr')) {
     $('#rr').addEventListener('input', e => { rAuto = false; setR(+e.target.value); });
