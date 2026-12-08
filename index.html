@@ -44,6 +44,33 @@ if(__SZ_H2){
   var __hl=document.createElement('link');__hl.rel='stylesheet';__hl.href='css/hero2.css?v=20261129d';document.head.appendChild(__hl);
 }
 </script>
+<style>html:not(.h3) #hero3{display:none}html.js-pending.h3 .h3-stage{visibility:hidden}</style>
+<script>/* Hero 3 flag (?hero=3, ignored when ?hero=2 is present). Without it nothing below runs. */
+var __SZ_H3=!__SZ_H2&&/[?&]hero=3\b/.test(location.search);
+if(__SZ_H3){
+  document.documentElement.classList.add('h3');
+  var __h3s=document.createElement('style');__h3s.textContent='html.h3 #hero,html.h3 #cardsFlow{display:none}';document.head.appendChild(__h3s);
+  var __h3l=document.createElement('link');__h3l.rel='stylesheet';__h3l.href='css/hero3.css?v=20261208d';document.head.appendChild(__h3l);
+}
+</script>
+<style>html:not(.h5) #hero5{display:none}html.js-pending.h5 .h5-stage{visibility:hidden}</style>
+<script>/* Hero 5 flag (?hero=5, ignored when ?hero=2 or ?hero=3 is present). Without it nothing below runs. */
+var __SZ_H5=!__SZ_H2&&!__SZ_H3&&/[?&]hero=5\b/.test(location.search);
+if(__SZ_H5){
+  document.documentElement.classList.add('h5');
+  var __h5s=document.createElement('style');__h5s.textContent='html.h5 #hero,html.h5 #cardsFlow{display:none}';document.head.appendChild(__h5s);
+  var __h5l=document.createElement('link');__h5l.rel='stylesheet';__h5l.href='css/hero5.css?v=20261208d';document.head.appendChild(__h5l);
+}
+</script>
+<style>html:not(.h4) #hero4{display:none}html.js-pending.h4 .h4-stage{visibility:hidden}</style>
+<script>/* Hero 4 flag (?hero=4, ignored when ?hero=2, 3 or 5 is present). Without it nothing below runs. */
+var __SZ_H4=!__SZ_H2&&!__SZ_H3&&!__SZ_H5&&/[?&]hero=4\b/.test(location.search);
+if(__SZ_H4){
+  document.documentElement.classList.add('h4');
+  var __h4s=document.createElement('style');__h4s.textContent='html.h4 #hero,html.h4 #cardsFlow{display:none}';document.head.appendChild(__h4s);
+  var __h4l=document.createElement('link');__h4l.rel='stylesheet';__h4l.href='css/hero4.css?v=20261208g';document.head.appendChild(__h4l);
+}
+</script>
 </head>
 <body>
 <!-- Premium responsive navigation -->
@@ -98,6 +125,107 @@ if(__SZ_H2){
         </div>
       </div>
       <button class="cue h2-cue" id="h2Cue" type="button" aria-label="Skip to the end of the intro"><span>Scroll</span><span class="arr" aria-hidden="true" data-ic="arrow-down-line"></span></button>
+    </div>
+  </section>
+  <section class="h3" id="hero3" aria-labelledby="h3Title">
+    <div class="h3-stage" id="h3Stage">
+      <div class="h3-open" id="h3Open">
+        <div class="eyebrow h3-eyebrow">SUBZERO <i>·</i> AXIS BANK DESIGN SYSTEM</div>
+        <h1 id="h3Title"><span>Your next screen</span> <span>starts built.</span></h1>
+        <p class="h3-sub">Subzero parts are designed and coded once, then reused across screens.</p>
+        <div class="ctas h3-ctas">
+          <a class="btn pri" href="#/start"><span>Get started</span><i data-ic="arrow-right-line"></i></a>
+          <a class="btn sec" href="#/components">Explore components</a>
+        </div>
+      </div>
+      <div class="h3-land" id="h3Land">
+        <p class="h3-land-h" aria-hidden="true">Your next screen starts built.</p>
+        <div class="ctas h3-ctas">
+          <a class="btn pri" href="#/start"><span>Get started</span><i data-ic="arrow-right-line"></i></a>
+          <a class="btn sec" href="#/components">Explore components</a>
+        </div>
+      </div>
+      <div class="h3-row" id="h3Row"></div>
+      <div class="h3-fly app" id="h3Fly" aria-hidden="true"></div>
+      <div class="h3-foot" id="h3Foot">
+        <p class="h3-tally"><span>Parts reused</span><b class="h3-n" id="h3N">17</b><span>New components</span><b class="h3-n h3-z" id="h3Z">0</b></p>
+        <p class="h3-cap">Demo screens composed from the same parts.</p>
+      </div>
+      <button class="cue h3-cue" id="h3Cue" type="button"><span>Scroll</span><span class="arr" aria-hidden="true" data-ic="arrow-down-line"></span></button>
+    </div>
+  </section>
+  <section class="h5" id="hero5" aria-labelledby="h5Title">
+    <div class="h5-stage" id="h5Stage">
+      <div class="h5-poster" id="h5Poster" aria-hidden="true"></div>
+      <div class="h5-open" id="h5Open">
+        <h1 id="h5Title"><span>Different words.</span> <span>One name.</span></h1>
+      </div>
+      <div class="h5-land" id="h5Land">
+        <p class="h5-land-h" id="h5LandH" aria-hidden="true"><span>One name</span> <span>that stands</span> <span>for Subzero</span></p>
+        <p class="h5-sub">The design system that powers Axis Bank's digital experiences.</p>
+        <div class="ctas h5-ctas">
+          <a class="btn pri" href="#/start"><span>Get started</span><i data-ic="arrow-right-line"></i></a>
+          <a class="btn sec" href="#/components">Explore components</a>
+        </div>
+        <div class="h5-cards">
+          <a href="#/start/designers"><span class="ic" data-ic="figma-line"></span><b>For designers</b><span class="tx">Figma library setup and design-system guidance.</span><i class="go" data-ic="arrow-right-up-line"></i></a>
+          <a href="#/start/developers"><span class="ic" data-ic="code-s-slash-line"></span><b>For developers</b><span class="tx">Explore component variants and code examples.</span><i class="go" data-ic="arrow-right-up-line"></i></a>
+        </div>
+      </div>
+      <div class="h5-lines" id="h5Lines" aria-hidden="true"></div>
+      <div class="h5-names" id="h5Names" role="group" aria-label="The four names"></div>
+      <div class="h5-slot" id="h5Slot"></div>
+      <ol class="h5-rows" id="h5Rows"></ol>
+      <button class="cue h5-cue" id="h5Cue" type="button"><span>Scroll</span><span class="arr" aria-hidden="true" data-ic="arrow-down-line"></span></button>
+    </div>
+  </section>
+  <section class="h4" id="hero4" aria-labelledby="h4Title">
+    <div class="h4-bg" id="h4Bg" aria-hidden="true"></div>
+    <div class="h4-carry" id="h4Carry">
+      <div class="logo" id="h4Logo" aria-hidden="true"></div>
+      <div class="dev-wrap" id="h4DevWrap" role="img" aria-label="Axis Bank Invoicing app, All Invoices screen, built with Subzero">
+        <div class="device" id="h4Device">
+          <div class="bezel" id="h4Bezel"><i class="key key--pwr"></i><i class="key key--vol"></i></div>
+          <div class="screen" id="h4Screen"><div class="app" id="h4App" aria-hidden="true"></div><div class="phs" id="h4Phs"></div>
+            <div class="screen-sheen" id="h4Sheen" aria-hidden="true"></div>
+            <div class="sys" id="h4Sys" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="h4-stage" id="h4Stage">
+      <div class="h4-fx-clip" aria-hidden="true">
+        <div class="stage-grid" id="h4Grid" aria-hidden="true"></div>
+        <div class="stage-light" id="h4Light" aria-hidden="true"></div>
+        <div class="frags code" id="h4FragsCode" aria-hidden="true"></div>
+        <div class="frags" id="h4Frags" aria-hidden="true"></div>
+      </div>
+      <button class="cue" id="h4Cue" type="button">Scroll to bring it together<span class="arr" data-ic="arrow-down-line"></span></button>
+    </div>
+    <div class="h4-act2" id="h4Act2">
+      <div class="h4-act2-in">
+        <div class="h4-copy" id="h4Copy">
+          <h1 id="h4Title"></h1>
+          <p class="h4-sub" id="h4Sub"></p>
+          <div class="ctas">
+            <a class="btn pri" id="h4CtaStart" href="#/start"><span></span><i data-ic="arrow-right-line"></i></a>
+            <a class="btn sec" id="h4CtaComp" href="#/components"></a>
+          </div>
+        </div>
+        <div class="h4-slot2" id="h4Slot2" aria-hidden="true"></div>
+        <div class="h4-roles" id="h4Roles">
+          <a class="h4-role" href="#/start/designers">
+            <span class="hd"><span class="ic" data-ic="figma-line"></span><span class="go" data-ic="arrow-right-up-line"></span></span>
+            <b>For designers</b>
+            <span>Figma library setup and design-system guidance.</span>
+          </a>
+          <a class="h4-role" href="#/start/developers">
+            <span class="hd"><span class="ic" data-ic="code-s-slash-line"></span><span class="go" data-ic="arrow-right-up-line"></span></span>
+            <b>For developers</b>
+            <span>Explore component variants and code examples.</span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
   <section class="hero" id="hero" aria-labelledby="heroTitle">
@@ -490,6 +618,9 @@ if(__SZ_H2){
 (function(){
   var L=['js/vendor/gsap.min.js','js/vendor/ScrollTrigger.min.js','js/icons.js?v=20261128z','js/data.js?v=20261201a','js/screen.js?v=20261128z','js/nav.js?v=20261128z','js/fragments.js?v=20261128z','js/hero-fx.js?v=20261130t','js/hero.js?v=20261130t','js/sections.js?v=20261130j','js/content.js?v=20261130b','js/start.js?v=20261130d','js/releases.js?v=20261201a','js/pages.js?v=20261201a','js/dots.js?v=20261130b','js/stage.js?v=20261130t'];
   if(window.__SZ_H2||/[?&]fx=off\b/.test(location.search)){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0})}
+  if(window.__SZ_H3){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero3.js?v=20261208d':s})}
+  if(window.__SZ_H5){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero5.js?v=20261208d':s})}
+  if(window.__SZ_H4){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero4.js?v=20261208g':s})}
   if(window.__SZ_H2){L=L.filter(function(s){return s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero2.js?v=20261129d':s})}
   L.forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.body.appendChild(e)});
 })();

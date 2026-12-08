@@ -6,8 +6,10 @@
   if (/[?&]capture\b/.test(location.search)) return;
   const RMQ = matchMedia('(prefers-reduced-motion: reduce)');
   const isH2 = H.classList.contains('h2');
-  const heroEl = document.getElementById(isH2 ? 'hero2' : 'hero');
-  const pinId = isH2 ? 'h2Stage' : 'stage', RESOLVED = isH2 ? .88 : .97;
+  const isH3 = H.classList.contains('h3');
+  const isH5 = H.classList.contains('h5');
+  const heroEl = document.getElementById(isH5 ? 'hero5' : isH3 ? 'hero3' : isH2 ? 'hero2' : 'hero');
+  const pinId = isH5 ? 'h5Stage' : isH3 ? 'h3Stage' : isH2 ? 'h2Stage' : 'stage', RESOLVED = isH5 || isH3 ? .9 : isH2 ? .88 : .97;
   const items = SZ.DOTS.map(d => ({ ...d, el: d.id === 'hero' ? heroEl : document.getElementById(d.id) })).filter(d => d.el);
   if (items.length < 2) return;
 
