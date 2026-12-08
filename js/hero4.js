@@ -444,14 +444,6 @@
         onLeaveBack: () => applyMorph12(1)
       }));
 
-      /* The fixed icy backdrop only belongs to the hero + #dsec; fade it out as #dsec scrolls away so it never tints later sections */
-      const bgEl = $('#h4Bg');
-      if (bgEl) sts.push(ScrollTrigger.create({
-        trigger: dsec, start: 'bottom 85%', end: 'bottom 35%', invalidateOnRefresh: true,
-        onUpdate: s => { bgEl.style.setProperty('--h4-bgo', String(1 - s.progress)); },
-        onLeaveBack: () => { bgEl.style.removeProperty('--h4-bgo'); }
-      }));
-
       /* Act 3 reveal */
       const dsecReveal = [colL, colR];
       gsap.set(dsecReveal, { autoAlpha: 0, y: 24 });
