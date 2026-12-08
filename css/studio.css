@@ -12,6 +12,5 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 24px)}body{ba
 /* Site-wide 8px grid (same lines as the hero stage grid); sits above content but below nav, toasts and modals. */
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(to right,color-mix(in srgb,var(--ds-colour-typoPrimary) 4.5%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--ds-colour-typoPrimary) 4.5%,transparent) 1px,transparent 1px);background-size:8px 8px}
 html[data-highcontrast] body::after{display:none}
-.stage-grid{display:none!important}
 html{background:var(--ds-colour-surfacePrimary)}
 html body{background:transparent!important}

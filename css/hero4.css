@@ -121,3 +121,5 @@ html:not([data-highcontrast]) .h4-dsec .dsec-slot .bezel{box-shadow:0 18px 24px 
 
 .js-pending.h4 .h4-stage,.js-pending.h4 .h4-act2,.js-pending.h4 .h4-carry{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.h4 *{transition:none!important}}
+
+#hero4.h4{background:transparent}
