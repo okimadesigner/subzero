@@ -121,24 +121,27 @@ void main(){
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const rgb = v => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = v; const h = c.fillStyle; if (h[0] === '#') { const n = parseInt(h.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; } const m = h.match(/[\d.]+/g); return m.slice(0, 3).map(x => x / 255); };
 
-  /* the backdrop the glass bends: a deep burgundy-black field with burgundy/pink-led colour light,
-     violet, blue, teal and amber accents, big SUBZERO type and fine grid lines, so there is plenty to refract */
+  /* the backdrop the glass bends, one palette per theme: pearl-pink and airy (light), ink with champagne,
+     rose-gold and violet light (dark), black with mint and aqua (high contrast, echoing its green accent) */
   const bc = document.createElement('canvas'), bx = bc.getContext('2d');
   let S = 0, DPR = 1;
+  const PALS = {
+    light: { bg: '#FFF1F6', blobs: [['#FF9AC4', 1], ['#FF4F9A', .6], ['#C9B6FF', 1], ['#8FD0FF', 1], ['#FFC7A1', 1], ['#FF9ACB', 1], ['#B8F0E0', .9], ['#FFD6E8', 1], ['#E6A8FF', .8]], grid: '#FF7FB0', gridA: .22, t0: '#FF5FA2', t1: '#FFFFFF', t2: '#9F86FF', textA: .75 },
+    dark: { bg: '#0A0912', blobs: [['#5B2A86', 1], ['#E0527F', .9], ['#F2C98B', .8], ['#3D5AFE', .85], ['#B565E8', .85], ['#FF8FB1', .75], ['#7FD6FF', .7], ['#C79A5B', .8], ['#8E4BFF', .8]], grid: '#E8D5FF', gridA: .1, t0: '#F6DDB0', t1: '#FFB3CE', t2: '#BFA8FF', textA: .8 },
+    hc: { bg: '#020605', blobs: [['#68EBB2', .9], ['#19C8C0', .9], ['#FFFFFF', .55], ['#2D7BFF', .8], ['#B6FF6B', .7], ['#7CF2D8', .85], ['#C6FFE9', .6], ['#00A67E', 1], ['#8CFFD0', .7]], grid: '#68EBB2', gridA: .14, t0: '#FFFFFF', t1: '#68EBB2', t2: '#B6FFE3', textA: .85 }
+  };
+  const mode = () => { const h = document.documentElement; return h.hasAttribute('data-highcontrast') ? 'hc' : h.hasAttribute('data-dark') ? 'dark' : 'light'; };
   function drawBack() {
-    const w = bc.width; bx.setTransform(1, 0, 0, 1, 0, 0); bx.globalAlpha = 1; bx.globalCompositeOperation = 'source-over';
-    bx.fillStyle = '#14040d'; bx.fillRect(0, 0, w, w);
-    const blobs = [[.5, .5, .5, '#8E1048', 1], [.3, .3, .3, '#E01A6C', 1], [.72, .68, .3, '#F0156F', 1], [.68, .3, .28, '#6C3CE0', .95], [.3, .7, .28, '#2D7BFF', .95],
-      [.5, .24, .16, '#FFB547', .85], [.5, .8, .18, '#19C8C0', .85], [.2, .5, .16, '#FF6FB5', .9], [.84, .5, .16, '#7C5CFF', .8]];
-    bx.globalCompositeOperation = 'source-over';
-    blobs.forEach(b => { const g = bx.createRadialGradient(b[0] * w, b[1] * w, 0, b[0] * w, b[1] * w, b[2] * w); g.addColorStop(0, b[3]); g.addColorStop(1, 'rgba(0,0,0,0)'); bx.globalAlpha = b[4]; bx.fillStyle = g; bx.fillRect(0, 0, w, w); });
-    bx.globalCompositeOperation = 'source-over';
+    const P = PALS[mode()], w = bc.width; bx.setTransform(1, 0, 0, 1, 0, 0); bx.globalAlpha = 1; bx.globalCompositeOperation = 'source-over';
+    bx.fillStyle = P.bg; bx.fillRect(0, 0, w, w);
+    const pos = [[.5, .5, .5], [.3, .3, .3], [.72, .68, .3], [.68, .3, .28], [.3, .7, .28], [.5, .24, .16], [.5, .8, .18], [.2, .5, .16], [.84, .5, .16]];
+    P.blobs.forEach((c, i) => { const q = pos[i], g = bx.createRadialGradient(q[0] * w, q[1] * w, 0, q[0] * w, q[1] * w, q[2] * w); g.addColorStop(0, c[0]); g.addColorStop(1, 'rgba(0,0,0,0)'); bx.globalAlpha = c[1]; bx.fillStyle = g; bx.fillRect(0, 0, w, w); });
     bx.save(); bx.translate(w / 2, w / 2); bx.rotate(-.42);
-    bx.globalAlpha = .16; bx.strokeStyle = '#fff'; bx.lineWidth = Math.max(1, w / 420);
+    bx.globalAlpha = P.gridA; bx.strokeStyle = P.grid; bx.lineWidth = Math.max(1, w / 420);
     for (let i = -14; i <= 14; i++) { bx.beginPath(); bx.moveTo(-w, i * w / 14); bx.lineTo(w, i * w / 14); bx.stroke(); bx.beginPath(); bx.moveTo(i * w / 14, -w); bx.lineTo(i * w / 14, w); bx.stroke(); }
     bx.font = '800 ' + Math.round(w * .2) + 'px Inter, system-ui, sans-serif'; bx.textAlign = 'center'; bx.textBaseline = 'middle';
-    const tg = bx.createLinearGradient(-w / 2, 0, w / 2, 0); tg.addColorStop(0, '#ffd1e6'); tg.addColorStop(.5, '#ffffff'); tg.addColorStop(1, '#bfe3ff');
-    for (let r = -2; r <= 2; r++) { bx.globalAlpha = r === 0 ? .85 : .4; bx.fillStyle = tg; bx.fillText('SUBZERO', (r % 2) * w * .12, r * w * .2); }
+    const tg = bx.createLinearGradient(-w / 2, 0, w / 2, 0); tg.addColorStop(0, P.t0); tg.addColorStop(.5, P.t1); tg.addColorStop(1, P.t2);
+    for (let r = -2; r <= 2; r++) { bx.globalAlpha = r === 0 ? P.textA : P.textA * .5; bx.fillStyle = tg; bx.fillText('SUBZERO', (r % 2) * w * .12, r * w * .2); }
     bx.restore();
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tBack);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bc);
