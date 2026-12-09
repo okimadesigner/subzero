@@ -1,4 +1,6 @@
 teaser/
+showreel/
+subzero_hero/
 .agents/
 skills-lock.json
 serve.py

@@ -1,0 +1,13 @@
+/* AI readiness: scroll-driven entrance, after habito.studio's "Our services".
+   The section becomes a tall scroll track with a sticky stage. The heading's letters rise into place
+   from below while the heading slides in from the right, then the four cards rise up from below
+   the screen one after another. All of it is scrubbed to scroll. js/ai-scroll.js adds .is-pin only
+   when the stage fits the screen; otherwise the section stays a normal section. */
+.ai.is-pin{height:240vh;padding:0}
+.ai.is-pin .ai__pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden;overflow:clip}
+.ai.is-pin .ai__pin>.wrap{padding-top:64px}
+
+/* split heading: words never break inside, letters move one by one */
+.ai .aih h2.h .aiw{display:inline-block;white-space:nowrap}
+.ai .aih h2.h .aich{display:inline-block;will-change:transform}
+.ai.is-anim .aih,.ai.is-anim .aic{will-change:transform}

@@ -1,0 +1,52 @@
+/* ---------- Loader v2: the SubZero mark is built from its own geometry, gains depth, then docks in the navbar ----------
+   Colour comes only from --ds-* tokens, so light, dark and high contrast all work. No gradients.
+   js/loader.js builds and drives everything. */
+html.sz-loading,html.sz-loading body{overflow:hidden}
+/* the navbar mark stays hidden until the loader's mark lands on it */
+html.sz-dock .nav__mark{visibility:hidden}
+.ldr{position:fixed;inset:0;z-index:5000;pointer-events:auto;color:var(--ds-colour-typoPrimary)}
+.ldr[hidden]{display:none}
+.ldr.is-out{pointer-events:none}
+.ldr__bg{position:absolute;inset:0;background:var(--ds-colour-surfacePrimary)}
+
+/* construction lines: two layers at two depths, so the camera move reads as space */
+.ldr__lines{position:absolute;inset:0;will-change:transform,opacity}
+.ldr__svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.ldr__svg line,.ldr__svg circle{fill:none;vector-effect:non-scaling-stroke}
+.ldr__c{stroke:var(--ds-colour-strokeDefault);stroke-width:1}
+.ldr__k{stroke:var(--ds-colour-typoTertiary);stroke-width:1;opacity:.5}
+.ldr__g{stroke:var(--ds-colour-strokeDefault);stroke-width:1;opacity:.8}
+.ldr__t{fill:var(--ds-colour-typoTertiary);font:400 9px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;opacity:0}
+
+/* the mark: eight slices of the real mark in CSS 3D, like the hero logo */
+.ldr__mk{position:absolute;left:0;top:0;width:var(--m,180px);height:var(--m,180px);perspective:1200px;will-change:transform;transform-origin:0 0}
+.ldr__stack{position:absolute;inset:0;transform-style:preserve-3d}
+.ldr__sl{position:absolute;inset:0;width:100%;height:100%;overflow:visible;backface-visibility:visible}
+.ldr__ring{fill:none;stroke:var(--ldr-c,var(--ds-colour-actionSecondary));stroke-width:3.32}
+.ldr__bar{fill:var(--ldr-c,var(--ds-colour-actionSecondary))}
+.ldr__sl:not(:last-child){opacity:0}
+/* back slices: darker towards the back, so the edge reads as thickness */
+.ldr__sl{--ldr-c:color-mix(in srgb,var(--ds-colour-actionSecondary) calc(35% + var(--t) * 65%),var(--ds-colour-actionPrimary))}
+.ldr__sl:last-child{--ldr-c:var(--ds-colour-actionSecondary)}
+.ldr__shadow{position:absolute;left:12%;right:12%;top:104%;height:9%;border-radius:50%;background:var(--ds-colour-typoPrimary);opacity:0;filter:blur(10px)}
+
+/* tagline and counter */
+.ldr__txt{position:absolute;left:50%;top:0;transform:translateX(-50%);margin:0;white-space:nowrap;text-align:center;
+  font:400 12px/1.4 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;color:var(--ds-colour-typoSecondary);opacity:0;transition:opacity .4s}
+.ldr__txt.on{opacity:1}
+.ldr__txt span{display:inline-block;min-width:.6em}
+.ldr__txt span.sc{opacity:.3}
+.ldr__pct{position:absolute;left:max(20px,5vw);bottom:24px;margin:0;font:400 11px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.06em;color:var(--ds-colour-typoTertiary);font-variant-numeric:tabular-nums}
+.ldr__skip{position:absolute;right:max(20px,5vw);bottom:16px;height:32px;padding:0 12px;border:0;border-radius:var(--ds-radius-glacial,8px);background:none;color:var(--ds-colour-typoTertiary);font:400 11px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.06em;cursor:pointer}
+.ldr__skip:hover{color:var(--ds-colour-typoPrimary)}
+.ldr__skip:focus-visible{outline:2px solid var(--ds-colour-strokeSelected);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[data-highcontrast] .ldr__k{opacity:1}
+[data-highcontrast] .ldr__sl{--ldr-c:var(--ds-colour-actionSecondary)}
+[data-highcontrast] .ldr__shadow{display:none}
+@media (max-width:600px){.ldr__txt{font-size:11px}}
+
+/* brush version of the loader (js/loader-brush.js) */
+.ldr__cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ldr__mkb{position:absolute;left:0;top:0;width:100px;height:100px;fill:var(--ds-colour-actionSecondary);opacity:0;transform-origin:0 0;will-change:transform}
+.ldr:has(.ldr__cv) .ldr__txt{display:none}

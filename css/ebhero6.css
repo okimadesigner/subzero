@@ -1,0 +1,99 @@
+/* Hero, EventBeds-style experiment.
+   A skyline made of SubZero components in three depths (back, middle, front), one big centred line, and the
+   phone peeking up from below. On scroll the phone travels down into #ebd and lands between two columns.
+   Every colour is a --ds-* token (or a mix of two), flat fills only, so light, dark and high contrast all work. */
+
+/* ---------- hero ---------- */
+.ebh{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;background:var(--ds-colour-surfacePrimary);z-index:1}
+.ebh-head{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(var(--nav-h,64px) + clamp(36px,7vh,76px)) 24px 0;will-change:transform}
+.ebh-eye{justify-content:center;margin-bottom:clamp(14px,2.4vh,22px)}
+.ebh h1{margin:0;font:900 clamp(48px,min(8.4vw,13vh),132px)/.98 var(--ds-typo-fontFamily);letter-spacing:-.045em;color:var(--ds-colour-typoPrimary)}
+.ebh h1 .l,.ebh-sub .l,.ebd-h .l{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.ebh h1 .l>span,.ebh-sub .l>span,.ebd-h .l>span{display:inline-block;will-change:transform}
+.ebh h1 .l:last-child>span{color:var(--ds-colour-typoActionPrimary)}
+.ebh-sub{margin:clamp(14px,2.2vh,22px) 0 0;max-width:560px;font:400 clamp(15px,1.2vw,18px)/1.5 var(--ds-typo-fontFamily);color:var(--ds-colour-typoSecondary)}
+.ebh-ctas{display:flex;gap:12px;justify-content:center;margin-top:clamp(18px,3vh,30px)}
+
+/* skyline: three layers of component "buildings", anchored to the bottom */
+.ebh-sky{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:1;pointer-events:none}
+.ebh-l{position:absolute;left:-4%;right:-4%;bottom:0;height:100%;will-change:transform}
+.ebh-b{position:absolute;bottom:0;border-radius:var(--ds-radius-cool) var(--ds-radius-cool) 0 0}
+.ebh-back .ebh-b{background:var(--ds-colour-surfaceSecondary);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ds-colour-strokeDefault) 55%,transparent)}
+.ebh-mid .ebh-b{background:var(--ds-colour-surfacePrimary);box-shadow:inset 0 0 0 1px var(--ds-colour-strokeDefault)}
+.ebh-front .ebh-b{background:var(--ds-colour-surfacePrimary);box-shadow:inset 0 0 0 1px var(--ds-colour-strokeDefault)}
+/* placeholder bars inside back and middle buildings, like windows in a skyline */
+.ebh-b i{position:absolute;left:14%;right:14%;height:8px;border-radius:4px;background:var(--ds-colour-strokeDefault)}
+.ebh-back .ebh-b i{opacity:.55}
+.ebh-b i.s{right:44%}
+.ebh-b i.p{background:color-mix(in srgb,var(--ds-colour-actionSecondary) 22%,var(--ds-colour-surfacePrimary));right:58%;height:10px}
+
+/* front buildings are real little components */
+.ebh-c{display:flex;flex-direction:column;gap:10px;padding:16px;font-family:var(--ds-typo-fontFamily);color:var(--ds-colour-typoPrimary)}
+.ebh-c .t{font-weight:700;font-size:13px}
+.ebh-c .s{font-size:11.5px;color:var(--ds-colour-typoTertiary)}
+.ebh-c .amt{font-weight:900;font-size:22px;letter-spacing:-.02em}
+.ebh-c .btnx{display:flex;align-items:center;justify-content:center;height:40px;border-radius:var(--ds-radius-glacial);background:var(--ds-colour-actionPrimary);color:var(--ds-colour-typoOnSurface);font-weight:700;font-size:13px}
+.ebh-c .btno{display:flex;align-items:center;justify-content:center;height:40px;border-radius:var(--ds-radius-glacial);box-shadow:inset 0 0 0 1.5px var(--ds-colour-actionPrimary);color:var(--ds-colour-typoActionPrimary);font-weight:700;font-size:13px}
+.ebh-c .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ebh-c .tg{width:36px;height:20px;border-radius:999px;background:var(--ds-colour-actionPrimary);position:relative;flex:none}
+.ebh-c .tg::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--ds-colour-surfacePrimary)}
+.ebh-c .tg.off{background:var(--ds-colour-strokeDefault)}
+.ebh-c .tg.off::after{right:auto;left:2px}
+.ebh-c .chips{display:flex;flex-wrap:wrap;gap:6px}
+.ebh-c .chip{padding:5px 9px;border-radius:999px;font-size:11px;font-weight:700;box-shadow:inset 0 0 0 1px var(--ds-colour-strokeDefault);color:var(--ds-colour-typoSecondary)}
+.ebh-c .chip.on{background:var(--ds-colour-typoPrimary);color:var(--ds-colour-surfacePrimary);box-shadow:none}
+.ebh-c .inp{height:40px;border-radius:var(--ds-radius-glacial);box-shadow:inset 0 0 0 1px var(--ds-colour-strokeDefault);display:flex;align-items:center;padding:0 12px;font-size:12.5px;color:var(--ds-colour-typoTertiary)}
+.ebh-c .inp.f{box-shadow:inset 0 0 0 2px var(--ds-colour-actionPrimary);color:var(--ds-colour-typoPrimary)}
+.ebh-c .st{align-self:flex-start;padding:3px 8px;border-radius:6px;font-size:10.5px;font-weight:700;background:color-mix(in srgb,var(--ds-colour-actionSecondary) 14%,var(--ds-colour-surfacePrimary));color:var(--ds-colour-typoActionPrimary)}
+
+/* token tags: the price tags of this skyline */
+.ebh-tag{position:absolute;z-index:4;display:flex;align-items:center;gap:6px;transform:translate(-8px,-50%);pointer-events:auto}
+.ebh-tag i{width:9px;height:9px;border-radius:50%;background:var(--ds-colour-actionSecondary);box-shadow:0 0 0 3px var(--ds-colour-surfacePrimary);flex:none}
+.ebh-tag span{padding:6px 10px;border-radius:999px;background:var(--ds-colour-typoPrimary);color:var(--ds-colour-surfacePrimary);font:400 11px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.02em;white-space:nowrap}
+[data-highcontrast] .ebh-b,[data-highcontrast] .ebh-back .ebh-b{box-shadow:inset 0 0 0 1.5px var(--ds-colour-strokeDefault)}
+
+/* ---------- landing section: the phone settles between two columns ---------- */
+.ebd{position:relative;z-index:2;background:var(--ds-colour-surfacePrimary);padding:clamp(96px,14vh,150px) 0 clamp(80px,12vh,130px)}
+.ebd-in{width:min(1280px,100% - 2*clamp(24px,5vw,80px));margin:0 auto}
+.ebd-headb{text-align:center}
+.ebd-h{margin:0;font:900 clamp(36px,4.4vw,64px)/1.08 var(--ds-typo-fontFamily);letter-spacing:-.035em;color:var(--ds-colour-typoPrimary)}
+.ebd-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0;margin-top:clamp(56px,9vh,96px);align-items:start}
+.ebd-col{position:relative;display:flex;flex-direction:column;gap:14px;max-width:340px;padding-top:8px}
+.ebd-left{justify-self:start;padding-right:40px}
+.ebd-right{justify-self:end;padding-left:40px}
+.ebd-vline{position:absolute;top:0;bottom:0;width:1px;background:var(--ds-colour-strokeDefault)}
+.ebd-left .ebd-vline{right:0}
+.ebd-right .ebd-vline{left:0}
+.ebd-m{margin:0;font:700 18px/1.4 var(--ds-typo-fontFamily);color:var(--ds-colour-typoPrimary)}
+.ebd-s{margin:0;font:400 14.5px/1.5 var(--ds-typo-fontFamily);color:var(--ds-colour-typoSecondary)}
+.ebd-rule{display:block;height:1px;background:var(--ds-colour-strokeDefault);margin:22px 0}
+.ebd-card .card{max-width:300px}
+.ebd-stat{display:grid;grid-template-columns:auto;justify-items:start;margin:6px 0 0;font-family:var(--ds-typo-fontFamily);color:var(--ds-colour-typoPrimary)}
+.ebd-stat b{font-weight:900;font-size:clamp(64px,6vw,96px);line-height:.95;letter-spacing:-.05em;color:var(--ds-colour-typoActionPrimary)}
+.ebd-stat .sm{font-size:14px;color:var(--ds-colour-typoTertiary)}
+.ebd-stat .sm.r{justify-self:end}
+
+.ebd-phone{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;padding:0 clamp(28px,4vw,64px);will-change:transform}
+.ebd-dev{--dsc:.74;position:relative}
+.ebd-dev .dev-wrap{position:relative}
+.ebd-theme{position:relative;right:auto;top:auto;bottom:auto;margin:26px 0 0;flex-direction:row}
+.ebd-theme .ind{transform:translateX(calc(var(--i,0) * var(--b)))}
+.ebd-theme button::after{left:50%;top:auto;bottom:calc(100% + 10px);transform:translate(-50%,4px)}
+.ebd-theme button:hover::after,.ebd-theme button:focus-visible::after{transform:translate(-50%,0)}
+
+/* phones and narrow screens: no travel, the phone simply sits in the landing section */
+@media (max-width:980px){
+  .ebh{height:auto;min-height:0;padding-bottom:min(70vw,420px)}
+  .ebh-sky{height:min(70vw,420px)}
+  .ebd-grid{grid-template-columns:1fr;justify-items:center;gap:40px}
+  .ebd-phone{order:-1}
+  .ebd-col{max-width:520px;padding:0!important;justify-self:center}
+  .ebd-vline{display:none}
+}
+@media (max-width:600px){.ebh-ctas{flex-direction:column;align-items:stretch;width:100%;max-width:320px}.ebd-dev{--dsc:.66}.ebh-tag{display:none}}
+/* the heading sits left, like the site's other section heads, so the travelling phone passes beside it rather than over it */
+.ebd-headb{text-align:left}
+.ebd-k{margin-bottom:16px}
+.ebd-h{font-size:clamp(36px,4.2vw,60px)}
+@media (max-width:980px){.ebd-headb{text-align:center}}
+@media (max-width:600px){.ebh-front{display:none}.ebh-sky{height:min(60vw,300px)}.ebh{padding-bottom:min(60vw,300px)}}

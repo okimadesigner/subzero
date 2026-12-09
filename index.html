@@ -71,8 +71,20 @@ if(__SZ_H4){
   var __h4l=document.createElement('link');__h4l.rel='stylesheet';__h4l.href='css/hero4.css?v=20261208i';document.head.appendChild(__h4l);
 }
 </script>
+<script>/* Hero 6 to 10 flag (?hero=6 … ?hero=10, ignored when ?hero=2, 3, 4 or 5 is present). Without it nothing below runs.
+   6 skyline + phone, 7 glass logo + grid, 8 glass sphere, 9 clear glass sphere, 10 glass logo. 6 to 8 use loader v2, 9 and 10 the brush loader. */
+(function(){
+  var m=!__SZ_H2&&!__SZ_H3&&!__SZ_H5&&!__SZ_H4&&/[?&]hero=(6|7|8|9|10)\b/.exec(location.search);
+  if(!m)return;
+  var n=+m[1],c={6:['ebhero6','','loader'],7:['ebhero-glass','lens7','loader'],8:['ebhero8','lens8','loader'],9:['ebhero-glass','lens9','loader-brush'],10:['ebhero-glass','lens10','loader-brush']}[n];
+  window.__SZ_EB={n:n,hero:c[0],lens:c[1],loader:c[2]};
+  document.documentElement.classList.add('eb','h'+n);
+  document.write('<link rel="stylesheet" href="css/loader.css?v=20261209b"><link rel="stylesheet" href="css/ai-scroll.css?v=20261208a"><link rel="stylesheet" href="css/'+c[0]+'.css?v=20261209d">');
+})();
+</script>
 </head>
 <body>
+<script>if(window.__SZ_EB)document.write('<div class="ldr" id="ldr" role="status" aria-live="polite"><div class="ldr__bg"></div><span class="sr-only">Loading SubZero</span><p class="ldr__txt" data-text="One system. Design to code." aria-hidden="true"></p><p class="ldr__pct" aria-hidden="true">000</p><button type="button" class="ldr__skip">Skip intro</button></div><script src="js/'+__SZ_EB.loader+'.js?v=20261209b"><\/script>');</script>
 <!-- Premium responsive navigation -->
 <header class="nav" id="szNav">
   <div class="nav__bar">
@@ -396,6 +408,72 @@ if(__SZ_H4){
     </div>
   </section>
   <div class="cards cards-flow" id="cardsFlow"></div>
+  <template id="ebTpl">
+    <section class="ebh" id="hero" aria-labelledby="heroTitle">
+      <div class="ebh-sky" aria-hidden="true">
+        <div class="ebh-l ebh-back" data-depth="1"></div>
+        <div class="ebh-l ebh-mid" data-depth="2"></div>
+        <div class="ebh-l ebh-front" data-depth="3"></div>
+      </div>
+      <div class="ebh-lens" id="ebhLens" aria-hidden="true"></div>
+      <div class="ebh-head" id="ebhHead">
+        <div class="eyebrow ebh-eye">SUBZERO <i>·</i> AXIS BANK DESIGN SYSTEM</div>
+        <h1 id="heroTitle"><span class="l"><span>One system.</span></span><span class="l"><span>Design to code.</span></span></h1>
+        <p class="ebh-sub"><span class="l"><span>Tokens, components and guidelines for every Axis Bank product.</span></span></p>
+        <div class="ebh-ctas">
+          <a class="btn pri" id="ctaStart" href="#/start"><span>Get started</span><i data-ic="arrow-right-line"></i></a>
+          <a class="btn sec" id="ctaComp" href="#/components">Explore components</a>
+        </div>
+      </div>
+    </section>
+    <section class="ebd" id="ebd" aria-labelledby="ebdTitle">
+      <div class="ebd-in">
+        <div class="ebd-headb">
+          <div class="k ebd-k">One source</div><h2 class="ebd-h" id="ebdTitle"><span class="l"><span>Built once.</span></span><span class="l"><span>Used everywhere.</span></span></h2>
+        </div>
+        <div class="ebd-grid">
+          <div class="ebd-col ebd-left">
+            <p class="ebd-m">Tokens, components and content rules, defined once in Figma and in code.</p>
+            <p class="ebd-s">Design and build read the same source, so a screen never drifts between the two.</p>
+            <i class="ebd-rule" aria-hidden="true"></i>
+            <div class="ebd-card" id="ebdCardA"></div>
+            <i class="ebd-vline" aria-hidden="true"></i>
+          </div>
+          <div class="ebd-phone" id="ebdPhone">
+            <div class="ebd-dev" id="ebdDev">
+              <div class="dev-wrap" id="devWrap" role="img" aria-label="Axis Bank Invoicing app, All Invoices screen, built with SubZero">
+                <div class="device" id="device">
+                  <div class="bezel" id="bezel"><i class="key key--pwr"></i><i class="key key--vol"></i></div>
+                  <div class="screen" id="screen"><div class="app" id="app" aria-hidden="true"></div>
+                    <div class="sys" id="sys" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="hero-theme ebd-theme" id="heroTheme" role="group" aria-label="Phone screen theme"></div>
+          </div>
+          <div class="ebd-col ebd-right">
+            <div class="ebd-card" id="ebdCardB"></div>
+            <i class="ebd-rule" aria-hidden="true"></i>
+            <p class="ebd-m">Light, dark and high contrast from one set of tokens.</p>
+            <p class="ebd-stat"><span class="sm">over</span><b>64</b><span class="sm r">components</span></p>
+            <i class="ebd-vline" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+  </template>
+  <script>/* Hero 6 to 10: swap Hero 1's hero, themes band and card flow for the skyline/glass hero and its "Built once" landing section (css/ebhero*.css, js/ebhero*.js). */
+  if(window.__SZ_EB){(function(){
+    var h=document.getElementById('hero'),d=document.getElementById('dsec'),c=document.getElementById('cardsFlow'),t=document.getElementById('ebTpl');
+    if(!h||!t)return;
+    var f=t.content;
+    if(!__SZ_EB.lens){var l=f.getElementById('ebhLens');if(l)l.remove()}
+    h.before(f);
+    h.remove();if(d)d.remove();if(c)c.remove();
+    document.documentElement.classList.remove('js-pending');
+  })()}
+  </script>
   <div class="sz-sections">
     <section class="mq" id="mqSec" aria-label="SubZero capabilities">
       <div class="mq-view" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
@@ -422,7 +500,7 @@ if(__SZ_H4){
       </div>
     </div></section>
 
-    <section class="ai" id="ai"><div class="wrap">
+    <section class="ai" id="ai"><div class="ai__pin"><div class="wrap">
       <div class="aih" data-rv><div><div class="k">AI readiness</div><h2 class="h">We build SubZero<br>to be AI-ready.</h2></div><p class="lead">From Figma to code to content, SubZero is built into how AI-assisted teams work.</p></div>
       <div class="aig" data-rv>
         <article class="aic" data-ai="cc">
@@ -446,7 +524,7 @@ if(__SZ_H4){
           <button class="aibtn" data-ai="lint">Explore details<svg class="i"><use href="#i-arrow"/></svg></button>
         </article>
       </div>
-    </div></section>
+    </div></div></section>
 
     <div class="aid" id="aid" aria-hidden="true">
       <div class="aiscrim" data-aiclose></div>
@@ -740,6 +818,11 @@ if(__SZ_H4){
   if(window.__SZ_H3){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero3.js?v=20261208d':s})}
   if(window.__SZ_H5){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero5.js?v=20261208d':s})}
   if(window.__SZ_H4){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero4.js?v=20261208h':s})}
+  if(window.__SZ_EB){var E=window.__SZ_EB,O=[];L.forEach(function(s){
+    if(s.indexOf('js/hero-fx.js')===0||s.indexOf('js/stage.js')===0)return;
+    if(s.indexOf('js/hero.js')===0){O.push('js/'+E.hero+'.js?v=20261209d');if(E.lens)O.push('js/'+E.lens+'.js?v=20261209f');return}
+    O.push(s);if(s.indexOf('js/sections.js')===0)O.push('js/ai-scroll.js?v=20261208a');
+  });L=O}
   if(window.__SZ_H2){L=L.filter(function(s){return s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero2.js?v=20261209f':s})}
   L.forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.body.appendChild(e)});
 })();
