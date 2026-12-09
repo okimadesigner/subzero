@@ -11,3 +11,4 @@
 .ai .aih h2.h .aiw{display:inline-block;white-space:nowrap}
 .ai .aih h2.h .aich{display:inline-block;will-change:transform}
 .ai.is-anim .aih,.ai.is-anim .aic{will-change:transform}
+.ai .aig{margin-top:clamp(64px,9vh,96px)}

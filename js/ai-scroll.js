@@ -55,30 +55,30 @@
         scrollTrigger: { trigger: sec, start: 'top 85%', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true }
       });
       /* 1. the heading line slides in from the right while each letter rises from below the screen */
-      tl.fromTo(head, { x: function () { return innerWidth * .35; } }, { x: 0, duration: 1.85, ease: 'power2.out' }, 0)
-        .from(chars, { y: function () { return innerHeight * .75; }, scale: 1.5, duration: .5, stagger: { each: .045 } }, 0)
-        .from([kick, lead].filter(Boolean), { opacity: 0, y: 24, duration: .6, stagger: .15 }, .9)
-      /* 2. the cards rise from below the screen, one after another */
-        .fromTo(cards, { translate: '0px 100vh' }, { translate: '0px 0vh', duration: 1, stagger: .2, ease: 'power2.out', immediateRender: false }, 1.5)
+      tl.fromTo(head, { x: function () { return innerWidth * .12; } }, { x: 0, duration: 1.85, ease: 'power2.out' }, 0)
+        .from(chars, { yPercent: 130, rotateX: -85, rotateZ: function (i) { return i % 2 ? 6 : -6; }, scale: 1.25, opacity: 0, filter: 'blur(14px)', transformOrigin: '50% 100%', transformPerspective: 700, duration: .6, stagger: { each: .04, from: 'start' }, ease: 'back.out(1.5)' }, 0)
+        .from([kick, lead].filter(Boolean), { opacity: 0, y: 24, filter: 'blur(8px)', duration: .6, stagger: .15 }, .9)
+      /* 2. the cards swing up from below the screen, one after another, and settle flat */
+        .fromTo(cards, { translate: '0px 100vh', rotate: function (i) { return i % 2 ? 5 : -5; }, scale: .9 }, { translate: '0px 0vh', rotate: 0, scale: 1, duration: 1, stagger: .2, ease: 'power3.out', immediateRender: false }, 1.5)
       /* 3. a short hold, so the finished section rests before the page moves on */
         .to({}, { duration: .4 });
-      return function () { sec.classList.remove('is-pin', 'is-anim'); gsap.set(cards, { clearProps: 'translate' }); };
+      return function () { sec.classList.remove('is-pin', 'is-anim'); gsap.set(cards, { clearProps: 'translate,rotate,scale' }); };
     }
 
     /* no pin: the same motion, each part driven by its own position on screen */
     gsap.timeline({ scrollTrigger: { trigger: h, start: 'top 98%', end: 'top 45%', scrub: 1 } })
-      .fromTo(head, { x: function () { return innerWidth * .25; } }, { x: 0, duration: 1.85, ease: 'power2.out' }, 0)
-      .from(chars, { y: function () { return innerHeight * .4; }, scale: 1.5, duration: .5, stagger: { each: .045 }, ease: 'power1.out' }, 0)
-      .from([kick, lead].filter(Boolean), { opacity: 0, y: 24, duration: .6, stagger: .15 }, .9);
+      .fromTo(head, { x: function () { return innerWidth * .1; } }, { x: 0, duration: 1.85, ease: 'power2.out' }, 0)
+      .from(chars, { yPercent: 130, rotateX: -85, rotateZ: function (i) { return i % 2 ? 6 : -6; }, scale: 1.25, opacity: 0, filter: 'blur(14px)', transformOrigin: '50% 100%', transformPerspective: 700, duration: .6, stagger: { each: .04 }, ease: 'back.out(1.5)' }, 0)
+      .from([kick, lead].filter(Boolean), { opacity: 0, y: 24, filter: 'blur(8px)', duration: .6, stagger: .15 }, .9);
     cards.forEach(function (c, i) {
       /* cards that share a row start together, so later ones take longer: the stagger survives without a pin */
       var row = c.offsetTop === cards[0].offsetTop ? i : 0;
-      gsap.fromTo(c, { translate: '0px 35vh' }, {
-        translate: '0px 0vh', ease: 'power2.out',
+      gsap.fromTo(c, { translate: '0px 35vh', rotate: i % 2 ? 4 : -4, scale: .92 }, {
+        translate: '0px 0vh', rotate: 0, scale: 1, ease: 'power3.out',
         scrollTrigger: { trigger: c, start: 'top bottom', end: 'top ' + (60 - row * 9) + '%', scrub: 1, invalidateOnRefresh: true }
       });
     });
-    return function () { sec.classList.remove('is-anim'); gsap.set(cards, { clearProps: 'translate' }); };
+    return function () { sec.classList.remove('is-anim'); gsap.set(cards, { clearProps: 'translate,rotate,scale' }); };
   });
 
   /* "AI readiness" links: land where the section is finished, not at the top of its scroll track */

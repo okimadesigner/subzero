@@ -186,8 +186,9 @@ void main(){
     gl.uniform3fv(U.uRim, rgb(css('--ds-colour-typoTertiary')));
     const dark = document.documentElement.hasAttribute('data-dark') || document.documentElement.hasAttribute('data-highcontrast');
     gl.uniform1f(U.uShadow, dark ? 0 : 1);
+    const hc = document.documentElement.hasAttribute('data-highcontrast');
     gl.uniform3fv(U.uGrid, rgb(css('--ds-colour-strokeDefault')));
-    gl.uniform1f(U.uGridA, dark ? .7 : .55);
+    gl.uniform1f(U.uGridA, hc ? .1 : dark ? .16 : .55);
   }
   function size() {
     DPR = Math.min(window.devicePixelRatio || 1, 2);

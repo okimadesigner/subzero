@@ -331,7 +331,8 @@
     $('#aidoc').onclick = () => { closeAI(); location.hash = g.href; };
     aid.classList.add('on');
     aid.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
+    /* the pinned AI stage of the EB heroes breaks if body overflow changes, so lock the root instead */
+    (window.__SZ_EB ? document.documentElement : document.body).style.overflow = 'hidden';
     aipb.scrollTop = 0;
     setTimeout(() => $('.aix').focus(), 60);
   }
@@ -339,7 +340,7 @@
     if (!aid || !aid.classList.contains('on')) return;
     aid.classList.remove('on');
     aid.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    document.body.style.overflow = ''; document.documentElement.style.overflow = '';
     aiLast && aiLast.focus && aiLast.focus();
   }
   /* ---------- AI chat card: a looping loan-journey conversation (SZ.AICHAT) ---------- */
