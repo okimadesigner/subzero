@@ -204,13 +204,13 @@ void main(){
   function layoutRest() {
     const hr = hero.getBoundingClientRect(), r = h1.getBoundingClientRect();
     LS = Math.max(170, Math.min(r.height * 1.32, Hh * .46, W * .34));
-    rest = { x: r.left - hr.left + r.width * .64, y: r.top - hr.top + r.height * .5 };
+    rest = { x: Math.min(r.right - hr.left + LS * .6, W - LS * .6), y: r.top - hr.top + r.height * .5 };
     if (!pos.x) pos = { x: rest.x, y: rest.y };
     /* the glass roams over the eyebrow, headline and sub line, and stops above the buttons */
     const eye = hero.querySelector('.ebh-eye').getBoundingClientRect(), cta = hero.querySelector('.ebh-ctas').getBoundingClientRect();
     const stop = hero.classList.contains('lens-sub') ? cta.top : hero.querySelector('.ebh-sub').getBoundingClientRect().top;
     const y0 = eye.top - hr.top + LS * .32, y1 = Math.max(y0, stop - hr.top - LS * .5 - 12);
-    bounds = { x0: r.left - hr.left + LS * .1, x1: r.right - hr.left - LS * .1, y0, y1 };
+    bounds = { x0: r.left - hr.left + LS * .1, x1: Math.max(r.right - hr.left - LS * .1, rest.x), y0, y1 };
     rest.y = Math.min(Math.max(rest.y, y0), y1);
   }
   let bounds = { x0: 0, x1: 0, y0: 0, y1: 0 };
@@ -233,7 +233,7 @@ void main(){
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     const t = (now - t0) / 1000;
     /* idle: a slow figure-of-eight around the rest point; the cursor takes over when it is in the hero */
-    const idle = { x: rest.x + Math.sin(t * .42) * LS * .55, y: rest.y + Math.sin(t * .84) * LS * .08 };
+    const idle = { x: rest.x + Math.sin(t * .42) * LS * .12, y: rest.y + Math.sin(t * .84) * LS * .08 };
     const goal = target || idle;
     /* a soft spring, so the glass feels like it has weight */
     const k = target ? 34 : 10, damp = target ? 9.5 : 6;

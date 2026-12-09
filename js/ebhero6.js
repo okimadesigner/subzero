@@ -21,19 +21,13 @@
   $('#ebdCardB').innerHTML = `<a class="card" href="#/start/developers"><span class="hd">${SZ.icon('code-s-slash-line')}${SZ.icon('arrow-right-up-line', 'go')}</span><b>For developers</b><span>Explore component variants and code examples.</span></a>`;
 
   /* ---------- the skyline: x and width in % of the layer, h in % of the sky ---------- */
-  const bars = (n, pinkAt) => Array.from({ length: n }, (_, i) => `<i class="${i === pinkAt ? 'p' : i % 2 ? 's' : ''}" style="top:${18 + i * 26}px"></i>`).join('');
-  const BACK = [[0, 8, 70], [7.5, 9, 92], [16, 7, 62], [22.5, 10, 84], [32, 8, 100], [39.5, 9, 74], [52, 8, 96], [59.5, 10, 68], [69, 8, 90], [76.5, 9, 78], [85, 8, 98], [92.5, 9, 66]];
-  const MID = [[3, 10, 52], [12.5, 9, 66], [24, 11, 48], [35, 9, 60], [57, 10, 58], [66.5, 11, 46], [78, 9, 62], [88, 10, 50]];
-  L.back.innerHTML = BACK.map(([x, w, h], i) => `<div class="ebh-b" style="left:${x}%;width:${w}%;height:${h}%">${bars(i % 3 + 3, -1)}</div>`).join('');
-  L.mid.innerHTML = MID.map(([x, w, h], i) => `<div class="ebh-b" style="left:${x}%;width:${w}%;height:${h}%">${bars(i % 2 + 3, i % 3 === 0 ? 0 : -1)}</div>`).join('');
+  
   /* the front buildings are real phone-screen components (the same markup the mockup renders), scaled to fit */
   const proto = SZ.renderScreen(document.createElement('div'));
   const real = sel => proto.querySelector(sel).outerHTML.replace(/\sdata-[\w-]+="[^"]*"/g, '');
   const FRONT = [
-    { x: 4, w: 15, tag: 'actionPrimary', tx: .18, html: real('[data-slot=card-0]') },
-    { x: 20.5, w: 14, tag: 'radius · glacial 8', tx: .3, html: real('.app-top') + real('.app-title') + real('[data-slot=card-2]') },
-    { x: 64.5, w: 14.5, tag: 'spacing · mild 16', tx: .12, html: real('[data-slot=card-1]') + real('[data-slot=card-3]') },
-    { x: 79.5, w: 14, tag: 'Lato · 900', tx: .4, html: real('[data-slot=card-4]') + real('[data-slot=fab]') }
+    { x: 11, w: 19, tag: 'actionPrimary', tx: .2, html: real('[data-slot=card-0]') + real('[data-slot=card-2]') },
+    { x: 70, w: 19, tag: 'radius · glacial 8', tx: .62, html: real('[data-slot=card-1]') + real('[data-slot=card-3]') }
   ];
   L.front.innerHTML = FRONT.map(f => `<div class="ebh-b ebh-c" style="left:${f.x}%;width:${f.w}%"><div class="ebh-app">${f.html}</div></div>`).join('');
   /* tags sit on the front components; placed in the hero so they are not clipped by the layer */
@@ -41,7 +35,8 @@
   const placeTags = () => {
     const cards = $$('.ebh-c', L.front), lr = L.front.getBoundingClientRect();
     /* each component keeps its real 360px width and is scaled to its building; the building takes the component's height */
-    cards.forEach(c => { const a = c.firstElementChild, k = c.clientWidth / 360; a.style.transform = `scale(${k})`; c.style.height = (a.offsetHeight * k) + 'px'; });
+    const hs = cards.map(c => { const a = c.firstElementChild, k = c.clientWidth / 360; a.style.transform = `scale(${k})`; return a.offsetHeight * k; }), hMax = Math.min(...hs);
+    cards.forEach(c => { c.style.height = hMax + 'px'; });
     /* each tag hangs just above its component, like a price tag over a building */
     cards.forEach((c, i) => { const r = c.getBoundingClientRect(); tagEls[i].style.left = (r.left - lr.left + r.width * FRONT[i].tx) + 'px'; tagEls[i].style.top = (r.top - lr.top - 22) + 'px'; });
   };

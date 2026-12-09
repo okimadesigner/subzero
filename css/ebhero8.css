@@ -103,3 +103,12 @@ html.eb[data-dark] .ebh-mid .ebh-b i.p,html.eb[data-highcontrast] .ebh-mid .ebh-
 .ebh-head a,.ebh-head button{pointer-events:auto}
 .ebh.has-lens .ebh-eye,.ebh.has-lens .ebh-eye i,.ebh.has-lens.lens-sub .ebh-sub{color:transparent}
 .ebd-k{display:inline-flex;font:700 14px 'JetBrains Mono',ui-monospace,monospace;color:var(--ds-colour-typoActionPrimary)}
+
+/* ---------- calm stage: the skyline is gone; one soft floor glow, two real components and the phone ---------- */
+.ebh-back,.ebh-mid{display:none}
+.ebh::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 58% 46% at 50% 100%,color-mix(in srgb,var(--ds-colour-actionSecondary) 15%,transparent),transparent 72%),radial-gradient(ellipse 90% 30% at 50% 100%,color-mix(in srgb,var(--ds-colour-strokeDefault) 55%,transparent),transparent 80%)}
+.ebh-sky{height:46%}
+.ebh-front .ebh-c{border-radius:var(--ds-radius-cool) var(--ds-radius-cool) 0 0;box-shadow:inset 0 0 0 1px var(--ds-colour-strokeDefault),0 24px 60px -18px color-mix(in srgb,var(--ds-colour-typoPrimary) 22%,transparent)}
+html.eb[data-dark] .ebh::before,html.eb[data-highcontrast] .ebh::before{background:radial-gradient(ellipse 56% 44% at 50% 100%,color-mix(in srgb,var(--ds-colour-actionSecondary) 13%,transparent),transparent 72%)}
+html.eb[data-dark] .ebh-front .ebh-c,html.eb[data-highcontrast] .ebh-front .ebh-c{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ds-colour-strokeDefault) 70%,transparent),0 24px 60px -18px rgba(0,0,0,.6)}
+@media (max-width:980px){.ebh-sky{height:min(70vw,420px)}}
