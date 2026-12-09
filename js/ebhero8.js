@@ -25,20 +25,25 @@
   /* the front buildings are real phone-screen components (the same markup the mockup renders), scaled to fit */
   const proto = SZ.renderScreen(document.createElement('div'));
   const real = sel => proto.querySelector(sel).outerHTML.replace(/\sdata-[\w-]+="[^"]*"/g, '');
-  const FRONT = [
-    { x: 11, w: 19, tag: 'actionPrimary', tx: .2, html: real('[data-slot=card-0]') + real('[data-slot=card-2]') },
-    { x: 70, w: 19, tag: 'radius · glacial 8', tx: .62, html: real('[data-slot=card-1]') + real('[data-slot=card-3]') }
+  const card = real('[data-slot=card-0]');
+  const dz = `<div class="dz"><div class="dz-hd">${SZ.icon('figma-line')}<span>Invoice / Card</span><em>Component</em></div><div class="dz-spec"><span><span class="sw"></span>actionPrimary</span><span>radius · glacial 8</span></div><div class="dz-sel"><span class="h a"></span><span class="h b"></span><span class="h c"></span><span class="h d"></span>${card}<b class="dz-size">360 × auto</b></div></div>`;
+  const cd = `<div class="cd"><div class="cd-tab"><span>InvoiceCard.tsx</span></div><pre class="cd-pre"><span class="ln">1</span><k>import</k> {Card, Chip, Button} <k>from</k> <em>'@subzero/ui'</em>\n<span class="ln">2</span>\n<span class="ln">3</span>&lt;<t>Card</t> <a>radius</a>=<em>"glacial"</em>&gt;\n<span class="ln">4</span>  &lt;<t>Chip</t> <a>status</a>=<em>"overdue"</em> /&gt;\n<span class="ln">5</span>  &lt;<t>Button</t> <a>tone</a>=<em>"actionPrimary"</em>&gt;\n<span class="ln">6</span>    Send reminder\n<span class="ln">7</span>  &lt;/<t>Button</t>&gt;\n<span class="ln">8</span>&lt;/<t>Card</t>&gt;</pre></div>`;  const FRONT = [
+    { x: 9, w: 21, tag: 'Design · Figma', kind: 'dz', html: dz },
+    { x: 70, w: 21, tag: 'Code · React', kind: 'cd', html: cd }
   ];
-  L.front.innerHTML = FRONT.map(f => `<div class="ebh-b ebh-c" style="left:${f.x}%;width:${f.w}%"><div class="ebh-app">${f.html}</div></div>`).join('');
+  L.front.innerHTML = FRONT.map(f => `<div class="ebh-b ebh-c ebh-${f.kind}" style="left:${f.x}%;width:${f.w}%"><div class="ebh-app">${f.html}</div></div>`).join('');
   /* tags sit on the front components; placed in the hero so they are not clipped by the layer */
-  const tagEls = FRONT.map(f => { const t = document.createElement('div'); t.className = 'ebh-tag'; t.innerHTML = `<i></i><span>${f.tag}</span>`; t.setAttribute('aria-hidden', 'true'); L.front.appendChild(t); return t; });
+  const tagEls = FRONT.map(f => { const t = document.createElement('div'); t.className = 'ebh-tag'; t.innerHTML = `<span>${f.tag}</span>`; t.setAttribute('aria-hidden', 'true'); L.front.appendChild(t); return t; });
+  const link = document.createElement('i'); link.className = 'ebh-link'; link.setAttribute('aria-hidden', 'true'); L.front.appendChild(link);
   const placeTags = () => {
     const cards = $$('.ebh-c', L.front), lr = L.front.getBoundingClientRect();
     /* each component keeps its real 360px width and is scaled to its building; the building takes the component's height */
     const hs = cards.map(c => { const a = c.firstElementChild, k = c.clientWidth / 360; a.style.transform = `scale(${k})`; return a.offsetHeight * k; }), hMax = Math.min(...hs);
     cards.forEach(c => { c.style.height = hMax + 'px'; });
     /* each tag hangs just above its component, like a price tag over a building */
-    cards.forEach((c, i) => { const r = c.getBoundingClientRect(); tagEls[i].style.left = (r.left - lr.left + r.width * FRONT[i].tx) + 'px'; tagEls[i].style.top = (r.top - lr.top - 22) + 'px'; });
+    cards.forEach((c, i) => { const r = c.getBoundingClientRect(); tagEls[i].style.left = (r.left - lr.left) + 'px'; tagEls[i].style.top = (r.top - lr.top - 22) + 'px'; });
+    const t0 = tagEls[0].getBoundingClientRect(), t1 = tagEls[1].getBoundingClientRect();
+    link.style.left = (t0.right - lr.left + 14) + 'px'; link.style.width = Math.max(0, t1.left - t0.right - 28) + 'px'; link.style.top = (t0.top - lr.top + t0.height / 2) + 'px';
   };
 
   /* ---------- phone screen theme switch (the site keeps its own theme) ---------- */
@@ -103,14 +108,16 @@
     const startTop = () => innerHeight * .63;
     const settleTop = () => Math.max(var_nav() + 16, (innerHeight - dev.offsetHeight) / 2);
     /* it also turns as it travels: it starts angled in the hero and straightens up as it lands */
-    gsap.fromTo(phone, { y: () => startTop() - docTop(), rotation: -14, rotationY: 26, scale: .94, transformPerspective: 1400 }, {
-      y: 0, rotation: 0, rotationY: 0, scale: 1, ease: 'power1.out',
+    gsap.fromTo(phone, { y: () => startTop() - docTop(), scale: .96 }, {
+      y: 0, scale: 1, ease: 'power1.out',
       scrollTrigger: { trigger: hero, start: 'top top', end: () => '+=' + Math.max(200, docTop() - settleTop()), scrub: 1, invalidateOnRefresh: true }
     });
 
     /* the skyline leans away from the cursor a touch, more for nearer layers (translation only) */
     const qx = ['back', 'mid', 'front'].map((k, i) => gsap.quickTo(L[k], 'x', { duration: .9, ease: 'power3.out' }));
-    const onMove = e => { const k = e.clientX / innerWidth - .5; qx.forEach((q, i) => q(-k * (8 + i * 10))); };
+    gsap.set(dev, { transformPerspective: 1200 });
+    const qry = gsap.quickTo(dev, 'rotationY', { duration: 1.1, ease: 'power3.out' }), qrx = gsap.quickTo(dev, 'rotationX', { duration: 1.1, ease: 'power3.out' });
+    const onMove = e => { const k = e.clientX / innerWidth - .5, j = e.clientY / innerHeight - .5; qx.forEach((q, i) => q(-k * (8 + i * 10))); qry(k * 6); qrx(-j * 4); };
     hero.addEventListener('pointermove', onMove);
     return () => hero.removeEventListener('pointermove', onMove);
   });
