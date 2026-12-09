@@ -1,320 +1,450 @@
-/* Subzero Hero 2 (?hero=2): "Change it once. It changes everywhere."
-   Mounted by the loader in index.html in place of hero.js. Hero 1 files are untouched.
-   One camera moves from a single card to the wall; every other layer derives from it.
-   The headline, sub and CTAs are real markup in index.html; this file enhances them. */
+/* Subzero Hero 02 (?hero=2): ONE CHANGE. EVERY EXPERIENCE.
+   Reuses the exact Concept 01 Pixel device & screen (SZ.renderScreen) and propagates
+   token + theme decisions continuously across Hero, Theme Demo (with landing dwell),
+   and Band 3 (Android lands -> Web reveals -> iOS reveals -> synced 3-platform switcher). */
 (function () {
   if (!document.documentElement.classList.contains('h2')) return;
-  const H = document.documentElement, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
-  const C2 = SZ.COPY2;
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  const H = document.documentElement;
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const RMQ = matchMedia('(prefers-reduced-motion: reduce)');
-  const DEV = /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname) || /[?&]dev\b/.test(location.search);
-  const TW = 360, TH = 800, GAP = 40, STEP = TW + GAP, ROW = TH + GAP;
-  const WALL_W = 5 * TW + 4 * GAP, WALL_H = 2 * TH + GAP;
-  const EASE = 'power2.inOut';          /* the one camera curve */
-  const T_RIPPLE = .76, T_RESET = .56, T_END = .86;
+  const STRIP_ATTR = /^data-(slot|xk|i|comp|variant|token|type|state|kind|xr|nav)$/;
 
-  /* A brick wall of 9: five across the top, four across the bottom, offset by half a step.
-     rot = which invoice leads the list, sy = scroll offset in screen px, t = status-bar time. All start light. */
-  const SPEC = [
-    { c: 0,   r: 0, rot: 3, sy: 0,   t: '9:41' },
-    { c: 1,   r: 0, rot: 1, sy: 56,  t: '10:02' },
-    { c: 2,   r: 0, rot: 0, sy: 0,   t: '9:30' },   /* the focal tile: the overdue invoice leads */
-    { c: 3,   r: 0, rot: 2, sy: 112, t: '9:57' },
-    { c: 4,   r: 0, rot: 4, sy: 0,   t: '10:14' },
-    { c: .5,  r: 1, rot: 4, sy: 56,  t: '9:48' },
-    { c: 1.5, r: 1, rot: 1, sy: 0,   t: '9:35' },
-    { c: 2.5, r: 1, rot: 3, sy: 112, t: '10:06' },
-    { c: 3.5, r: 1, rot: 2, sy: 56,  t: '9:52' }
-  ];
-  const FOCAL = 2;
-  const STRIP = /^data-(slot|xk|i|comp|variant|token|type|state|kind|xr|nav)$/;
-  const THEMES = SZ.THEMES.map(t => t.id);
-  const el = (tag, cls) => { const n = document.createElement(tag); if (cls) n.className = cls; return n; };
+  const heroEl = $('#hero2');
+  const heroBand = $('#h2Hero');
+  const themesBand = $('#h2Themes');
+  const platBand = $('#h2Platforms');
+  const platSticky = $('#h2PlatSticky');
+  const devStage = $('#h2DevStage');
+  const devWrap = $('#h2DevWrap');
+  const screenEl = $('#h2Screen');
+  const appEl = $('#h2App');
+  const sysEl = $('#h2Sys');
+  const heroAnchor = $('#h2HeroAnchor');
+  const themeSlot = $('#h2ThemeSlot');
+  const platAndroidSlot = $('#h2PlatAndroidSlot');
+  const specimensEl = $('#h2Specimens');
+  const mountCard = $('#h2MountCard');
+  const mountChips = $('#h2MountChips');
+  const caliperCard = $('#h2CaliperCard');
+  const cardRadTag = $('#h2CardRadTag');
+  const chipRadTag = $('#h2ChipRadTag');
+  const radiusSeg = $('#h2RadiusSeg');
+  const codePre = $('#h2CodePre');
+  const themeSwitch = $('#h2ThemeSwitch');
+  const platThemeSwitch = $('#h2PlatThemeSwitch');
+  const themesPanel = $('#h2ThemesPanel');
+  const tokenStrip = $('#h2TokenStrip');
+  const webBrowser = $('#h2Browser');
+  const webApp = $('#h2WebApp');
+  const iosWrap = $('#h2IosWrap');
+  const iosScreen = $('#h2IosScreen');
+  const iosApp = $('#h2IosApp');
+  const iosIcons = $('#h2IosIcons');
+  const platHead = $('#h2PlatHead');
+  const platWeb = $('#h2PlatWeb');
+  const platIos = $('#h2PlatIos');
 
-  /* one tile = a clean clone of the real screen. SZ.renderScreen is called with a rotated copy of the data. */
-  function tile(spec) {
-    const t = el('div', 'h2-tile'), scr = el('div', 'screen h2-scr'), app = el('div', 'app'), sys = el('div', 'sys'), bz = el('i', 'h2-bz');
-    const inv = SZ.INVOICES, tops = SZ.CARD_TOPS.slice();
-    SZ.INVOICES = inv.map((_, i) => inv[(i + spec.rot) % inv.length]);
-    SZ.renderScreen(app);
-    SZ.INVOICES = inv; SZ.CARD_TOPS.splice(0, SZ.CARD_TOPS.length, ...tops);
-    SZ.renderSystem(sys);
-    $('.sys__status', sys).classList.remove('pre');
-    $('.sys__time', sys).textContent = spec.t;
-    const list = $('.app-list', app), sc = el('div', 'h2-scroll');
-    while (list.firstChild) sc.appendChild(list.firstChild);
-    list.appendChild(sc); sc.style.transform = `translateY(${-spec.sy}px)`;
-    scr.append(app, sys); t.append(bz, scr);
-    t.querySelectorAll('*').forEach(n => [...n.attributes].forEach(a => { if (STRIP.test(a.name)) n.removeAttribute(a.name); }));
-    t.style.left = spec.c * STEP + 'px'; t.style.top = spec.r * ROW + 'px';
-    t.setAttribute('data-light', '');
-    return t;
+  /* ---------- 1. Reuse Concept 01 screen, system UI, and icons ---------- */
+  SZ.renderScreen(appEl);
+  SZ.renderSystem(sysEl);
+  const sysStatus = $('.sys__status', sysEl);
+  if (sysStatus) sysStatus.classList.remove('pre');
+  $$('[data-ic]', heroEl).forEach(e => { e.innerHTML = SZ.icon(e.dataset.ic); });
+
+  /* ---------- 2. Extract real component specimens from the rendered screen ---------- */
+  function stripData(root) {
+    [root, ...root.querySelectorAll('*')].forEach(n => {
+      [...n.attributes].forEach(a => { if (STRIP_ATTR.test(a.name)) n.removeAttribute(a.name); });
+    });
+    return root;
   }
 
-  /* ---------- markup that JS adds: the wall, the two annotation moments, the code panel and the mark ---------- */
-  const stage = $('#h2Stage'), world = $('#h2Rec'), wall = $('#h2Wall'), btn = $('#h2Switch'), codeEl = $('#h2Code'), markEl = $('#h2Mark'), cue = $('#h2Cue');
-  const copyEl = $('.h2-copy', stage), h1 = $('#h2Title'), veil = $('.h2-veil', stage);
-  wall.setAttribute('aria-label', C2.wallLabel);
-  $$('[data-ic]', stage).forEach(e => { e.innerHTML = SZ.icon(e.dataset.ic); });
-  h1.innerHTML = C2.headline.map(l => `<span>${l}</span>`).join('');
-  $('.h2-sub', stage).textContent = C2.sub;
-  btn.lastElementChild.textContent = C2.switchLabel;
-  $('.h2-cue span', stage).textContent = C2.cue;
-
-  const tiles = SPEC.map(s => { const t = tile(s); t.__spec = s; return t; });
-  const focal = tiles[FOCAL];
-
-  /* depth of field: three shared layers (near, mid, far) ranked by distance from the wall centre, never per-element blur */
-  const cx = WALL_W / 2, cy = WALL_H / 2;
-  const dist = t => Math.hypot(t.__spec.c * STEP + TW / 2 - cx, t.__spec.r * ROW + TH / 2 - cy);
-  const ranked = [...tiles].sort((a, b) => dist(a) - dist(b));
-  const layers = { near: el('div', 'h2-dof h2-dof--near'), mid: el('div', 'h2-dof h2-dof--mid'), far: el('div', 'h2-dof h2-dof--far') };
-  ranked.forEach((t, i) => layers[i < 4 ? 'near' : i < 7 ? 'mid' : 'far'].appendChild(t));
-  wall.append(layers.far, layers.mid, layers.near);
-
-  const card = $('.app-card.has-rem', focal), rem = $('.rem', card), send = $('.send', card), scr0 = $('.h2-scr', focal);
-  const posIn = (n, root) => { let x = 0, y = 0; while (n && n !== root) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return { x, y }; };
-
-  /* frame 0, defocus: the rest of the screen, softly blurred, with a hole where the card is. Sits under the system layer. */
-  const defocus = el('div', 'h2-defocus'); defocus.setAttribute('aria-hidden', 'true');
-  const cp = posIn(card, focal);
-  defocus.style.setProperty('--hole-a', cp.y + 'px'); defocus.style.setProperty('--hole-b', cp.y + card.offsetHeight + 'px');
-  defocus.appendChild($('.app', scr0).cloneNode(true));
-  scr0.insertBefore(defocus, $('.sys', scr0));
-
-  /* frame 1, the Figma view: name tag, selection box and padding marks, measured from the real card */
-  const cs = getComputedStyle(card), pad = k => parseFloat(cs['padding' + k]) || 0;
-  const dc = el('div', 'h2-dc'); dc.setAttribute('aria-hidden', 'true');
-  dc.style.cssText = `left:${cp.x}px;top:${cp.y}px;width:${card.offsetWidth}px;height:${card.offsetHeight}px;--pt:${pad('Top')}px;--pl:${pad('Left')}px;--pr:${pad('Right')}px`;
-  dc.innerHTML = `<i class="dc-pad dc-pt"><b>${pad('Top')}</b></i><i class="dc-pad dc-pl"><b>${pad('Left')}</b></i><i class="dc-pad dc-pr"><b>${pad('Right')}</b></i>
-    <i class="dc-sel"><u></u><u></u><u></u><u></u></i><span class="dc-tag">${C2.dc.tag}<em>${card.offsetWidth} × ${card.offsetHeight}</em></span>`;
-  focal.appendChild(dc);
-
-  /* frame 1, the code: the card's real markup as this page renders it */
-  function markup(root) {
-    const out = [], esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    (function walk(n, d) {
-      const pd = '  '.repeat(d), tag = n.tagName.toLowerCase(), cls = n.getAttribute('class');
-      if (tag === 'svg') { out.push(pd + '<span class="k">&lt;svg /&gt;</span>'); return; }
-      const open = `<span class="k">&lt;${tag}</span>` + (cls ? ` <span class="a">class</span>=<span class="v">"${esc(cls)}"</span>` : '') + '<span class="k">&gt;</span>', close = `<span class="k">&lt;/${tag}&gt;</span>`;
-      const kids = [...n.childNodes].filter(c => c.nodeType === 1 || c.textContent.trim());
-      if (kids.length === 1 && kids[0].nodeType === 3) { out.push(pd + open + esc(kids[0].textContent.trim()) + close); return; }
-      out.push(pd + open);
-      kids.forEach(c => c.nodeType === 1 ? walk(c, d + 1) : out.push(pd + '  ' + esc(c.textContent.trim())));
-      out.push(pd + close);
-    })(root, 0);
-    return out.join('\n');
+  let caliperRem = null;
+  const srcCard = appEl.querySelector('[data-slot="card-0"]');
+  if (srcCard && mountCard) {
+    const cardClone = stripData(srcCard.cloneNode(true));
+    const remEl = cardClone.querySelector('.rem');
+    if (remEl) {
+      caliperRem = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      caliperRem.setAttribute('class', 'h2-caliper h2-caliper--rem');
+      caliperRem.setAttribute('viewBox', '0 0 36 36');
+      caliperRem.setAttribute('aria-hidden', 'true');
+      remEl.appendChild(caliperRem);
+    }
+    const wrap = document.createElement('div');
+    wrap.className = 'app';
+    wrap.style.cssText = 'position:relative;inset:auto;width:360px;height:189px;background:transparent;overflow:visible';
+    wrap.appendChild(cardClone);
+    mountCard.appendChild(wrap);
   }
-  codeEl.innerHTML = `<div class="h2-code__bar"><b>${C2.dc.codeTitle}</b><span>${C2.dc.codeNote}</span></div><pre>${markup(card)}</pre>`;
-  const codeChars = Math.max(...codeEl.querySelector('pre').textContent.split('\n').map(l => l.length));
 
-  /* frame 2, accessibility: a focus ring and a contrast ratio computed from the resolved tokens of the live element */
-  const ax = el('div', 'h2-ax'); ax.setAttribute('aria-hidden', 'true');
-  const sp = posIn(send, focal), SW = send.offsetWidth, SH = send.offsetHeight;
-  ax.innerHTML = `<i class="ax-ring" style="left:${sp.x - 5}px;top:${sp.y - 5}px;width:${SW + 10}px;height:${SH + 10}px"></i>
-    <i class="ax-line" style="left:${sp.x + SW + 5}px;top:${sp.y + SH / 2}px;width:${TW + 22 - (sp.x + SW + 5)}px"></i>
-    <div class="ax-box" style="left:${TW + 22}px;top:${sp.y + SH / 2}px"><span class="ax-k">${C2.ax.label}</span><b class="ax-v"></b><span class="ax-t">strokeSelected on supportWarningNeutral</span><span class="ax-t">${C2.ax.rule}</span></div>`;
-  focal.appendChild(ax);
-  const rgb = s => { let m = s.match(/rgba?\(([^)]+)\)/); if (m) return m[1].split(/[ ,/]+/).slice(0, 3).map(parseFloat); m = s.match(/color\(srgb ([^)]+)\)/); return m ? m[1].split(/\s+/).slice(0, 3).map(v => parseFloat(v) * 255) : null; };
-  const lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
-  function contrast() {
-    const f = rgb(getComputedStyle($('.ax-ring', ax)).borderTopColor), b = rgb(getComputedStyle(rem).backgroundColor);
-    if (!f || !b) return;
-    const a = lum(f), c = lum(b), r = (Math.max(a, c) + .05) / (Math.min(a, c) + .05);
-    $('.ax-v', ax).textContent = `${r.toFixed(1)} : 1 · ${r >= 3 ? C2.ax.pass : C2.ax.fail}`;
-  }
-  contrast();
-
-  /* the mark: the same eight slices as v1, geometry untouched */
-  const MKP = `<path fill-rule="evenodd" d="${SZ.MARK}"/>`;
-  markEl.innerHTML = `<div class="logo"><span class="mark-wrap"><span class="mark-shadow"></span><span class="mark-stack">${Array.from({ length: 8 }, (_, i) => `<svg class="mk-slice" style="--slice:${i}" viewBox="0 0 20 20">${MKP}</svg>`).join('')}</span></span><svg class="wm" viewBox="59 13 136 23">${SZ.LETTERS.map(p => `<path d="${p}"/>`).join('')}</svg>
-    <svg class="mk-defs" aria-hidden="true" focusable="false"><defs><linearGradient id="mkTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--mk-top-a)"/><stop offset=".26" style="stop-color:var(--mk-top-a)"/><stop offset=".34" style="stop-color:var(--mk-top-hl)"/><stop offset=".42" style="stop-color:var(--mk-top-a)"/><stop offset="1" style="stop-color:var(--mk-top-a)"/></linearGradient></defs></svg></div>`;
-  $('#h2Mark .mk-defs stop:last-child').style.stopColor = 'var(--mk-top-b)';
-
-  /* ---------- theme: the whole wall, or one wipe per tile ---------- */
-  let wallTheme = 'light', rippled = false, rip = null;
-  const themeName = id => SZ.THEMES.find(x => x.id === id).label;
-  function label() { btn.setAttribute('aria-label', `${C2.switchLabel}. ${C2.themeCurrent}: ${themeName(wallTheme)}.`); }
-  function setWall(theme) {
-    wallTheme = theme;
-    tiles.forEach(t => { THEMES.forEach(x => t.removeAttribute('data-' + x)); t.setAttribute('data-' + theme, ''); });
-    label(); contrast();
-  }
-  const O = { x: FOCAL === 2 ? 2 * STEP + TW / 2 : 0, y: TH / 2 };   /* the ripple starts at the focal tile */
-  function ripple(to) {
-    if (rip) rip.progress(1);
-    const tl2 = rip = gsap.timeline({ onComplete: () => { rip = null; } });
-    const ds = tiles.map(t => Math.hypot(t.__spec.c * STEP + TW / 2 - O.x, t.__spec.r * ROW + TH / 2 - O.y)), maxD = Math.max(...ds) || 1;
-    wallTheme = to; label();
-    tiles.forEach((t, i) => {
-      const w = el('div', 'h2-wipe'), scr = $('.h2-scr', t).cloneNode(true);
-      $$('.h2-defocus', scr).forEach(n => n.remove());
-      w.setAttribute('data-' + to, ''); w.setAttribute('aria-hidden', 'true'); w.appendChild(scr); t.appendChild(w);
-      const lx = Math.min(TW, Math.max(0, O.x - t.__spec.c * STEP)), ly = Math.min(TH, Math.max(0, O.y - t.__spec.r * ROW));
-      const R = Math.hypot(Math.max(lx, TW - lx), Math.max(ly, TH - ly)) + 4, o = { r: 0 };
-      w.style.clipPath = `circle(0px at ${lx}px ${ly}px)`;
-      tl2.to(o, {
-        r: R, duration: .45, ease: 'power2.inOut',
-        onUpdate: () => { w.style.clipPath = `circle(${o.r.toFixed(1)}px at ${lx}px ${ly}px)`; },
-        onComplete: () => { THEMES.forEach(x => t.removeAttribute('data-' + x)); t.setAttribute('data-' + to, ''); w.remove(); if (t === focal) contrast(); }
-      }, .45 * ds[i] / maxD);
+  if (mountChips) {
+    ['chip-0', 'chip-2', 'chip-1'].forEach(slotName => {
+      const srcChip = appEl.querySelector(`[data-slot="${slotName}"]`);
+      if (!srcChip) return;
+      mountChips.appendChild(stripData(srcChip.cloneNode(true)));
     });
   }
-  btn.addEventListener('click', () => {
-    const next = THEMES[(THEMES.indexOf(wallTheme) + 1) % THEMES.length];
-    if (RMQ.matches || !st) setWall(next); else ripple(next);
+
+  /* ---------- 3. Render Web (React) and iOS (SwiftUI/UIKit) from the same source of truth ---------- */
+  const AXIS_MARK = '<svg viewBox="0 0 52 44" aria-hidden="true"><path fill-rule="evenodd" d="M51.5558 44.0006H35.7658L26.1748 27.2842H41.9613L51.5558 44.0006Z"/><path fill-rule="evenodd" d="M26.1202 0L34.0346 13.6133L16.5468 43.9994H0.791992L26.1202 0Z"/></svg>';
+  if (webApp && SZ.INVOICES) {
+    const rowsHtml = SZ.INVOICES.slice(0, 4).map(inv => `
+      <div class="h2-web-row">
+        <div><b class="nm">${inv.name}</b><span class="no">${inv.no}</span></div>
+        <div class="meta"><span class="tag">${inv.tag}</span><span class="chip st-${inv.status}">${inv.statusLabel}</span></div>
+        <div class="amt"><b>${inv.amount}</b><small>Due ${inv.due}</small></div>
+        ${inv.reminder ? `<div class="rem h2-web-rem"><span class="od">Overdue</span><span class="send">${SZ.icon('notification-3-line')}Send reminder</span></div>` : ''}
+      </div>`).join('');
+
+    webApp.innerHTML = `
+      <div class="h2-web-nav">
+        <div class="h2-web-brand">${AXIS_MARK}<span>Invoicing and beyond</span></div>
+        <span class="h2-web-cta">${SZ.icon('add-line')}New invoice</span>
+      </div>
+      <div class="h2-web-head"><h3>All Invoices</h3><span>${SZ.INVOICES.length} invoices · 1 overdue</span></div>
+      <div class="h2-web-rows">${rowsHtml}</div>`;
+  }
+
+  if (iosApp) {
+    SZ.renderScreen(iosApp);
+    stripData(iosApp);
+  }
+  if (iosIcons) {
+    iosIcons.innerHTML = `
+      <svg viewBox="0 0 18 12" fill="currentColor"><rect x="1" y="7" width="2.6" height="4" rx=".8"/><rect x="5.2" y="5" width="2.6" height="6" rx=".8"/><rect x="9.4" y="3" width="2.6" height="8" rx=".8"/><rect x="13.6" y="1" width="2.6" height="10" rx=".8"/></svg>
+      <svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 9.6a1.3 1.3 0 1 1 0 2.4 1.3 1.3 0 0 1 0-2.4Zm-3.1-2a4.6 4.6 0 0 1 6.2 0l-1.1 1.1a3 3 0 0 0-4 0L4.9 7.6Zm-2.7-2.6a8.3 8.3 0 0 1 11.6 0l-1.1 1.1a6.7 6.7 0 0 0-9.4 0L2.2 5Z"/></svg>
+      <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1" y="1.5" width="19" height="9" rx="2.5"/><rect x="3" y="3.3" width="14" height="5.4" rx="1.2" fill="currentColor" stroke="none"/><path d="M21.5 4.2v3.6" stroke-linecap="round"/></svg>`;
+  }
+
+  /* ---------- 4. Single design decision: Corner radius token + minimal caliper ---------- */
+  const RADIUS_META = {
+    zero:     { token: '--ds-radius-zero',     px: '0px',  cardR: 0,  remR: 0,  chipTxt: 'r · 0px',    cardTxt: 'r · 0px' },
+    glacial:  { token: '--ds-radius-glacial',  px: '8px',  cardR: 12, remR: 8,  chipTxt: 'r · 4px',    cardTxt: 'r · 12px' },
+    pleasant: { token: '--ds-radius-pleasant', px: '28px', cardR: 22, remR: 20, chipTxt: 'r · 999px',  cardTxt: 'r · 24px' }
+  };
+
+  function drawCaliper(svg, r, showCenterDot = true) {
+    if (!svg) return;
+    const o = 7;
+    if (r <= 0) {
+      svg.innerHTML = `<path class="cal-arc" d="M${o} ${o + 14} L${o} ${o} L${o + 14} ${o}"/><circle class="cal-dot" cx="${o}" cy="${o}" r="2"/>`;
+      return;
+    }
+    const cx = o + r, cy = o + r;
+    svg.innerHTML = `
+      <path class="cal-guide" d="M${o} ${cy} L${o} ${o} L${cx} ${o}"/>
+      <path class="cal-arc" d="M${o} ${cy} A${r} ${r} 0 0 1 ${cx} ${o}"/>
+      ${showCenterDot ? `<circle class="cal-dot" cx="${cx}" cy="${cy}" r="1.8"/>` : ''}`;
+  }
+
+  let pulseTimer = 0;
+  function setRadiusToken(key, animatePulse = false) {
+    const meta = RADIUS_META[key] || RADIUS_META.glacial;
+    heroEl.setAttribute('data-r', key);
+    if (radiusSeg) {
+      $$('button', radiusSeg).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.r === key)));
+    }
+    if (cardRadTag) cardRadTag.textContent = meta.cardTxt;
+    if (chipRadTag) chipRadTag.textContent = meta.chipTxt;
+    drawCaliper(caliperCard, meta.cardR, true);
+    drawCaliper(caliperRem, meta.remR, false);
+
+    if (codePre) {
+      codePre.innerHTML = `<span class="k">${meta.token}</span>: <span class="v">${meta.px}</span>;\n<span class="p">border-radius</span>: <span class="f">var</span>(<span class="k">${meta.token}</span>);`;
+    }
+    if (animatePulse && !RMQ.matches) {
+      clearTimeout(pulseTimer);
+      heroEl.classList.add('is-rad-pulse');
+      pulseTimer = setTimeout(() => heroEl.classList.remove('is-rad-pulse'), 650);
+    }
+  }
+  setRadiusToken('glacial', false);
+
+  if (radiusSeg) {
+    radiusSeg.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-r]');
+      if (!btn) return;
+      setRadiusToken(btn.dataset.r, true);
+    });
+  }
+
+  /* ---------- 5. Interactive 3-theme switchers (Band 2 & Band 3 synced across all 3 platforms) ---------- */
+  const THEME_IC = {
+    light: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
+    dark: '<path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"/>',
+    highcontrast: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>'
+  };
+
+  const switchers = [themeSwitch, platThemeSwitch].filter(Boolean);
+  switchers.forEach(sw => {
+    sw.innerHTML = '<i class="ind" aria-hidden="true"></i>' + SZ.THEMES.map(t =>
+      `<button type="button" data-theme="${t.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">${THEME_IC[t.id] || ''}</svg><span>${t.label}</span></button>`
+    ).join('');
   });
-  label();
 
-  /* ---------- the camera ---------- */
-  let st = null, tl = null, ctx = null, mode = 'd', auto = null, g = null, restoreKeep = 0;
-  const jump = y => scrollTo({ top: y, behavior: 'instant' });
-  const finishRipple = () => { if (rip) rip.progress(1); };
-
-  function geom() {
-    const nav = parseFloat(getComputedStyle(H).getPropertyValue('--nav-h')) || 64;
-    const w = stage.clientWidth, h = stage.clientHeight - nav, cyy = nav + h / 2;
-    const s3 = Math.max(.2, Math.min(h * .9 / WALL_H, w * 1.1 / WALL_W));
-    const s2 = Math.max(s3 * 1.4, .82 * h / TH);
-    let s0 = Math.min(.4 * w, 620) / TW, s1 = Math.min(.26 * w, 440, .72 * s0 * TW) / TW;
-    s1 = Math.max(s1, s2 * 1.08); s0 = Math.max(s0, s1 * 1.25);
-    return { w, h, nav, cy: cyy, s0, s1, s2, s3 };
-  }
-  function fit() {
-    g = geom();
-    stage.style.setProperty('--h2s', g.s3.toFixed(4));
-    stage.style.setProperty('--h2nav', g.nav + 'px');
-    return g;
+  function toHex(cssColor) {
+    const m = cssColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if (!m) return cssColor;
+    return '#' + [m[1], m[2], m[3]].map(v => (+v).toString(16).padStart(2, '0')).join('').toUpperCase();
   }
 
-  function build() {
-    if (ctx) { ctx.revert(); ctx = null; st = null; tl = null; }
-    const w = innerWidth, h = innerHeight;
-    mode = (w < 760 || w / h < .8) ? 'm' : 'd';
-    H.classList.toggle('m', mode === 'm'); H.classList.toggle('wide', w / h > 1.9);
-    H.style.setProperty('--vh', h + 'px');
-    stage.classList.remove('h2-pinned', 'h2-end');
-    fit();
-    if (mode === 'm' || RMQ.matches) return;          /* static finished composition: the CSS defaults are the finished state */
-    stage.classList.add('h2-pinned');
-
-    /* panel for the code, placed against the card's position at the beat */
-    const cardR = .56 * g.w + g.s1 * TW / 2, pl = cardR + 24, pw = Math.max(220, Math.min(440, g.w - pl - 40));
-    codeEl.style.cssText = `left:${pl}px;top:${g.cy}px;width:${pw}px;--cf:${Math.max(9, Math.min(12.5, (pw - 28) / (codeChars * .66))).toFixed(2)}px`;
-
-    const K = (s, off, tx, r) => ({ scale: s, x: tx - .71 * g.w, y: -off * s, rotationX: r ? 5 : 0, rotationY: r ? -12 : 0, rotation: r ? -1 : 0 });
-    const K0 = K(g.s0, -581.5, .71 * g.w), K1 = K(g.s1, -581.5, .56 * g.w), K2 = K(g.s2, -420, .71 * g.w), K3 = K(g.s3, 0, .71 * g.w, true);
-    const others = tiles.filter(t => t !== focal), bzOthers = others.map(t => $('.h2-bz', t));
-    const bzFocal = $('.h2-bz', focal), late = $$('.h2-late', stage), sealWorld = world;
-
-    ctx = gsap.context(() => {
-      gsap.set(wall, { ...K0, force3D: true, transformOrigin: '50% 50%' });
-      gsap.set(h1, { scale: .72, transformOrigin: '0 0' });
-      gsap.set(late, { opacity: 0, y: 14 });
-      gsap.set(others, { opacity: 0 });
-      gsap.set([dc, ax, codeEl, markEl], { autoAlpha: 0 });
-      gsap.set(veil, { opacity: 0 });
-      gsap.set(codeEl, { yPercent: -50, x: 24 });
-      gsap.set(bzFocal, { opacity: 0 });
-      gsap.set(defocus, { opacity: 1 });
-      gsap.set(markEl, { y: 36, scale: .92 });
-      gsap.set(layers.mid, { scale: 1 }); gsap.set(layers.far, { scale: 1 });
-
-      tl = gsap.timeline({ paused: true, defaults: { ease: 'sine.inOut' } });
-      /* camera: one curve for every leg */
-      tl.to(wall, { ...K1, duration: .12, ease: EASE }, .08);
-      tl.to(wall, { ...K2, duration: .08, ease: EASE }, .38);
-      tl.to(wall, { ...K3, duration: .20, ease: EASE }, .56);
-      /* parallax derived from the same leg */
-      tl.to(layers.mid, { scale: .985, duration: .20, ease: EASE }, .56);
-      tl.to(layers.far, { scale: .965, duration: .20, ease: EASE }, .56);
-      /* frame 0 to 1: headline quiet, focus resolves, Figma view and code appear for one beat, then merge */
-      tl.to(cue, { autoAlpha: 0, duration: .04 }, .02);
-      tl.to(defocus, { opacity: 0, duration: .18 }, .20);
-      tl.to(dc, { autoAlpha: 1, duration: .05 }, .13);
-      tl.to(codeEl, { autoAlpha: 1, x: 0, duration: .06 }, .15);
-      tl.to([dc, codeEl], { autoAlpha: 0, duration: .05 }, .32);
-      tl.to(codeEl, { x: -28, duration: .05 }, .32);
-      /* frame 2: the phone forms around the screen, one accessibility moment */
-      tl.to(bzFocal, { opacity: 1, duration: .08 }, .38);
-      tl.to(ax, { autoAlpha: 1, duration: .03 }, .46);
-      tl.to(ax, { autoAlpha: 0, duration: .03 }, .53);
-      /* frame 3: the wall appears as the camera pulls back */
-      tl.to(others, { opacity: 1, duration: .12 }, .56);
-      tl.to(veil, { opacity: 1, duration: .14 }, .56);
-      /* frame 5: the wall recedes and dims, the mark rises, the copy settles */
-      tl.to(sealWorld, { opacity: .2, scale: .94, duration: .14, ease: 'power2.out' }, .80);
-      tl.to(markEl, { autoAlpha: 1, y: 0, scale: 1, duration: .12, ease: 'power2.out' }, .82);
-      tl.to(h1, { scale: 1, duration: .16, ease: EASE }, .80);
-      tl.to(late, { opacity: 1, y: 0, duration: .08, stagger: .02 }, .86);
-      tl.to({}, { duration: 0 }, 1);
-      gsap.set(bzOthers, { opacity: 1 });
-
-      st = ScrollTrigger.create({
-        trigger: stage, pin: stage, start: 'top top', end: () => '+=' + Math.round(innerHeight * 3.2), scrub: .8, anticipatePin: 1, animation: tl,
-        onUpdate: self => onProg(self.progress),
-        onToggle: self => { wall.style.willChange = self.isActive ? 'transform' : ''; }
-      });
+  function updateTokenReadout() {
+    if (!tokenStrip) return;
+    const cs = getComputedStyle(screenEl);
+    const map = {
+      surface: cs.getPropertyValue('--ds-colour-surfacePrimary').trim() || cs.backgroundColor,
+      action: cs.getPropertyValue('--ds-colour-actionPrimary').trim(),
+      text: cs.getPropertyValue('--ds-colour-typoPrimary').trim()
+    };
+    Object.keys(map).forEach(k => {
+      const sw = tokenStrip.querySelector(`[data-tok="${k}"]`);
+      const val = tokenStrip.querySelector(`[data-val="${k}"]`);
+      if (sw) sw.style.background = map[k];
+      if (val) val.textContent = toHex(map[k]);
     });
   }
 
-  /* the ripple plays once when the wall settles; going back behind the wall resets it to light */
-  function onProg(p) {
-    if (mode !== 'd') return;
-    stage.classList.toggle('h2-end', p >= T_END);
-    if (p < T_RESET && wallTheme !== 'light') { finishRipple(); setWall('light'); rippled = false; }
-    else if (p >= T_RIPPLE && !rippled) {
-      rippled = true;
-      if (p > T_END + .02 || RMQ.matches) setWall('dark'); else ripple('dark');
+  let currentTheme = SZ.theme ? SZ.theme() : 'light';
+  let wipeTl = null;
+  const themeTargets = [screenEl, devStage, platAndroidSlot, webBrowser, iosWrap, iosScreen].filter(Boolean);
+
+  function syncSwitcherUI(t) {
+    const idx = Math.max(0, SZ.THEMES.findIndex(x => x.id === t));
+    switchers.forEach(sw => {
+      sw.style.setProperty('--ti', idx);
+      $$('button', sw).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === t)));
+    });
+  }
+
+  function applyPhoneTheme(t) {
+    SZ.THEMES.forEach(x => themeTargets.forEach(el => el.removeAttribute('data-' + x.id)));
+    themeTargets.forEach(el => el.setAttribute('data-' + t, ''));
+    syncSwitcherUI(t);
+    updateTokenReadout();
+  }
+
+  function switchTheme(next) {
+    if (!next || next === currentTheme) return;
+    currentTheme = next;
+    if (RMQ.matches) {
+      applyPhoneTheme(next);
+      return;
+    }
+    if (wipeTl) { wipeTl.kill(); $$('.scr-wipe', heroEl).forEach(w => w.remove()); }
+    syncSwitcherUI(next);
+
+    const wipes = [screenEl, iosScreen].filter(Boolean).map(host => {
+      const w = document.createElement('div');
+      w.className = 'scr-wipe';
+      w.setAttribute('aria-hidden', 'true');
+      w.setAttribute('data-' + next, '');
+      host.appendChild(w);
+      return w;
+    });
+
+    wipeTl = gsap.timeline({ onComplete: () => { wipes.forEach(w => w.remove()); wipeTl = null; } })
+      .fromTo(wipes, { clipPath: 'circle(0% at 50% 100%)' }, { clipPath: 'circle(155% at 50% 100%)', duration: .52, ease: 'power3.inOut' })
+      .add(() => applyPhoneTheme(next), '-=.22')
+      .to(wipes, { opacity: 0, duration: .30, ease: 'power1.out' });
+  }
+
+  applyPhoneTheme(currentTheme);
+  document.addEventListener('sz:theme', () => {
+    currentTheme = SZ.theme ? SZ.theme() : 'light';
+    applyPhoneTheme(currentTheme);
+  });
+
+  switchers.forEach(sw => {
+    sw.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-theme]');
+      if (btn) switchTheme(btn.dataset.theme);
+    });
+  });
+
+  /* ---------- 6. Deterministic 3-band scroll with Band 2 landing dwell & Band 3 sequential reveal ---------- */
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const prog = (x, a, b) => clamp((x - a) / Math.max(1, b - a), 0, 1);
+  const easeInOut = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  let st = null;
+  let metrics = null;
+  let dockedInPlat = false;
+
+  function dockPhone(inPlat) {
+    if (dockedInPlat === inPlat) return;
+    dockedInPlat = inPlat;
+    if (inPlat) {
+      platAndroidSlot.appendChild(devWrap);
+      gsap.set(devWrap, { x: 0, y: 0, scale: metrics.platform.scale });
+    } else {
+      devStage.appendChild(devWrap);
     }
   }
 
-  /* ---------- skip, idle play and keyboard: as in v1 ---------- */
-  let kbd = false;
-  function playToEnd(e) {
-    if (!st) return;
-    kbd = !!(e && e.detail === 0);
-    const from = scrollY, to = st.end, d = to - from;
-    if (d <= 2) return;
-    const o = { y: from };
-    auto = gsap.to(o, { y: to, duration: Math.min(3.4, .9 + 2.8 * (1 - st.progress)), ease: 'power2.inOut', onUpdate: () => jump(o.y), onComplete: () => { auto = null; if (kbd) $('.h2-copy .btn.pri', stage).focus({ preventScroll: true }); } });
-  }
-  cue.addEventListener('click', playToEnd);
-  let idle = 0;
-  const armIdle = () => {
-    clearTimeout(idle);
-    if (mode !== 'd' || RMQ.matches) return;
-    idle = setTimeout(() => { if (st && !auto && st.progress < .02 && $('#pageHome').classList.contains('on') && !document.hidden) playToEnd(); }, 9000);
-  };
-  ['wheel', 'touchstart', 'keydown', 'pointerdown', 'pointermove'].forEach(ev => addEventListener(ev, e => {
-    if (auto && ev !== 'pointermove' && !(ev === 'pointerdown' && e.target.closest('#h2Cue'))) { auto.kill(); auto = null; }
-    armIdle();
-  }, { passive: true }));
-  const toEnd = () => { if (st && st.progress < .97) { if (auto) auto.kill(); jump(st.end); } };
-  copyEl.addEventListener('focusin', toEnd);
+  function measureMetrics() {
+    const wasDocked = dockedInPlat;
+    if (wasDocked) {
+      devStage.appendChild(devWrap);
+      dockedInPlat = false;
+    }
 
-  /* ---------- lifecycle ---------- */
-  const devSeek = () => {
-    if (!DEV || !st) return;
-    const m = location.hash.match(/p=(\d*\.?\d+)/); if (!m) return;
-    const p = Math.min(1, Math.max(0, parseFloat(m[1])));
-    jump(st.start + p * (st.end - st.start)); tl.progress(p); onProg(p);
+    const h2R = heroEl.getBoundingClientRect();
+    const aR = heroAnchor.getBoundingClientRect();
+    const sR = themeSlot.getBoundingClientRect();
+
+    const y2 = platBand.offsetTop;
+    const stickyRoom = Math.max(0, platBand.offsetHeight - innerHeight);
+    const isSticky = getComputedStyle(platSticky).position === 'sticky' && stickyRoom > 20;
+    const curStickyDy = isSticky ? clamp(scrollY - y2, 0, stickyRoom) : 0;
+    const pR = platAndroidSlot.getBoundingClientRect();
+
+    return {
+      y0: heroBand.offsetTop,
+      y1: themesBand.offsetTop,
+      y2,
+      y3: isSticky ? y2 + stickyRoom : y2,
+      stickyRoom: isSticky ? stickyRoom : 0,
+      hero:     { x: aR.left - h2R.left, y: aR.top - h2R.top, scale: aR.width / 380 },
+      theme:    { x: sR.left - h2R.left, y: sR.top - h2R.top, scale: sR.width / 380 },
+      platform: { x: pR.left - h2R.left, y: pR.top - h2R.top - curStickyDy, scale: pR.width / 380 }
+    };
+  }
+
+  function applyScrollState(y) {
+    if (!metrics) return;
+    const m = metrics;
+    const reduced = RMQ.matches;
+
+    /* Key scroll milestones:
+       - [y0, t1Arrive]: phone travels Hero -> Theme slot
+       - [t1Arrive, t1Leave]: phone rests solidly inside #h2ThemeSlot
+       - [t1Leave, y2]: phone travels Theme slot -> #h2PlatAndroidSlot (arrives right as Band 3 hits viewport top)
+       - [y2, y3]: phone docks natively inside #h2PlatAndroidSlot (same sticky layer as Web & iOS, zero wobble) */
+    const t1Arrive = m.y0 + (m.y1 - m.y0) * 0.84;
+    const t1Leave  = m.y1 + (m.y2 - m.y1) * 0.36;
+    const t2Arrive = m.y2;
+
+    if (y >= t2Arrive) {
+      dockPhone(true);
+    } else {
+      dockPhone(false);
+      let px, py, ps;
+      if (y <= t1Arrive) {
+        const u = easeInOut(prog(y, m.y0, t1Arrive));
+        px = lerp(m.hero.x, m.theme.x, u);
+        py = lerp(m.hero.y, m.theme.y, u);
+        ps = lerp(m.hero.scale, m.theme.scale, u);
+      } else if (y <= t1Leave) {
+        px = m.theme.x;
+        py = m.theme.y;
+        ps = m.theme.scale;
+      } else {
+        const u = easeInOut(prog(y, t1Leave, t2Arrive));
+        px = lerp(m.theme.x, m.platform.x, u);
+        py = lerp(m.theme.y, m.platform.y, u);
+        ps = lerp(m.theme.scale, m.platform.scale, u);
+      }
+      gsap.set(devWrap, { x: px, y: py, scale: ps });
+    }
+
+    if (reduced) {
+      gsap.set(specimensEl, { opacity: y > m.y1 * 0.5 ? 0 : 1, y: 0 });
+      gsap.set([themesPanel, platHead, platWeb, platIos], { opacity: 1, y: 0, scale: 1 });
+      if (platThemeSwitch) gsap.set(platThemeSwitch, { opacity: 1, y: 0 });
+      return;
+    }
+
+    /* Specimens exit cleanly as Hero leaves */
+    const spU = easeOut(prog(y, m.y0 + (m.y1 - m.y0) * 0.08, m.y0 + (m.y1 - m.y0) * 0.50));
+    gsap.set(specimensEl, { opacity: 1 - spU, y: -20 * spU });
+
+    /* Band 2 panel settles smoothly with the arriving phone */
+    const thU = easeOut(prog(y, m.y0 + (m.y1 - m.y0) * 0.42, t1Arrive));
+    gsap.set(themesPanel, { opacity: lerp(0.15, 1, thU), y: lerp(18, 0, thU) });
+
+    /* Band 3 sequential reveal: header -> Android docked -> Web reveals -> iOS reveals -> Switcher */
+    if (m.stickyRoom > 0) {
+      const rHead = easeOut(prog(y, m.y2 - innerHeight * 0.22, m.y2 + m.stickyRoom * 0.06));
+      const rWeb  = easeOut(prog(y, m.y2 + m.stickyRoom * 0.06, m.y2 + m.stickyRoom * 0.40));
+      const rIos  = easeOut(prog(y, m.y2 + m.stickyRoom * 0.40, m.y2 + m.stickyRoom * 0.74));
+      const rSw   = easeOut(prog(y, m.y2 + m.stickyRoom * 0.68, m.y2 + m.stickyRoom * 0.92));
+
+      gsap.set(platHead, { opacity: lerp(0.1, 1, rHead), y: lerp(16, 0, rHead) });
+      gsap.set(platWeb,  { opacity: rWeb, y: lerp(28, 0, rWeb), scale: lerp(0.96, 1, rWeb) });
+      gsap.set(platIos,  { opacity: rIos, y: lerp(28, 0, rIos), scale: lerp(0.96, 1, rIos) });
+      if (platThemeSwitch) {
+        gsap.set(platThemeSwitch, { opacity: rSw, y: lerp(10, 0, rSw), pointerEvents: rSw > 0.4 ? 'auto' : 'none' });
+      }
+    } else {
+      const vh = innerHeight;
+      const rHead = easeOut(prog(y + vh * 0.85, m.y2, m.y2 + 160));
+      const rWeb  = easeOut(prog(y + vh * 0.90, m.y2 + 220, m.y2 + 460));
+      const rIos  = easeOut(prog(y + vh * 0.90, m.y2 + 320, m.y2 + 580));
+      gsap.set(platHead, { opacity: lerp(0.15, 1, rHead), y: lerp(14, 0, rHead) });
+      gsap.set(platWeb,  { opacity: lerp(0.2, 1, rWeb), y: lerp(20, 0, rWeb) });
+      gsap.set(platIos,  { opacity: lerp(0.2, 1, rIos), y: lerp(20, 0, rIos) });
+      if (platThemeSwitch) gsap.set(platThemeSwitch, { opacity: 1, y: 0, pointerEvents: 'auto' });
+    }
+  }
+
+  function build() {
+    if (st) { st.kill(); st = null; }
+    metrics = measureMetrics();
+    applyScrollState(scrollY);
+
+    st = ScrollTrigger.create({
+      trigger: heroEl,
+      start: 'top top',
+      end: () => '+=' + Math.max(1, metrics.y3 - metrics.y0),
+      onUpdate: () => applyScrollState(scrollY)
+    });
+  }
+
+  let onScrollRaf = 0;
+  addEventListener('scroll', () => {
+    if (onScrollRaf) return;
+    onScrollRaf = requestAnimationFrame(() => {
+      onScrollRaf = 0;
+      applyScrollState(scrollY);
+    });
+  }, { passive: true });
+
+  /* ---------- Lifecycle ---------- */
+  let rt = 0, lastW = innerWidth, lastH = innerHeight;
+  const rebuild = () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      build();
+      ScrollTrigger.refresh();
+      applyScrollState(scrollY);
+    }, 140);
   };
-  const restore = () => { if (!restoreKeep || !st) { restoreKeep = 0; return; } const k = restoreKeep; restoreKeep = 0; jump(st.start + k * (st.end - st.start)); tl.progress(k); };
-  const refreshAll = () => { ScrollTrigger.refresh(); restore(); };
-  let rt;
-  const rebuild = () => { clearTimeout(rt); rt = setTimeout(() => { try { if (st) restoreKeep = st.progress; build(); refreshAll(); } catch (err) { console.error(err); fallback(); } }, 180); };
-  let lastW = innerWidth, lastH = innerHeight;
-  addEventListener('resize', () => { if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 120) return; lastW = innerWidth; lastH = innerHeight; rebuild(); });
+  addEventListener('resize', () => {
+    if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 90) return;
+    lastW = innerWidth; lastH = innerHeight;
+    rebuild();
+  });
   RMQ.addEventListener('change', rebuild);
-  /* a failed build must never leave an empty stage: the CSS defaults are a finished wall in one theme */
-  function fallback() { if (ctx) ctx.revert(); ctx = null; st = null; stage.classList.remove('h2-pinned', 'h2-end'); setWall('light'); }
-  addEventListener('hashchange', devSeek);
 
   H.classList.remove('js-pending', 'hero-static');
-  if (!location.hash) scrollTo({ top: 0, behavior: 'instant' });
-  try { build(); refreshAll(); devSeek(); armIdle(); } catch (err) { console.error('hero 2 build failed, showing the static wall', err); fallback(); }
-  if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(rebuild);
-  if (DEV) addEventListener('load', () => setTimeout(devSeek, 50));
-  SZ.hero2 = { tiles, wall, stage, fit, get progress() { return tl ? tl.progress() : 1; }, get st() { return st; }, playToEnd, ripple, setWall, rebuild };
+  build();
+  ScrollTrigger.refresh();
+  if (document.fonts && document.fonts.status !== 'loaded') {
+    document.fonts.ready.then(() => { build(); ScrollTrigger.refresh(); });
+  }
+
+  SZ.hero2 = {
+    get st() { return st; },
+    get metrics() { return metrics; },
+    setRadiusToken,
+    applyPhoneTheme: switchTheme,
+    rebuild: () => { build(); ScrollTrigger.refresh(); }
+  };
 })();
