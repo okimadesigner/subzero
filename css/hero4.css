@@ -13,6 +13,9 @@
 .h4-carry>.logo.no-wm .wm{display:none}
 /* Same 3D mark as Hero 1, but swinging through a narrower arc so it stays close to face-on */
 .h4-carry>.logo .mark-stack{animation-name:h4MkTilt}
+/* Glass mark (js/lens4.js) replaces the 3D slices; the canvas is larger than the mark so the soft shadow fits */
+.h4-carry>.logo .mk-glass{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+html.h4-glass .h4-carry>.logo .mark-stack,html.h4-glass .h4-carry>.logo .mark-shadow{display:none}
 @keyframes h4MkTilt{from{transform:rotateX(-9deg) rotateY(-14deg)}to{transform:rotateX(-5deg) rotateY(8deg)}}
 .h4 .dev-wrap{width:calc(380px * var(--dsc,1));height:calc(820px * var(--dsc,1));transform-origin:50% 50%;will-change:transform,opacity}
 .h4 .device{width:380px;height:820px;transform:scale(var(--dsc,1));transform-origin:0 0}

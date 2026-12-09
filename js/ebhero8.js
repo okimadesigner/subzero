@@ -26,17 +26,22 @@
   const MID = [[3, 10, 52], [12.5, 9, 66], [24, 11, 48], [35, 9, 60], [57, 10, 58], [66.5, 11, 46], [78, 9, 62], [88, 10, 50]];
   L.back.innerHTML = BACK.map(([x, w, h], i) => `<div class="ebh-b" style="left:${x}%;width:${w}%;height:${h}%">${bars(i % 3 + 3, -1)}</div>`).join('');
   L.mid.innerHTML = MID.map(([x, w, h], i) => `<div class="ebh-b" style="left:${x}%;width:${w}%;height:${h}%">${bars(i % 2 + 3, i % 3 === 0 ? 0 : -1)}</div>`).join('');
+  /* the front buildings are real phone-screen components (the same markup the mockup renders), scaled to fit */
+  const proto = SZ.renderScreen(document.createElement('div'));
+  const real = sel => proto.querySelector(sel).outerHTML.replace(/\sdata-[\w-]+="[^"]*"/g, '');
   const FRONT = [
-    { x: 7, w: 13.5, h: 40, tag: 'actionPrimary', tx: .18, html: '<span class="s">Amount due</span><span class="amt">₹45,000.00</span><span class="btnx">Pay now</span>' },
-    { x: 21.5, w: 12.5, h: 28, tag: 'radius · glacial 8', tx: .3, html: '<div class="row"><span class="t">Auto-pay</span><span class="tg"></span></div><div class="row"><span class="t">Reminders</span><span class="tg off"></span></div>' },
-    { x: 67, w: 13.5, h: 32, tag: 'spacing · mild 16', tx: .12, html: '<div class="chips"><span class="chip on">All</span><span class="chip">Paid</span><span class="chip">Overdue</span></div><span class="inp f">Enter your UPI ID</span>' },
-    { x: 81.5, w: 13, h: 44, tag: 'Lato · 900', tx: .4, html: '<span class="t">Invoice #1124</span><span class="st">Overdue</span><span class="s">Due 12 Dec 2026</span><span class="btno">Send reminder</span>' }
+    { x: 4, w: 15, tag: 'actionPrimary', tx: .18, html: real('[data-slot=card-0]') },
+    { x: 20.5, w: 14, tag: 'radius · glacial 8', tx: .3, html: real('.app-top') + real('.app-title') + real('[data-slot=card-2]') },
+    { x: 64.5, w: 14.5, tag: 'spacing · mild 16', tx: .12, html: real('[data-slot=card-1]') + real('[data-slot=card-3]') },
+    { x: 79.5, w: 14, tag: 'Lato · 900', tx: .4, html: real('[data-slot=card-4]') + real('[data-slot=fab]') }
   ];
-  L.front.innerHTML = FRONT.map(f => `<div class="ebh-b ebh-c" style="left:${f.x}%;width:${f.w}%;height:${f.h}%">${f.html}</div>`).join('');
+  L.front.innerHTML = FRONT.map(f => `<div class="ebh-b ebh-c" style="left:${f.x}%;width:${f.w}%"><div class="ebh-app">${f.html}</div></div>`).join('');
   /* tags sit on the front components; placed in the hero so they are not clipped by the layer */
   const tagEls = FRONT.map(f => { const t = document.createElement('div'); t.className = 'ebh-tag'; t.innerHTML = `<i></i><span>${f.tag}</span>`; t.setAttribute('aria-hidden', 'true'); L.front.appendChild(t); return t; });
   const placeTags = () => {
     const cards = $$('.ebh-c', L.front), lr = L.front.getBoundingClientRect();
+    /* each component keeps its real 360px width and is scaled to its building; the building takes the component's height */
+    cards.forEach(c => { const a = c.firstElementChild, k = c.clientWidth / 360; a.style.transform = `scale(${k})`; c.style.height = (a.offsetHeight * k) + 'px'; });
     /* each tag hangs just above its component, like a price tag over a building */
     cards.forEach((c, i) => { const r = c.getBoundingClientRect(); tagEls[i].style.left = (r.left - lr.left + r.width * FRONT[i].tx) + 'px'; tagEls[i].style.top = (r.top - lr.top - 22) + 'px'; });
   };
