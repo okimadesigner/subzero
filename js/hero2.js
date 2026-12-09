@@ -11,6 +11,7 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const RMQ = matchMedia('(prefers-reduced-motion: reduce)');
+  const CAPTURE = /[?&]capture\b/.test(location.search);
   const STRIP_ATTR = /^data-(slot|xk|i|comp|variant|token|type|state|kind|xr|nav)$/;
 
   const heroEl = $('#hero2');
@@ -432,6 +433,106 @@
     rebuild();
   });
   RMQ.addEventListener('change', rebuild);
+
+  /* Subzero mark trail, restricted to Hero 2 and fine pointers. */
+  if (!CAPTURE && matchMedia('(hover:hover) and (pointer:fine)').matches && !RMQ.matches) {
+    const N = 18, marks = [], points = [];
+    for (let i = 0; i < N; i++) {
+      const mark = document.createElement('div');
+      mark.className = 'h2-cur';
+      mark.setAttribute('aria-hidden', 'true');
+      mark.innerHTML = `<svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="${SZ.MARK}"/></svg>`;
+      document.body.append(mark);
+      marks.push(mark);
+      points.push({ x: -99, y: -99 });
+    }
+
+    let mx = -99, my = -99, active = false, fade = 0;
+    addEventListener('pointermove', e => {
+      mx = e.clientX;
+      my = e.clientY;
+      active = !!(e.target.closest && e.target.closest('.hero2'));
+      if (!fade && active) points.forEach(p => { p.x = mx; p.y = my; });
+    }, { passive: true });
+    H.addEventListener('mouseleave', () => { active = false; });
+    gsap.ticker.add(time => {
+      fade += ((active ? 1 : 0) - fade) * .12;
+      if (fade < .01) {
+        fade = 0;
+        marks.forEach(mark => { mark.style.opacity = 0; });
+        return;
+      }
+
+      let px = mx, py = my;
+      points.forEach((p, i) => {
+        p.x += (px - p.x) * (.42 - i * .015);
+        p.y += (py - p.y) * (.42 - i * .015);
+        const k = 1 - i / N, gap = Math.min(1, Math.hypot(px - p.x, py - p.y) / 5);
+        gsap.set(marks[i], {
+          x: p.x - 9, y: p.y - 9, scale: .35 + .75 * k,
+          rotation: time * 50 + i * 28, opacity: fade * gap * k * .9
+        });
+        px = p.x;
+        py = p.y;
+      });
+    });
+  }
+
+  /* Brand reveal, once per session. */
+  function intro() {
+    const navBrand = $('#navBrand');
+    if (CAPTURE || RMQ.matches || scrollY > 8 || !navBrand || !navBrand.firstChild) return;
+    try {
+      if (sessionStorage.getItem('h2-intro')) return;
+      sessionStorage.setItem('h2-intro', '1');
+    } catch (e) { /* storage blocked: play it anyway */ }
+
+    const overlay = document.createElement('div');
+    overlay.className = 'h2-intro';
+    const bg = document.createElement('div');
+    bg.className = 'h2-intro-bg';
+    const brand = navBrand.cloneNode(true);
+    const rect = navBrand.getBoundingClientRect();
+    brand.removeAttribute('id');
+    brand.removeAttribute('href');
+    brand.setAttribute('aria-hidden', 'true');
+    brand.setAttribute('tabindex', '-1');
+    Object.assign(brand.style, { left: rect.left + 'px', top: rect.top + 'px', width: rect.width + 'px' });
+    overlay.append(bg, brand);
+    document.body.append(overlay);
+
+    gsap.set(navBrand, { opacity: 0 });
+    const mark = $('.nav__mark', brand), word = $$('.nav__word path', brand);
+    const scale = Math.min(3.4, (innerWidth * .5) / rect.width);
+    gsap.set(brand, {
+      x: innerWidth / 2 - (rect.left + rect.width / 2),
+      y: innerHeight / 2 - (rect.top + rect.height / 2),
+      scale, transformOrigin: '50% 50%'
+    });
+    gsap.set(mark, { opacity: 0, y: 6 });
+    gsap.set(word, { y: 26 });
+
+    let timeline;
+    const stop = e => { if (e.cancelable) e.preventDefault(); };
+    const keys = e => {
+      if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') timeline.progress(1);
+      else stop(e);
+    };
+    ['wheel', 'touchmove'].forEach(ev => addEventListener(ev, stop, { passive: false }));
+    addEventListener('keydown', keys);
+    overlay.addEventListener('click', () => timeline.progress(1));
+    timeline = gsap.timeline({ onComplete() {
+      ['wheel', 'touchmove'].forEach(ev => removeEventListener(ev, stop));
+      removeEventListener('keydown', keys);
+      gsap.set(navBrand, { clearProps: 'opacity' });
+      overlay.remove();
+    } });
+    timeline.to(mark, { opacity: 1, y: 0, duration: .5, ease: 'power3.out' }, .1)
+      .to(word, { y: 0, duration: .6, ease: 'power3.out', stagger: .05 }, .3)
+      .to(brand, { x: 0, y: 0, scale: 1, duration: .9, ease: 'power3.inOut' }, 1.7)
+      .to(bg, { opacity: 0, duration: .6, ease: 'power3.out' }, 1.9);
+  }
+  intro();
 
   H.classList.remove('js-pending', 'hero-static');
   build();

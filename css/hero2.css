@@ -256,3 +256,9 @@
 @media (prefers-reduced-motion:reduce){
   .hero2 .rem,.hero2 .chip,.hero2 .tag,.hero2 .h2-cta,.hero2 .h2-web-cta,.hero2 .h2-spec--card,.h2-theme-switch .ind{transition:none}
 }
+
+.h2-cur{position:fixed;left:0;top:0;z-index:60;width:18px;height:18px;pointer-events:none;opacity:0;color:var(--ds-colour-actionSecondary)}
+.h2-cur svg{display:block;width:100%;height:100%;fill:currentColor}
+.h2-intro{position:fixed;inset:0;z-index:10000;overflow:hidden}
+.h2-intro-bg{position:absolute;inset:0;background:var(--ds-colour-surfaceBackground)}
+.h2-intro .nav__brand{position:fixed;margin:0;pointer-events:none}
