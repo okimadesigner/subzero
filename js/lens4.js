@@ -59,7 +59,10 @@ uniform vec2 uRes, uOff, uLens;
 uniform float uSize, uMag, uDpr, uOn, uShadow;
 uniform vec3 uTint, uRim, uBg;
 const float PAD = ${PAD.toFixed(1)}, N = ${N.toFixed(1)}, RANGE = ${RANGE.toFixed(1)};
-vec4 scene(vec2 p){ return texture2D(uText, (p - uOff) / uRes); }
+uniform vec2 uTilt;
+uniform float uTime;
+vec4 scene(vec2 p){ vec2 u = vec2(.5) + (p - uRes * .5 - uOff) / uRes * .58; return texture2D(uText, u); }
+vec3 pal(float t){ return vec3(.62,.32,.52) + vec3(.42,.34,.42) * cos(6.2832 * (vec3(1.,1.,1.) * t + vec3(.0,.33,.67))); }
 float sd(vec2 p){
   vec2 uv = (p - uLens) / uSize * ((N - 2. * PAD) / N) + .5;
   if (uv.x < 0. || uv.y < 0. || uv.x > 1. || uv.y > 1.) return -RANGE * uSize / (N - 2. * PAD);
@@ -79,23 +82,24 @@ void main(){
   float t = clamp(d / bev, 0., 1.);
   float slope = clamp((1. - t) / sqrt(max(1. - (1. - t) * (1. - t), 1e-3)), 0., 5.);
   vec3 n = normalize(vec3(-inward * slope, 1.));
-  vec2 c = uLens, q = c + (p - c) / uMag, off = n.xy * 30. * uSize / 340.;
+  vec2 c = uLens, q = c + (p - c) / uMag + uTilt * uSize * .04, off = n.xy * 46. * uSize / 340.;
   vec3 acc = vec3(0.);
-  float fr = 2.2 * uDpr;
+  float fr = 1.6 * uDpr;
   for (int i = 0; i < 5; i++) {
     float an = float(i) * 1.2566 + .4;
     vec2 j = i == 0 ? vec2(0.) : vec2(cos(an), sin(an)) * fr;
-    vec4 sR = scene(q + off * .82 + j), sG = scene(q + off + j), sB = scene(q + off * 1.2 + j);
-    acc += vec3(sR.r + uBg.r * (1. - sR.a), sG.g + uBg.g * (1. - sG.a), sB.b + uBg.b * (1. - sB.a));
+    acc += vec3(scene(q + off * .6 + j).r, scene(q + off + j).g, scene(q + off * 1.55 + j).b);
   }
   vec3 col = acc / 5.;
-  vec3 L = normalize(vec3(-.55, -.65, .55));
-  float spec = pow(max(dot(n, normalize(L + vec3(0., 0., 1.))), 0.), 60.) * .8;
-  float rim = (1. - n.z) * .55;
-  col = mix(col, uTint, .34);
-  col = mix(col, uRim, rim * .4);
-  col = mix(col, uRim, (1. - smoothstep(.0, 2.4 * uDpr, d)) * .8);
-  col = mix(col, vec3(1.), smoothstep(2.4 * uDpr, 3.6 * uDpr, d) * (1. - smoothstep(3.6 * uDpr, 6. * uDpr, d)) * .55);
+  float ang = atan(inward.y, inward.x) / 6.2832;
+  vec3 L = normalize(vec3(-.55 + uTilt.x * .5, -.65 + uTilt.y * .5, .55));
+  float spec = pow(max(dot(n, normalize(L + vec3(0., 0., 1.))), 0.), 40.) * .9;
+  float rimk = pow(1. - n.z, 1.4);
+  vec3 prism = pal(ang + uTime * .04 + .02);
+  col = mix(col, prism, rimk * .8);
+  col += prism * (1. - smoothstep(0., 7. * uDpr, d)) * .35;
+  col = mix(col, vec3(1., .86, .93), (1. - smoothstep(0., 1.8 * uDpr, d)) * .75);
+  col = mix(col, vec3(1.), smoothstep(2.4 * uDpr, 3.4 * uDpr, d) * (1. - smoothstep(3.4 * uDpr, 5.5 * uDpr, d)) * .35);
   col += vec3(spec);
   float a = smoothstep(-1.5 * uDpr, 1.5 * uDpr, d) * uOn;
   gl_FragColor = mix(vec4(base.rgb, base.a), vec4(clamp(col, 0., 1.), 1.), a);
@@ -107,7 +111,7 @@ void main(){
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const aLoc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(aLoc); gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
-  const U = {}; ['uBg', 'uText', 'uSdf', 'uRes', 'uOff', 'uLens', 'uSize', 'uMag', 'uDpr', 'uOn', 'uTint', 'uRim', 'uShadow'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
+  const U = {}; ['uBg', 'uText', 'uSdf', 'uRes', 'uOff', 'uLens', 'uSize', 'uMag', 'uDpr', 'uOn', 'uTint', 'uRim', 'uShadow', 'uTilt', 'uTime'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
   function tex(unit) { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; }
   const tBack = tex(0), tSdf = tex(1);
   gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, sdfTexture());
@@ -117,20 +121,28 @@ void main(){
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const rgb = v => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = v; const h = c.fillStyle; if (h[0] === '#') { const n = parseInt(h.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; } const m = h.match(/[\d.]+/g); return m.slice(0, 3).map(x => x / 255); };
 
-  /* the backdrop the glass bends: a few soft diagonal bands in the ink and brand colours */
+  /* the backdrop the glass bends: a deep burgundy-black field with burgundy/pink-led colour light,
+     violet, blue, teal and amber accents, big SUBZERO type and fine grid lines, so there is plenty to refract */
   const bc = document.createElement('canvas'), bx = bc.getContext('2d');
   let S = 0, DPR = 1;
   function drawBack() {
-    bx.setTransform(1, 0, 0, 1, 0, 0); bx.clearRect(0, 0, bc.width, bc.height);
-    const ink = css('--ds-colour-typoPrimary'), brand = css('--ds-colour-actionPrimary');
-    bx.save(); bx.translate(bc.width / 2, bc.height / 2); bx.rotate(-.5);
-    const w = bc.width, bands = [[-.34, .09, ink, .16], [-.12, .05, brand, .3], [.08, .12, ink, .12], [.3, .05, brand, .28]];
-    bands.forEach(b => { bx.globalAlpha = b[3]; bx.fillStyle = b[2]; bx.fillRect(-w, b[0] * w, w * 2, b[1] * w); });
+    const w = bc.width; bx.setTransform(1, 0, 0, 1, 0, 0); bx.globalAlpha = 1; bx.globalCompositeOperation = 'source-over';
+    bx.fillStyle = '#14040d'; bx.fillRect(0, 0, w, w);
+    const blobs = [[.5, .5, .5, '#8E1048', 1], [.3, .3, .3, '#E01A6C', 1], [.72, .68, .3, '#F0156F', 1], [.68, .3, .28, '#6C3CE0', .95], [.3, .7, .28, '#2D7BFF', .95],
+      [.5, .24, .16, '#FFB547', .85], [.5, .8, .18, '#19C8C0', .85], [.2, .5, .16, '#FF6FB5', .9], [.84, .5, .16, '#7C5CFF', .8]];
+    bx.globalCompositeOperation = 'source-over';
+    blobs.forEach(b => { const g = bx.createRadialGradient(b[0] * w, b[1] * w, 0, b[0] * w, b[1] * w, b[2] * w); g.addColorStop(0, b[3]); g.addColorStop(1, 'rgba(0,0,0,0)'); bx.globalAlpha = b[4]; bx.fillStyle = g; bx.fillRect(0, 0, w, w); });
+    bx.globalCompositeOperation = 'source-over';
+    bx.save(); bx.translate(w / 2, w / 2); bx.rotate(-.42);
+    bx.globalAlpha = .16; bx.strokeStyle = '#fff'; bx.lineWidth = Math.max(1, w / 420);
+    for (let i = -14; i <= 14; i++) { bx.beginPath(); bx.moveTo(-w, i * w / 14); bx.lineTo(w, i * w / 14); bx.stroke(); bx.beginPath(); bx.moveTo(i * w / 14, -w); bx.lineTo(i * w / 14, w); bx.stroke(); }
+    bx.font = '800 ' + Math.round(w * .2) + 'px Inter, system-ui, sans-serif'; bx.textAlign = 'center'; bx.textBaseline = 'middle';
+    const tg = bx.createLinearGradient(-w / 2, 0, w / 2, 0); tg.addColorStop(0, '#ffd1e6'); tg.addColorStop(.5, '#ffffff'); tg.addColorStop(1, '#bfe3ff');
+    for (let r = -2; r <= 2; r++) { bx.globalAlpha = r === 0 ? .85 : .4; bx.fillStyle = tg; bx.fillText('SUBZERO', (r % 2) * w * .12, r * w * .2); }
     bx.restore();
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tBack);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bc);
-  }
-  function colours() {
+  }  function colours() {
     gl.uniform3fv(U.uBg, rgb(css('--ds-colour-surfacePrimary')));
     gl.uniform3fv(U.uTint, rgb(css('--ds-colour-actionSecondary')));
     gl.uniform3fv(U.uRim, rgb(css('--ds-colour-typoTertiary')));
@@ -152,11 +164,15 @@ void main(){
     return true;
   }
 
+  let tx = 0, ty = 0, px = 0, py = 0;
+  addEventListener('pointermove', e => { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   let on = 0, introAt = 0, t0 = performance.now(), done = false;
   function render(now) {
     const t = (now - t0) / 1000, side = cv.width;
     /* the backdrop drifts slowly, so the glass shimmers; the mark itself stays face-on */
-    gl.uniform2f(U.uOff, Math.sin(t * .5) * side * .05, Math.cos(t * .37) * side * .04);
+    tx += (px - tx) * .06; ty += (py - ty) * .06;
+    gl.uniform2f(U.uOff, Math.sin(t * .5) * side * .08 - tx * side * .03, Math.cos(t * .37) * side * .07 - ty * side * .03);
+    gl.uniform2f(U.uTilt, tx, ty); gl.uniform1f(U.uTime, t);
     gl.uniform1f(U.uOn, on);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
