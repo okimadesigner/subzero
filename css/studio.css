@@ -7,10 +7,5 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 24px)}body{ba
 @media(max-width:900px){.section-grid{grid-template-columns:1fr;gap:24px}.foundation-grid{grid-template-columns:1fr;margin-top:42px}.foundation-grid article{min-height:180px}.component-showcase{grid-template-columns:1fr;gap:35px}.showcase-ui{justify-self:start}.workflow{flex-wrap:wrap}.workflow>i{display:none}.after{padding:76px 24px}}
 @media(max-width:600px){.m .copy{text-align:left}.m .copy .sub{max-width:420px}.m .dev-wrap{margin-top:18px}.m .cards-flow{display:none}.cue{bottom:12px}.workflow{display:grid;grid-template-columns:1fr 1fr}.governance-list div{grid-template-columns:1fr 20px;gap:7px}.governance-list div span:nth-child(2){grid-column:1}.governance-list div span:last-child{grid-column:2;grid-row:1/3}.site-footer{flex-wrap:wrap}.site-footer>span:nth-of-type(2){display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.foundation-grid article{transition:none}}
-
-
-/* Site-wide 8px grid (same lines as the hero stage grid); sits above content but below nav, toasts and modals. */
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(to right,color-mix(in srgb,var(--ds-colour-typoPrimary) 4.5%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--ds-colour-typoPrimary) 4.5%,transparent) 1px,transparent 1px);background-size:8px 8px}
-html[data-highcontrast] body::after{display:none}
 html{background:var(--ds-colour-surfacePrimary)}
 html body{background:transparent!important}
