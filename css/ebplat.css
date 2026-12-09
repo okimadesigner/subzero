@@ -1,0 +1,15 @@
+/* Hero 7, third act: "One system. Three stacks." Reuses the Hero 2 platform band (css/hero2.css); only what differs is here.
+   The phone from the landing section travels down into the Android slot (js/ebplat.js). */
+.ebp{background:transparent}
+.ebp .h2-platforms{z-index:1}
+.ebp .h2-plat-slot{--dsc:var(--h2-ps)}
+.ebp .h2-plat-slot .dev-wrap{position:relative}
+/* the phone is kept out of the band when it cannot travel (narrow, short, or reduced motion) */
+.ebp.ebp-nophone .h2-plat-col--android{display:none}
+.ebp.ebp-nophone .h2-plat-stage{grid-template-columns:minmax(0,520px) auto}
+@media (max-width:1099px){
+  .ebp .h2-plat-col--android{display:none}
+  .ebp .h2-plat-stage{grid-template-columns:minmax(0,540px);justify-content:center;gap:36px}
+  .ebp .h2-plat-col--web{grid-column:auto;order:1;max-width:none}
+  .ebp .h2-plat-col--ios{order:2}
+}

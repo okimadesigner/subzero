@@ -79,7 +79,8 @@ if(__SZ_H4){
   var n=+m[1],c={6:['ebhero6','','loader'],7:['ebhero-glass','lens7','loader'],8:['ebhero8','lens8','loader'],9:['ebhero-glass','lens9','loader-brush'],10:['ebhero-glass','lens10','loader-brush']}[n];
   window.__SZ_EB={n:n,hero:c[0],lens:c[1],loader:c[2]};
   document.documentElement.classList.add('eb','h'+n);
-  document.write('<link rel="stylesheet" href="css/loader.css?v=20261209b"><link rel="stylesheet" href="css/ai-scroll.css?v=20261209a"><link rel="stylesheet" href="css/'+c[0]+'.css?v=20261209f">');
+  if(n===7)document.write('<link rel="stylesheet" href="css/hero2.css?v=20261209f"><link rel="stylesheet" href="css/ebplat.css?v=20261209a">');
+  document.write('<link rel="stylesheet" href="css/loader.css?v=20261209b"><link rel="stylesheet" href="css/ai-scroll.css?v=20261209a"><link rel="stylesheet" href="css/'+c[0]+'.css?v=20261209g">');
 })();
 </script>
 </head>
@@ -463,12 +464,62 @@ if(__SZ_H4){
       </div>
     </section>
   </template>
+  <template id="ebpTpl">
+    <!-- Hero 7 third act: the phone from the landing section docks beside the web and iOS builds of the same screen (js/ebplat.js, css/ebplat.css, styles from css/hero2.css) -->
+    <div class="hero2 ebp" id="ebp">
+      <div class="h2-platforms" id="ebpBand" aria-labelledby="ebpTitle">
+        <div class="h2-plat-sticky" id="ebpSticky">
+          <div class="h2-plat-in">
+            <header class="h2-plat-head" id="ebpHead">
+              <h2 id="ebpTitle">One system. <em>Three stacks.</em></h2>
+              <p>The same Axis Bank experience shipped natively from shared tokens across Android, Web and iOS.</p>
+              <div class="h2-theme-switch h2-plat-switch" id="ebpSwitch" role="group" aria-label="Switch theme across all three platforms"></div>
+            </header>
+            <div class="h2-plat-stage">
+              <div class="h2-plat-col h2-plat-col--android">
+                <div class="h2-plat-slot" id="ebpSlot" aria-hidden="true"></div>
+                <div class="h2-plat-meta"><b>Android</b><span>Jetpack Compose</span></div>
+              </div>
+              <div class="h2-plat-col h2-plat-col--web" id="ebpWeb">
+                <div class="h2-browser" id="ebpBrowser" data-light role="img" aria-label="Axis Bank All Invoices web application built with Subzero React">
+                  <div class="h2-browser__bar">
+                    <span class="h2-browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="h2-browser__url">invoicing.axisbank.com/invoices</span>
+                  </div>
+                  <div class="h2-browser__body" id="ebpWebApp"></div>
+                </div>
+                <div class="h2-plat-meta"><b>Web</b><span>React</span></div>
+              </div>
+              <div class="h2-plat-col h2-plat-col--ios" id="ebpIos">
+                <div class="h2-ios-wrap" id="ebpIosWrap" data-light role="img" aria-label="Axis Bank All Invoices iOS app built with Subzero SwiftUI and UIKit">
+                  <div class="h2-ios-dev">
+                    <div class="h2-ios-bezel">
+                      <i class="h2-ios-key h2-ios-key--mute"></i><i class="h2-ios-key h2-ios-key--v1"></i><i class="h2-ios-key h2-ios-key--v2"></i><i class="h2-ios-key h2-ios-key--pwr"></i>
+                    </div>
+                    <div class="h2-ios-screen" id="ebpIosScreen">
+                      <div class="app h2-ios-app" id="ebpIosApp" aria-hidden="true"></div>
+                      <div class="h2-ios-sys" aria-hidden="true">
+                        <span class="h2-ios-time">9:41</span><i class="h2-ios-island"></i><span class="h2-ios-icons" id="ebpIosIcons"></span><i class="h2-ios-home"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="h2-plat-meta"><b>iOS</b><span>SwiftUI · UIKit</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
   <script>/* Hero 6 to 10: swap Hero 1's hero, themes band and card flow for the skyline/glass hero and its "Built once" landing section (css/ebhero*.css, js/ebhero*.js). */
   if(window.__SZ_EB){(function(){
     var h=document.getElementById('hero'),d=document.getElementById('dsec'),c=document.getElementById('cardsFlow'),t=document.getElementById('ebTpl');
     if(!h||!t)return;
     var f=t.content;
     if(!__SZ_EB.lens){var l=f.getElementById('ebhLens');if(l)l.remove()}
+    var p=document.getElementById('ebpTpl');
+    if(__SZ_EB.n===7&&p)f.appendChild(p.content);
     h.before(f);
     h.remove();if(d)d.remove();if(c)c.remove();
     document.documentElement.classList.remove('js-pending');
@@ -820,7 +871,7 @@ if(__SZ_H4){
   if(window.__SZ_H4){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero4.js?v=20261208h':s});L.splice(L.indexOf('js/hero4.js?v=20261208h')+1,0,'js/lens4.js?v=20261209a')}
   if(window.__SZ_EB){var E=window.__SZ_EB,O=[];L.forEach(function(s){
     if(s.indexOf('js/hero-fx.js')===0||s.indexOf('js/stage.js')===0)return;
-    if(s.indexOf('js/hero.js')===0){O.push('js/'+E.hero+'.js?v=20261209e');if(E.lens)O.push('js/'+E.lens+'.js?v=20261209g');return}
+    if(s.indexOf('js/hero.js')===0){O.push('js/'+E.hero+'.js?v=20261209e');if(E.lens)O.push('js/'+E.lens+'.js?v=20261209g');if(E.n===7)O.push('js/ebplat.js?v=20261209a');return}
     O.push(s);if(s.indexOf('js/sections.js')===0)O.push('js/ai-scroll.js?v=20261209a');
   });L=O}
   if(window.__SZ_H2){L=L.filter(function(s){return s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero2.js?v=20261209f':s})}

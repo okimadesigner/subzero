@@ -42,6 +42,11 @@
 html.eb[data-dark] .btn.sec{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
 html.eb[data-dark] .btn.sec:hover{background:rgba(255,255,255,.12)}
 [data-highcontrast] .ebh-b,[data-highcontrast] .ebh-back .ebh-b{box-shadow:inset 0 0 0 1.5px var(--ds-colour-strokeDefault)}
+/* dark and high contrast: the skyline recedes so the headline and the front row stay the focus */
+html.eb[data-dark] .ebh-back .ebh-b,html.eb[data-highcontrast] .ebh-back .ebh-b{background:color-mix(in srgb,var(--ds-colour-strokeDefault) 7%,var(--ds-colour-surfacePrimary));box-shadow:none}
+html.eb[data-dark] .ebh-mid .ebh-b,html.eb[data-highcontrast] .ebh-mid .ebh-b{background:color-mix(in srgb,var(--ds-colour-strokeDefault) 4%,var(--ds-colour-surfacePrimary));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ds-colour-strokeDefault) 22%,transparent)}
+html.eb[data-dark] .ebh-back .ebh-b i,html.eb[data-dark] .ebh-mid .ebh-b i,html.eb[data-highcontrast] .ebh-back .ebh-b i,html.eb[data-highcontrast] .ebh-mid .ebh-b i{opacity:.16}
+html.eb[data-dark] .ebh-mid .ebh-b i.p,html.eb[data-highcontrast] .ebh-mid .ebh-b i.p{opacity:.5}
 
 /* ---------- landing section: the phone settles between two columns ---------- */
 .ebd{position:relative;z-index:2;background:var(--ds-colour-surfacePrimary);padding:clamp(96px,14vh,150px) 0 clamp(80px,12vh,130px)}
