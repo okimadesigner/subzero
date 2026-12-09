@@ -110,3 +110,9 @@
 /* glass sphere version: no skyline, no grid, just the headline, the sphere and the phone */
 .ebh.has-lens .ebh-sky{display:none}
 @media (max-width:980px){.ebh.has-lens{padding-bottom:56px}}
+
+/* "One source" badge: neutral pill with a live token dot, readable in every theme */
+.ebd-k{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;border-radius:999px;border:1px solid var(--ds-colour-strokeDefault);background:color-mix(in srgb,var(--ds-colour-typoPrimary) 4%,transparent);font:700 11px/1 var(--ds-typo-fontFamily);letter-spacing:.16em;text-transform:uppercase;color:var(--ds-colour-typoPrimary)}
+.ebd-k::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ds-colour-typoActionPrimary);box-shadow:0 0 0 0 color-mix(in srgb,var(--ds-colour-typoActionPrimary) 55%,transparent);animation:ebdK 2.4s ease-out infinite}
+@keyframes ebdK{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.ebd-k::before{animation:none}}
