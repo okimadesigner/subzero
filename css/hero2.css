@@ -65,6 +65,7 @@
 .h2-spec__cap em{font:400 10.5px/1 'JetBrains Mono',monospace;font-style:normal;color:var(--ds-colour-typoActionPrimary)}
 .h2-spec--chips .h2-spec__cap{padding:0 0 10px;border-bottom:0}
 .h2-spec__mount{position:relative;overflow:hidden;border-bottom-left-radius:inherit;border-bottom-right-radius:inherit}
+.h2-spec--chips .h2-spec__mount{overflow:visible}
 
 /* Minimal corner caliper SVG on Specimen 01 top-left corner */
 .h2-caliper{position:absolute;left:-8px;top:-8px;width:44px;height:44px;pointer-events:none;overflow:visible;z-index:4}
