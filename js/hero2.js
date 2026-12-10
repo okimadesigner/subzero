@@ -279,12 +279,14 @@
   let dockedInPlat = false;
   let car = false;
   let carX = [0, 0, 0];
+  let carFit = [1, 1, 1];
+  let carY = 0;
   const platStage = $('#h2PlatStage');
   const platCols = [platAndroidSlot.parentElement, platWeb, platIos];
 
-  /* Tablet and desktop slide Android -> Web -> iOS through the centre of a pinned band; phones, short landscape and reduced motion keep the stacked layout */
+  /* Phones and tablets slide Android -> Web -> iOS through the centre of a pinned band; phones, short landscape and reduced motion keep the stacked layout */
   function setupCarousel() {
-    car = !RMQ.matches && innerWidth >= 760 && innerHeight >= 600;
+    car = !RMQ.matches && innerWidth < 1100 && innerHeight >= 600;
     platBand.classList.toggle('h2-car', car);
     gsap.set([platStage, ...platCols], { clearProps: 'transform,opacity' });
     if (!car) return;
@@ -293,7 +295,13 @@
       const r = c.getBoundingClientRect();
       return inR.width / 2 - (r.left - inR.left + r.width / 2);
     });
-    gsap.set(platStage, { x: carX[0] });
+    /* Scale each column down when it would overflow the pinned viewport (phones) */
+    const sR = platStage.parentElement.parentElement.getBoundingClientRect();
+    const stR = platStage.getBoundingClientRect();
+    const avail = innerHeight - (stR.top - sR.top) - 20;
+    carFit = platCols.map(c => clamp(avail / Math.max(1, c.offsetHeight), 0.3, 1));
+    carY = Math.min(0, innerHeight - 20 - (stR.bottom - sR.top));
+    gsap.set(platStage, { x: carX[0], y: carY });
   }
 
   function dockPhone(inPlat) {
@@ -394,10 +402,10 @@
       const rHead = easeOut(prog(y, m.y2 - innerHeight * 0.22, at(0.06)));
       const rSw = easeOut(prog(y, at(0.80), at(0.95)));
       const pos = easeInOut(prog(y, at(0.10), at(0.38))) + easeInOut(prog(y, at(0.50), at(0.78)));
-      gsap.set(platStage, { x: pos <= 1 ? lerp(carX[0], carX[1], pos) : lerp(carX[1], carX[2], pos - 1) });
+      gsap.set(platStage, { y: carY, x: pos <= 1 ? lerp(carX[0], carX[1], pos) : lerp(carX[1], carX[2], pos - 1) });
       platCols.forEach((col, i) => {
         const a = clamp(1 - Math.abs(pos - i), 0, 1);
-        gsap.set(col, { opacity: (0.3 + 0.7 * a) * (i ? rHead : 1), scale: 0.88 + 0.12 * a });
+        gsap.set(col, { opacity: (0.3 + 0.7 * a) * (i ? rHead : 1), scale: carFit[i] * (0.88 + 0.12 * a) });
       });
       gsap.set(platHead, { opacity: lerp(0.1, 1, rHead), y: lerp(16, 0, rHead) });
       if (platThemeSwitch) {

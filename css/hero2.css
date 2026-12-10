@@ -260,7 +260,12 @@
 
 /* ---------- Stacks carousel (class set by hero2.js on tablet and desktop): Android -> Web -> iOS slide through the centre while the band is pinned ---------- */
 #h2Platforms.h2-car{min-height:320vh}
-#h2Platforms.h2-car .h2-plat-sticky{position:sticky;top:0;overflow-x:clip}
+#h2Platforms.h2-car .h2-plat-sticky{position:sticky;top:0;overflow-x:clip;height:100vh;min-height:0;box-sizing:border-box;align-items:flex-start}
+@media (max-width:759px){
+  #h2Platforms.h2-car .h2-plat-sticky{padding:calc(var(--nav-h,64px) + 16px) 0 20px}
+  #h2Platforms.h2-car .h2-plat-head{margin-bottom:16px}
+  #h2Platforms.h2-car .h2-plat-head h2{font-size:clamp(24px,7vw,32px)}
+}
 #h2Platforms.h2-car .h2-plat-in{width:100%;margin:0}
 #h2Platforms.h2-car .h2-plat-head{padding:0 24px}
 #h2Platforms.h2-car .h2-plat-stage{display:flex;align-items:flex-end;justify-content:flex-start;gap:clamp(40px,8vw,120px);width:max-content;will-change:transform}
