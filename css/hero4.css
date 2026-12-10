@@ -115,7 +115,8 @@ html.h4-glass .h4-c .h4-act2-in>.logo .mark-stack,html.h4-glass .h4-c .h4-act2-i
 .h4-c .h4-copy .ctas{justify-content:center}
 .h4-c .h4-sub{margin-inline:auto}
 .h4-c .h4-roles{justify-self:stretch;width:100%;max-width:none;text-align:left}
-.h4-c .h4-act2{padding-left:16px;padding-right:16px}
+.h4-c .h4-act2{padding:calc(var(--nav-h,64px) + 44px) 16px 56px}
+.h4-c .h4-act2-in>.logo{margin:20px 0 16px}
 .h4-c .h4-act2-in>.logo .wm{display:none}
 .h4-c.h4-dsec .dsec{min-height:0;padding:40px 20px 56px}
 .h4-c.h4-dsec .dsec-head,.h4-c.h4-dsec .h4-dsec-col--r,.h4-c.h4-dsec .h4-dsec-col--l .h4-blk-k{display:none}
