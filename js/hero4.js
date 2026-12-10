@@ -161,6 +161,7 @@
     if (ctx) ctx.revert();
     dockedDsec = false;
     carry.appendChild(devWrap);
+    carry.prepend(logo);
     gsap.set(carry, { autoAlpha: 1 });
 
     const vw = H.clientWidth, vh = innerHeight;
@@ -178,6 +179,10 @@
       H.style.setProperty('--dsc', dsc.toFixed(4));
       st1 = null; tl = null;
       showStatic();
+      /* the glass mark leads the first screen, above the copy */
+      act2.querySelector('.h4-act2-in').prepend(logo);
+      logo.classList.add('no-wm');
+      gsap.set(logo, { x: 0, y: 0, scale: 1, autoAlpha: 1 });
       H.classList.remove('js-pending', 'hero-static');
       return;
     }

@@ -37,7 +37,7 @@ try{history.scrollRestoration='manual'}catch(e){}
 setTimeout(function(){var r=document.documentElement;if(r.classList.contains('js-pending')){r.classList.remove('js-pending');r.classList.add('hero-static')}},4000);</script>
 <style>html:not(.h2) #hero2{display:none}</style>
 <script>/* Hero 2 flag (?hero=2). Without it nothing below runs and the page is exactly Hero 1. */
-var __SZ_H2=/[?&]hero=2\b/.test(location.search);
+var __SZ_H2=/[?&]hero=2\b/.test(location.search)||(/[?&]hero=3\b/.test(location.search)&&innerWidth<1000&&Math.min(innerWidth,innerHeight)<500);
 if(__SZ_H2){
   document.documentElement.classList.add('h2');
   var __hs=document.createElement('style');__hs.textContent='html.h2 #hero,html.h2 #cardsFlow{display:none}';document.head.appendChild(__hs);
@@ -68,7 +68,7 @@ var __SZ_H4=!__SZ_H2&&!__SZ_H3&&!__SZ_H5&&/[?&]hero=4\b/.test(location.search);
 if(__SZ_H4){
   document.documentElement.classList.add('h4');
   var __h4s=document.createElement('style');__h4s.textContent='html.h4 #hero,html.h4 #cardsFlow{display:none}';document.head.appendChild(__h4s);
-  var __h4l=document.createElement('link');__h4l.rel='stylesheet';__h4l.href='css/hero4.css?v=20261210a';document.head.appendChild(__h4l);
+  var __h4l=document.createElement('link');__h4l.rel='stylesheet';__h4l.href='css/hero4.css?v=20261211a';document.head.appendChild(__h4l);
 }
 </script>
 <script>/* Hero 6 to 10 flag (?hero=6 … ?hero=10, ignored when ?hero=2, 3, 4 or 5 is present). Without it nothing below runs.
@@ -79,7 +79,7 @@ if(__SZ_H4){
   var n=+m[1],c={6:['ebhero6','','loader'],7:['ebhero-glass','lens7','loader'],8:['ebhero8','lens8','loader'],9:['ebhero-glass','lens9','loader-brush'],10:['ebhero-glass','lens10','loader-brush']}[n];
   window.__SZ_EB={n:n,hero:c[0],lens:c[1],loader:c[2]};
   document.documentElement.classList.add('eb','h'+n);
-  if(n===7)document.write('<link rel="stylesheet" href="css/hero2.css?v=20261210d"><link rel="stylesheet" href="css/ebplat.css?v=20261209a">');
+  if(n===7)document.write('<link rel="stylesheet" href="css/hero2.css?v=20261210d"><link rel="stylesheet" href="css/ebplat.css?v=20261211a">');
   document.write('<link rel="stylesheet" href="css/loader.css?v=20261209b"><link rel="stylesheet" href="css/ai-scroll.css?v=20261209a"><link rel="stylesheet" href="css/'+c[0]+'.css?v=20261210a">');
 })();
 </script>
@@ -478,9 +478,14 @@ if(__SZ_H4){
             <header class="h2-plat-head" id="ebpHead">
               <h2 id="ebpTitle">One system. <em>Three stacks.</em></h2>
               <p>The same Axis Bank experience shipped natively from shared tokens across Android, Web and iOS.</p>
+              <div class="h2-stack-chips" id="ebpChips" aria-label="Stacks">
+                <span class="h2-stack-chip" data-on="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 19.8 7v6.2L12 17.7 4.2 13.2V7z" fill="#4285F4"/><path d="M12 6.4 16.4 9v4.7L12 16.3l-4.4-2.6V9z" fill="#fff" opacity=".9"/><circle cx="12" cy="11.4" r="2.2" fill="#3DDC84"/><path d="M12 21.5 7 18.6v-2.2l5 2.9 5-2.9v2.2z" fill="#3DDC84"/></svg>Jetpack Compose</span>
+                <span class="h2-stack-chip"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#149ECA" stroke-width="1.3"><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.8" fill="#149ECA" stroke="none"/></svg>React</span>
+                <span class="h2-stack-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#F05138"/><path d="M17.6 14.2c.9-3.6-1.7-7-5.6-8.7 1.7 1.8 2.6 3.9 2.2 5.4-1.9-1.3-4.6-3.2-6.6-4.6 1.4 2 3.2 4.4 5 6-2-.9-4.6-2.9-5.7-4 1.3 2.4 3.6 5.1 6.3 6.2 1.4.6 3.1.7 4.4-.2.5-.4 1-.9 1.1-1.5-.8.4-1.9.2-2.8-.2z" fill="#fff"/></svg>SwiftUI · UIKit</span>
+              </div>
               <div class="h2-theme-switch h2-plat-switch" id="ebpSwitch" role="group" aria-label="Switch theme across all three platforms"></div>
             </header>
-            <div class="h2-plat-stage">
+            <div class="h2-plat-stage" id="ebpStage">
               <div class="h2-plat-col h2-plat-col--android">
                 <div class="h2-plat-slot" id="ebpSlot" aria-hidden="true"></div>
                 <div class="h2-plat-meta"><b>Android</b><span>Jetpack Compose</span></div>
@@ -873,13 +878,13 @@ if(__SZ_H4){
   if(window.__SZ_H2||/[?&]fx=off\b/.test(location.search)){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0})}
   if(window.__SZ_H3){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero3.js?v=20261208d':s})}
   if(window.__SZ_H5){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero5.js?v=20261208d':s})}
-  if(window.__SZ_H4){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero4.js?v=20261208h':s});L.splice(L.indexOf('js/hero4.js?v=20261208h')+1,0,'js/lens4.js?v=20261209f')}
+  if(window.__SZ_H4){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero4.js?v=20261211a':s});L.splice(L.indexOf('js/hero4.js?v=20261211a')+1,0,'js/lens4.js?v=20261209f')}
   if(window.__SZ_EB){var E=window.__SZ_EB,O=[];L.forEach(function(s){
     if(s.indexOf('js/hero-fx.js')===0||s.indexOf('js/stage.js')===0)return;
-    if(s.indexOf('js/hero.js')===0){O.push('js/'+E.hero+'.js?v=20261209r');if(E.lens)O.push('js/'+E.lens+'.js?v=20261209j');if(E.n===7)O.push('js/ebplat.js?v=20261209a');return}
+    if(s.indexOf('js/hero.js')===0){O.push('js/'+E.hero+'.js?v=20261209r');if(E.lens)O.push('js/'+E.lens+'.js?v=20261209j');if(E.n===7)O.push('js/ebplat.js?v=20261211a');return}
     O.push(s);if(s.indexOf('js/sections.js')===0)O.push('js/ai-scroll.js?v=20261209a');
   });L=O}
-  if(window.__SZ_H2){L=L.filter(function(s){return s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero2.js?v=20261210d':s})}
+  if(window.__SZ_H2){L=L.filter(function(s){return s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero2.js?v=20261211a':s})}
   L.push('js/heroswitch.js?v=20261209a');
   L.forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.body.appendChild(e)});
 })();

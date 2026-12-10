@@ -62,12 +62,40 @@
   const easeIO = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, easeO = t => 1 - Math.pow(1 - t, 3), lerp = (a, b, t) => a + (b - a) * t;
   const docPos = el => { let x = 0, y = 0; while (el) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return { x, y }; };
   let M = null, docked = false;
+  const stage = $('#ebpStage'), chips = $$('#ebpChips .h2-stack-chip');
+  const cols = [slot.parentElement, web, ios];
+  let carX = [0, 0, 0], carFit = [1, 1, 1], carY = 0;
   const dock = on => {
     if (docked === on) return; docked = on;
     if (on) { slot.appendChild(devWrap); gsap.set(devWrap, { clearProps: 'transform' }); } else dev.appendChild(devWrap);
   };
 
+  /* Phones: Android -> Web -> iOS slide through the centre of the pinned band, as in Hero 2 */
+  function measureCarousel() {
+    document.documentElement.classList.add('ebp-mob');
+    band.classList.add('h2-car');
+    dock(true);
+    gsap.set([stage, ...cols], { clearProps: 'transform,opacity' });
+    const inR = stage.parentElement.getBoundingClientRect();
+    carX = cols.map(c => { const r = c.getBoundingClientRect(); return inR.width / 2 - (r.left - inR.left + r.width / 2); });
+    const sR = sticky.getBoundingClientRect(), stR = stage.getBoundingClientRect();
+    const avail = innerHeight - (stR.top - sR.top) - 20, tallest = Math.max(...cols.map(c => c.offsetHeight));
+    carFit = cols.map((c, i) => clamp(Math.min(avail, tallest) / Math.max(1, c.offsetHeight) * (i === 1 ? 1 : .84), .3, i === 1 ? 1 : 1.3));
+    carY = Math.min(0, innerHeight - 20 - (stR.bottom - sR.top));
+    gsap.set(stage, { x: carX[0], y: carY });
+    return { mob: true, y2: docPos(band).y, room: Math.max(0, band.offsetHeight - innerHeight) };
+  }
+
   function measure() {
+    const mob = !RMQ.matches && innerWidth < 760 && innerHeight >= 600;
+    if (!mob) {
+      document.documentElement.classList.remove('ebp-mob');
+      band.classList.remove('h2-car');
+      gsap.set([stage, ...cols, head], { clearProps: 'transform,opacity' });
+    } else {
+      dock(false);
+      return measureCarousel();
+    }
     dock(false);
     gsap.set(devWrap, { clearProps: 'transform' });
     dev.style.width = dev.style.height = '';
@@ -88,6 +116,19 @@
 
   function apply(y) {
     if (!M) return;
+    if (M.mob) {
+      const { y2, room } = M, at = f => y2 + room * f;
+      const rHead = easeO(prog(y, y2 - innerHeight * .22, at(.06)));
+      const pos = easeIO(prog(y, at(.10), at(.38))) + easeIO(prog(y, at(.50), at(.78)));
+      gsap.set(stage, { y: carY, x: pos <= 1 ? lerp(carX[0], carX[1], pos) : lerp(carX[1], carX[2], pos - 1) });
+      cols.forEach((col, i) => {
+        const a = clamp(1 - Math.abs(pos - i), 0, 1);
+        gsap.set(col, { opacity: (.3 + .7 * a) * (i ? rHead : 1), scale: carFit[i] * (.88 + .12 * a) });
+      });
+      gsap.set(head, { opacity: lerp(.1, 1, rHead), y: lerp(16, 0, rHead) });
+      chips.forEach((c, i) => c.setAttribute('data-on', Math.round(pos) === i ? '1' : '0'));
+      return;
+    }
     if (M.canTravel) {
       if (y >= M.y2) dock(true);
       else {

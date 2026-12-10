@@ -13,3 +13,18 @@
   .ebp .h2-plat-col--web{grid-column:auto;order:1;max-width:none}
   .ebp .h2-plat-col--ios{order:2}
 }
+
+/* Phones: same pinned Android -> Web -> iOS carousel as Hero 2 (js/ebplat.js sets .h2-car); the landing phone docks in the Android slot */
+#ebpBand.h2-car{min-height:320vh}
+#ebpBand.h2-car .h2-plat-sticky{position:sticky;top:0;overflow-x:clip;height:100vh;min-height:0;box-sizing:border-box;align-items:flex-start;padding:calc(var(--nav-h,64px) + 16px) 0 20px}
+#ebpBand.h2-car .h2-plat-head{margin-bottom:16px;padding:0 24px}
+#ebpBand.h2-car .h2-plat-head h2{font-size:clamp(24px,7vw,32px)}
+#ebpBand.h2-car .h2-plat-in{width:100%;margin:0}
+#ebpBand.h2-car .h2-plat-switch{display:none}
+#ebpBand.h2-car .h2-stack-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+#ebpBand.h2-car .h2-plat-stage{display:flex;align-items:flex-end;justify-content:flex-start;gap:clamp(40px,8vw,120px);width:max-content;will-change:transform}
+.ebp #ebpBand.h2-car .h2-plat-col--android{display:flex}
+#ebpBand.h2-car .h2-plat-col{flex:none;order:0;transform-origin:50% 100%;will-change:transform,opacity}
+#ebpBand.h2-car .h2-plat-col--web{grid-column:auto;width:min(520px,calc(100vw - 72px));max-width:none;justify-self:auto}
+/* the landing section loses its phone on phones; the carousel owns it */
+html.ebp-mob .ebd-phone{display:none}
