@@ -114,8 +114,8 @@ html:not([data-highcontrast]) .h4-dsec .dsec-slot .bezel{box-shadow:0 18px 24px 
 .h4-c .h4-roles{justify-self:center;max-width:540px;text-align:left}
 .h4-c.h4-dsec .dsec{min-height:0;padding:48px 20px 72px}
 .h4-c.h4-dsec .dsec-in{grid-template-columns:1fr;row-gap:28px;justify-items:center}
-.h4-c.h4-dsec .dsec-slot{grid-column:1}
-.h4-c .h4-dsec-col{grid-column:1;padding:0;max-width:520px;width:100%;text-align:center;align-items:center}
+.h4-c.h4-dsec .dsec-slot{grid-column:1;grid-row:auto}
+.h4-c .h4-dsec-col{grid-column:1;grid-row:auto;padding:0;max-width:520px;width:100%;text-align:center;align-items:center;justify-self:center}
 .h4-c .h4-dsec-col::before,.h4-c .h4-dsec-col::after{display:none}
 .h4-c .h4-dsec .dsec-head{text-align:center}
 .h4-c .h4-blk{align-items:center}

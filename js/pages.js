@@ -538,7 +538,8 @@
       };
       changed ? setTimeout(goEl, 30) : goEl();
     } else if (changed) {
-      scrollTo(0, 0);
+      /* the page sets scroll-behavior:smooth; a smooth scroll to 0 is cancelled by the ScrollTrigger refresh that follows a page swap */
+      scrollTo({ top: 0, behavior: 'instant' });
       if (p === 'home' && homeSeen) requestAnimationFrame(() => { if (SZ.hero && SZ.hero.settle) SZ.hero.settle(); });
     }
     if (p === 'home') homeSeen = true;

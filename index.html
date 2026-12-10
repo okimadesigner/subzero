@@ -50,7 +50,7 @@ var __SZ_H3=!__SZ_H2&&/[?&]hero=3\b/.test(location.search);
 if(__SZ_H3){
   document.documentElement.classList.add('h3');
   var __h3s=document.createElement('style');__h3s.textContent='html.h3 #hero,html.h3 #cardsFlow{display:none}';document.head.appendChild(__h3s);
-  var __h3l=document.createElement('link');__h3l.rel='stylesheet';__h3l.href='css/hero3.css?v=20261208d';document.head.appendChild(__h3l);
+  var __h3l=document.createElement('link');__h3l.rel='stylesheet';__h3l.href='css/hero3.css?v=20261210a';document.head.appendChild(__h3l);
 }
 </script>
 <style>html:not(.h5) #hero5{display:none}html.js-pending.h5 .h5-stage{visibility:hidden}</style>
@@ -68,7 +68,7 @@ var __SZ_H4=!__SZ_H2&&!__SZ_H3&&!__SZ_H5&&/[?&]hero=4\b/.test(location.search);
 if(__SZ_H4){
   document.documentElement.classList.add('h4');
   var __h4s=document.createElement('style');__h4s.textContent='html.h4 #hero,html.h4 #cardsFlow{display:none}';document.head.appendChild(__h4s);
-  var __h4l=document.createElement('link');__h4l.rel='stylesheet';__h4l.href='css/hero4.css?v=20261209a';document.head.appendChild(__h4l);
+  var __h4l=document.createElement('link');__h4l.rel='stylesheet';__h4l.href='css/hero4.css?v=20261210a';document.head.appendChild(__h4l);
 }
 </script>
 <script>/* Hero 6 to 10 flag (?hero=6 … ?hero=10, ignored when ?hero=2, 3, 4 or 5 is present). Without it nothing below runs.
@@ -864,7 +864,7 @@ if(__SZ_H4){
 
 <script>/* ordered loader: async=false keeps execution in this exact order. Hero 2 swaps hero.js for hero2.js and skips stage.js (the Hero 1 capture helper). */
 (function(){
-  var L=['js/vendor/gsap.min.js','js/vendor/ScrollTrigger.min.js','js/icons.js?v=20261128z','js/data.js?v=20261201a','js/screen.js?v=20261128z','js/nav.js?v=20261128z','js/fragments.js?v=20261128z','js/hero-fx.js?v=20261130t','js/hero.js?v=20261130t','js/sections.js?v=20261209a','js/content.js?v=20261130b','js/start.js?v=20261130d','js/releases.js?v=20261201a','js/pages.js?v=20261201a','js/dots.js?v=20261130b','js/stage.js?v=20261130t'];
+  var L=['js/vendor/gsap.min.js','js/vendor/ScrollTrigger.min.js','js/icons.js?v=20261128z','js/data.js?v=20261201a','js/screen.js?v=20261128z','js/nav.js?v=20261128z','js/fragments.js?v=20261128z','js/hero-fx.js?v=20261130t','js/hero.js?v=20261130t','js/sections.js?v=20261209a','js/content.js?v=20261130b','js/start.js?v=20261130d','js/releases.js?v=20261201a','js/pages.js?v=20261210a','js/dots.js?v=20261130b','js/stage.js?v=20261130t'];
   if(window.__SZ_H2||/[?&]fx=off\b/.test(location.search)){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0})}
   if(window.__SZ_H3){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero3.js?v=20261208d':s})}
   if(window.__SZ_H5){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero5.js?v=20261208d':s})}
