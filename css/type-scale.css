@@ -1,0 +1,22 @@
+/* One scale for every section title and sub-heading across all hero concepts (hero H1s keep their own display sizes). */
+:root{
+  --sz-h2:clamp(36px,calc(3.2vw + 14px),52px);
+  --sz-sub:clamp(15px,calc(.35vw + 12px),17px);
+}
+.dsec-head h2,
+#h2ThemesTitle,
+#h2PlatTitle,
+#ebpTitle,
+.ebd-h{
+  font-size:var(--sz-h2)!important;
+  line-height:1.06!important;
+  letter-spacing:-.035em!important;
+  font-weight:900!important;
+  text-wrap:balance;
+}
+.dsec-head p,
+.h2-themes-sub,
+.h2-plat-head p{
+  font-size:var(--sz-sub)!important;
+  line-height:1.5!important;
+}

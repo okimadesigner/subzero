@@ -36,6 +36,7 @@ try{history.scrollRestoration='manual'}catch(e){}
 /* failsafe: if the hero script has not revealed the stage in 4s, show the static hero instead of an empty stage */
 setTimeout(function(){var r=document.documentElement;if(r.classList.contains('js-pending')){r.classList.remove('js-pending');r.classList.add('hero-static')}},4000);</script>
 <style>html:not(.h2) #hero2{display:none}</style>
+<link rel="stylesheet" href="css/type-scale.css?v=20261211a">
 <script>/* Hero 2 flag (?hero=2). Without it nothing below runs and the page is exactly Hero 1. */
 var __SZ_H2=/[?&]hero=2\b/.test(location.search)||(/[?&]hero=3\b/.test(location.search)&&innerWidth<1000&&Math.min(innerWidth,innerHeight)<500);
 if(__SZ_H2){
