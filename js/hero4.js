@@ -179,8 +179,8 @@
       H.style.setProperty('--dsc', dsc.toFixed(4));
       st1 = null; tl = null;
       showStatic();
-      /* the glass mark leads the first screen, above the copy */
-      act2.querySelector('.h4-act2-in').prepend(logo);
+      /* the glass mark follows the copy and buttons on the first screen */
+      $('#h4Copy').after(logo);
       logo.classList.add('no-wm');
       gsap.set(logo, { x: 0, y: 0, scale: 1, autoAlpha: 1 });
       H.classList.remove('js-pending', 'hero-static');

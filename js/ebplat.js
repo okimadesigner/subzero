@@ -6,7 +6,17 @@
   const $ = s => document.querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const RMQ = matchMedia('(prefers-reduced-motion: reduce)');
   const root = $('#ebp'), band = $('#ebpBand'), sticky = $('#ebpSticky'), slot = $('#ebpSlot');
-  const dev = $('#ebdDev'), devWrap = $('#devWrap'), screenEl = $('#screen'), ebdThemeEl = $('#heroTheme');
+  let dev = $('#ebdDev'), devWrap = $('#devWrap'), screenEl = $('#screen');
+  const ebdThemeEl = $('#heroTheme');
+  /* Hero 4 has no landing phone to dock, so the Android build is rendered fresh in the slot */
+  const H4 = !dev && !!$('#hero4') && !!slot;
+  if (H4) {
+    devWrap = document.createElement('div'); devWrap.className = 'dev-wrap'; devWrap.setAttribute('role', 'img'); devWrap.setAttribute('aria-label', 'Axis Bank Invoicing app, All Invoices screen, Android build');
+    devWrap.innerHTML = '<div class="device"><div class="bezel"><i class="key key--pwr"></i><i class="key key--vol"></i></div><div class="screen"><div class="app" aria-hidden="true"></div><div class="sys" aria-hidden="true"></div></div></div>';
+    screenEl = devWrap.querySelector('.screen');
+    SZ.renderScreen(devWrap.querySelector('.app')); SZ.renderSystem(devWrap.querySelector('.sys'));
+    slot.appendChild(devWrap); dev = slot;
+  }
   if (!root || !band || !dev || !devWrap || !screenEl) return;
   const head = $('#ebpHead'), web = $('#ebpWeb'), ios = $('#ebpIos'), sw = $('#ebpSwitch');
   const browser = $('#ebpBrowser'), iosWrap = $('#ebpIosWrap'), iosScreen = $('#ebpIosScreen');
@@ -87,7 +97,8 @@
   }
 
   function measure() {
-    const mob = !RMQ.matches && innerWidth < 760 && innerHeight >= 600;
+    const mob = !RMQ.matches && innerWidth < (H4 ? 900 : 760) && innerHeight >= 600;
+    if (H4) root.style.display = !mob && innerWidth >= 900 ? 'none' : '';
     if (!mob) {
       document.documentElement.classList.remove('ebp-mob');
       band.classList.remove('h2-car');
