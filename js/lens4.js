@@ -5,12 +5,13 @@
 (function () {
   const logo = document.getElementById('h4Logo');
   const wrap = logo && logo.querySelector('.mark-wrap');
-  if (!wrap || !window.SZ || !SZ.MARK) return;
+  const ready = () => document.documentElement.classList.remove('h4-gp');
+  if (!wrap || !window.SZ || !SZ.MARK) { ready(); return; }
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const cv = document.createElement('canvas');
   const gl = cv.getContext('webgl', { premultipliedAlpha: true, antialias: false, alpha: true });
-  if (!gl) return;
+  if (!gl) { ready(); return; }
   cv.className = 'mk-glass';
   cv.setAttribute('aria-hidden', 'true');
 
@@ -186,6 +187,7 @@ void main(){
   }
   wrap.appendChild(cv);
   document.documentElement.classList.add('h4-glass');
+  ready();
   const go = () => {
     if (!size()) { requestAnimationFrame(go); return; }
     if (RM) { on = 1; render(performance.now()); return; }

@@ -62,11 +62,12 @@ if(__SZ_H5){
   var __h5l=document.createElement('link');__h5l.rel='stylesheet';__h5l.href='css/hero5.css?v=20261208d';document.head.appendChild(__h5l);
 }
 </script>
-<style>html:not(.h4) #hero4{display:none}html.js-pending.h4 .h4-stage{visibility:hidden}</style>
+<style>html:not(.h4) #hero4{display:none}html.js-pending.h4 .h4-stage{visibility:hidden}html.h4-gp #h4Logo .mark-wrap>*:not(.mk-glass){visibility:hidden}</style>
 <script>/* Hero 4 flag (?hero=4, ignored when ?hero=2, 3 or 5 is present). Without it nothing below runs. */
 var __SZ_H4=!__SZ_H2&&!__SZ_H3&&!__SZ_H5&&/[?&]hero=4\b/.test(location.search);
 if(__SZ_H4){
-  document.documentElement.classList.add('h4');
+  document.documentElement.classList.add('h4','h4-gp');
+  setTimeout(function(){document.documentElement.classList.remove('h4-gp')},5000);
   var __h4s=document.createElement('style');__h4s.textContent='html.h4 #hero,html.h4 #cardsFlow{display:none}';document.head.appendChild(__h4s);
   var __h4l=document.createElement('link');__h4l.rel='stylesheet';__h4l.href='css/hero4.css?v=20261211i';document.head.appendChild(__h4l);
   ['hero2.css?v=20261211c','ebplat.css?v=20261211d'].forEach(function(f){var l=document.createElement('link');l.rel='stylesheet';l.href='css/'+f;document.head.appendChild(l)});
@@ -882,7 +883,7 @@ if(__SZ_H4){
   if(window.__SZ_H2||/[?&]fx=off\b/.test(location.search)){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0})}
   if(window.__SZ_H3){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero3.js?v=20261208d':s})}
   if(window.__SZ_H5){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero5.js?v=20261208d':s})}
-  if(window.__SZ_H4){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero4.js?v=20261211b':s});L.splice(L.indexOf('js/hero4.js?v=20261211b')+1,0,'js/lens4.js?v=20261209f','js/ebplat.js?v=20261211e')}
+  if(window.__SZ_H4){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero4.js?v=20261211b':s});L.splice(L.indexOf('js/hero4.js?v=20261211b')+1,0,'js/lens4.js?v=20261211a','js/ebplat.js?v=20261211e')}
   if(window.__SZ_EB){var E=window.__SZ_EB,O=[];L.forEach(function(s){
     if(s.indexOf('js/hero-fx.js')===0||s.indexOf('js/stage.js')===0)return;
     if(s.indexOf('js/hero.js')===0){O.push('js/'+E.hero+'.js?v=20261209r');if(E.lens)O.push('js/'+E.lens+'.js?v=20261209j');if(E.n===7)O.push('js/ebplat.js?v=20261211e');return}
