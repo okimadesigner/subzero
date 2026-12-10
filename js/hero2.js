@@ -277,6 +277,24 @@
   let st = null;
   let metrics = null;
   let dockedInPlat = false;
+  let car = false;
+  let carX = [0, 0, 0];
+  const platStage = $('#h2PlatStage');
+  const platCols = [platAndroidSlot.parentElement, platWeb, platIos];
+
+  /* Tablet and desktop slide Android -> Web -> iOS through the centre of a pinned band; phones, short landscape and reduced motion keep the stacked layout */
+  function setupCarousel() {
+    car = !RMQ.matches && innerWidth >= 760 && innerHeight >= 600;
+    platBand.classList.toggle('h2-car', car);
+    gsap.set([platStage, ...platCols], { clearProps: 'transform,opacity' });
+    if (!car) return;
+    const inR = platStage.parentElement.getBoundingClientRect();
+    carX = platCols.map(c => {
+      const r = c.getBoundingClientRect();
+      return inR.width / 2 - (r.left - inR.left + r.width / 2);
+    });
+    gsap.set(platStage, { x: carX[0] });
+  }
 
   function dockPhone(inPlat) {
     if (dockedInPlat === inPlat) return;
@@ -371,7 +389,21 @@
     gsap.set(themesPanel, { opacity: lerp(0.15, 1, thU), y: lerp(18, 0, thU) });
 
     /* Band 3 sequential reveal: header -> Android docked -> Web reveals -> iOS reveals -> Switcher */
-    if (m.stickyRoom > 0) {
+    if (m.stickyRoom > 0 && car) {
+      const at = f => m.y2 + m.stickyRoom * f;
+      const rHead = easeOut(prog(y, m.y2 - innerHeight * 0.22, at(0.06)));
+      const rSw = easeOut(prog(y, at(0.80), at(0.95)));
+      const pos = easeInOut(prog(y, at(0.10), at(0.38))) + easeInOut(prog(y, at(0.50), at(0.78)));
+      gsap.set(platStage, { x: pos <= 1 ? lerp(carX[0], carX[1], pos) : lerp(carX[1], carX[2], pos - 1) });
+      platCols.forEach((col, i) => {
+        const a = clamp(1 - Math.abs(pos - i), 0, 1);
+        gsap.set(col, { opacity: (0.3 + 0.7 * a) * (i ? rHead : 1), scale: 0.88 + 0.12 * a });
+      });
+      gsap.set(platHead, { opacity: lerp(0.1, 1, rHead), y: lerp(16, 0, rHead) });
+      if (platThemeSwitch) {
+        gsap.set(platThemeSwitch, { opacity: rSw, y: lerp(10, 0, rSw), pointerEvents: rSw > 0.4 ? 'auto' : 'none' });
+      }
+    } else if (m.stickyRoom > 0) {
       const rHead = easeOut(prog(y, m.y2 - innerHeight * 0.22, m.y2 + m.stickyRoom * 0.06));
       const rWeb  = easeOut(prog(y, m.y2 + m.stickyRoom * 0.06, m.y2 + m.stickyRoom * 0.40));
       const rIos  = easeOut(prog(y, m.y2 + m.stickyRoom * 0.40, m.y2 + m.stickyRoom * 0.74));
@@ -397,6 +429,7 @@
 
   function build() {
     if (st) { st.kill(); st = null; }
+    setupCarousel();
     metrics = measureMetrics();
     applyScrollState(scrollY);
 

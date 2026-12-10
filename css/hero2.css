@@ -258,6 +258,15 @@
   .hero2 .rem,.hero2 .chip,.hero2 .tag,.hero2 .h2-cta,.hero2 .h2-web-cta,.hero2 .h2-spec--card,.h2-theme-switch .ind{transition:none}
 }
 
+/* ---------- Stacks carousel (class set by hero2.js on tablet and desktop): Android -> Web -> iOS slide through the centre while the band is pinned ---------- */
+#h2Platforms.h2-car{min-height:320vh}
+#h2Platforms.h2-car .h2-plat-sticky{position:sticky;top:0;overflow-x:clip}
+#h2Platforms.h2-car .h2-plat-in{width:100%;margin:0}
+#h2Platforms.h2-car .h2-plat-head{padding:0 24px}
+#h2Platforms.h2-car .h2-plat-stage{display:flex;align-items:flex-end;justify-content:flex-start;gap:clamp(40px,8vw,120px);width:max-content;will-change:transform}
+#h2Platforms.h2-car .h2-plat-col{flex:none;order:0;transform-origin:50% 100%;will-change:transform,opacity}
+#h2Platforms.h2-car .h2-plat-col--web{grid-column:auto;width:min(520px,calc(100vw - 72px));max-width:none;justify-self:auto}
+
 .h2-cur{position:fixed;left:0;top:0;z-index:60;width:18px;height:18px;pointer-events:none;opacity:0;color:var(--ds-colour-actionSecondary)}
 .h2-cur svg{display:block;width:100%;height:100%;fill:currentColor}
 .h2-intro{position:fixed;inset:0;z-index:10000;overflow:hidden}
