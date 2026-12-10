@@ -21,7 +21,7 @@
 #ebpBand.h2-car .h2-plat-head h2{font-size:clamp(24px,7vw,32px)}
 #ebpBand.h2-car .h2-plat-in{width:100%;margin:0}
 #ebpBand.h2-car .h2-plat-switch{display:none}
-#ebpBand.h2-car .h2-stack-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+#ebpBand.h2-car .h2-stack-chips{display:flex;justify-content:center;gap:2px;margin:14px auto 0;padding:3px;width:fit-content;max-width:calc(100% - 24px);border-radius:999px;background:color-mix(in srgb,var(--ds-colour-typoPrimary) 6%,transparent)}
 #ebpBand.h2-car .h2-plat-stage{display:flex;align-items:flex-end;justify-content:flex-start;gap:clamp(40px,8vw,120px);width:max-content;will-change:transform}
 .ebp #ebpBand.h2-car .h2-plat-col--android{display:flex}
 #ebpBand.h2-car .h2-plat-col{flex:none;order:0;transform-origin:50% 100%;will-change:transform,opacity}
