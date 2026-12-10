@@ -41,7 +41,7 @@ var __SZ_H2=/[?&]hero=2\b/.test(location.search)||(/[?&]hero=3\b/.test(location.
 if(__SZ_H2){
   document.documentElement.classList.add('h2');
   var __hs=document.createElement('style');__hs.textContent='html.h2 #hero,html.h2 #cardsFlow{display:none}';document.head.appendChild(__hs);
-  var __hl=document.createElement('link');__hl.rel='stylesheet';__hl.href='css/hero2.css?v=20261211a';document.head.appendChild(__hl);
+  var __hl=document.createElement('link');__hl.rel='stylesheet';__hl.href='css/hero2.css?v=20261211b';document.head.appendChild(__hl);
 }
 </script>
 <style>html:not(.h3) #hero3{display:none}html.js-pending.h3 .h3-stage{visibility:hidden}</style>
@@ -68,8 +68,8 @@ var __SZ_H4=!__SZ_H2&&!__SZ_H3&&!__SZ_H5&&/[?&]hero=4\b/.test(location.search);
 if(__SZ_H4){
   document.documentElement.classList.add('h4');
   var __h4s=document.createElement('style');__h4s.textContent='html.h4 #hero,html.h4 #cardsFlow{display:none}';document.head.appendChild(__h4s);
-  var __h4l=document.createElement('link');__h4l.rel='stylesheet';__h4l.href='css/hero4.css?v=20261211d';document.head.appendChild(__h4l);
-  ['hero2.css?v=20261211a','ebplat.css?v=20261211a'].forEach(function(f){var l=document.createElement('link');l.rel='stylesheet';l.href='css/'+f;document.head.appendChild(l)});
+  var __h4l=document.createElement('link');__h4l.rel='stylesheet';__h4l.href='css/hero4.css?v=20261211e';document.head.appendChild(__h4l);
+  ['hero2.css?v=20261211b','ebplat.css?v=20261211b'].forEach(function(f){var l=document.createElement('link');l.rel='stylesheet';l.href='css/'+f;document.head.appendChild(l)});
 }
 </script>
 <script>/* Hero 6 to 10 flag (?hero=6 … ?hero=10, ignored when ?hero=2, 3, 4 or 5 is present). Without it nothing below runs.
@@ -80,8 +80,8 @@ if(__SZ_H4){
   var n=+m[1],c={6:['ebhero6','','loader'],7:['ebhero-glass','lens7','loader'],8:['ebhero8','lens8','loader'],9:['ebhero-glass','lens9','loader-brush'],10:['ebhero-glass','lens10','loader-brush']}[n];
   window.__SZ_EB={n:n,hero:c[0],lens:c[1],loader:c[2]};
   document.documentElement.classList.add('eb','h'+n);
-  if(n===7)document.write('<link rel="stylesheet" href="css/hero2.css?v=20261211a"><link rel="stylesheet" href="css/ebplat.css?v=20261211a">');
-  document.write('<link rel="stylesheet" href="css/loader.css?v=20261209b"><link rel="stylesheet" href="css/ai-scroll.css?v=20261209a"><link rel="stylesheet" href="css/'+c[0]+'.css?v=20261210a">');
+  if(n===7)document.write('<link rel="stylesheet" href="css/hero2.css?v=20261211b"><link rel="stylesheet" href="css/ebplat.css?v=20261211b">');
+  document.write('<link rel="stylesheet" href="css/loader.css?v=20261209b"><link rel="stylesheet" href="css/ai-scroll.css?v=20261209a"><link rel="stylesheet" href="css/'+c[0]+'.css?v=20261211a">');
 })();
 </script>
 </head>
@@ -882,13 +882,13 @@ if(__SZ_H4){
   if(window.__SZ_H2||/[?&]fx=off\b/.test(location.search)){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0})}
   if(window.__SZ_H3){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero3.js?v=20261208d':s})}
   if(window.__SZ_H5){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero5.js?v=20261208d':s})}
-  if(window.__SZ_H4){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero4.js?v=20261211b':s});L.splice(L.indexOf('js/hero4.js?v=20261211b')+1,0,'js/lens4.js?v=20261209f','js/ebplat.js?v=20261211b')}
+  if(window.__SZ_H4){L=L.filter(function(s){return s.indexOf('js/hero-fx.js')!==0&&s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero4.js?v=20261211b':s});L.splice(L.indexOf('js/hero4.js?v=20261211b')+1,0,'js/lens4.js?v=20261209f','js/ebplat.js?v=20261211d')}
   if(window.__SZ_EB){var E=window.__SZ_EB,O=[];L.forEach(function(s){
     if(s.indexOf('js/hero-fx.js')===0||s.indexOf('js/stage.js')===0)return;
-    if(s.indexOf('js/hero.js')===0){O.push('js/'+E.hero+'.js?v=20261209r');if(E.lens)O.push('js/'+E.lens+'.js?v=20261209j');if(E.n===7)O.push('js/ebplat.js?v=20261211b');return}
+    if(s.indexOf('js/hero.js')===0){O.push('js/'+E.hero+'.js?v=20261209r');if(E.lens)O.push('js/'+E.lens+'.js?v=20261209j');if(E.n===7)O.push('js/ebplat.js?v=20261211d');return}
     O.push(s);if(s.indexOf('js/sections.js')===0)O.push('js/ai-scroll.js?v=20261209a');
   });L=O}
-  if(window.__SZ_H2){L=L.filter(function(s){return s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero2.js?v=20261211a':s})}
+  if(window.__SZ_H2){L=L.filter(function(s){return s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero2.js?v=20261211c':s})}
   L.push('js/heroswitch.js?v=20261209a');
   L.forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.body.appendChild(e)});
 })();

@@ -26,5 +26,6 @@
 .ebp #ebpBand.h2-car .h2-plat-col--android{display:flex}
 #ebpBand.h2-car .h2-plat-col{flex:none;order:0;transform-origin:50% 100%;will-change:transform,opacity}
 #ebpBand.h2-car .h2-plat-col--web{grid-column:auto;width:min(520px,calc(100vw - 72px));max-width:none;justify-self:auto}
+@media (max-width:759px){#ebpBand.h2-car .h2-plat-col--web{width:calc(100vw - 32px)}}
 /* the landing section loses its phone on phones; the carousel owns it */
 html.ebp-mob .ebd-phone{display:none}

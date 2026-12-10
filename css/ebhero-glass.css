@@ -90,7 +90,7 @@
   .ebd-col{max-width:520px;padding:0!important;justify-self:center}
   .ebd-vline{display:none}
 }
-@media (max-width:600px){.ebh-ctas{flex-direction:row;flex-wrap:nowrap;align-items:stretch;width:100%;max-width:360px;gap:8px}.ebh-ctas .btn{flex:1 1 0;min-width:0;justify-content:center;padding-left:10px;padding-right:10px;font-size:13.5px;white-space:nowrap}.ebd-dev{--dsc:.66}.ebh-tag{display:none}.ebd{padding-top:44px;padding-bottom:64px}.ebd-grid{margin-top:28px;gap:28px}}
+@media (max-width:600px){.ebh-ctas{flex-direction:row;flex-wrap:nowrap;align-items:stretch;width:100%;max-width:360px;gap:8px}.ebh-ctas .btn{flex:1 1 0;min-width:0;justify-content:center;padding-left:10px;padding-right:10px;font-size:13.5px;white-space:nowrap}.ebd-dev{--dsc:.66}.ebh-tag{display:none}.ebd{padding-top:44px;padding-bottom:64px}.ebd-grid{margin-top:28px;gap:28px}.ebd-in{width:calc(100% - 32px)}.ebd-col{width:100%;max-width:none}.ebd-card .card{max-width:none}}
 /* the heading sits left, like the site's other section heads, so the travelling phone passes beside it rather than over it */
 .ebd-headb{text-align:left}
 .ebd-k{margin-bottom:16px}

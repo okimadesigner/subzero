@@ -90,8 +90,9 @@
     carX = cols.map(c => { const r = c.getBoundingClientRect(); return inR.width / 2 - (r.left - inR.left + r.width / 2); });
     const sR = sticky.getBoundingClientRect(), stR = stage.getBoundingClientRect();
     const avail = innerHeight - (stR.top - sR.top) - 20, tallest = Math.max(...cols.map(c => c.offsetHeight));
-    carFit = cols.map((c, i) => clamp(Math.min(avail, tallest) / Math.max(1, c.offsetHeight) * (i === 1 ? 1 : .84), .3, i === 1 ? 1 : 1.3));
-    carY = Math.min(0, innerHeight - 20 - (stR.bottom - sR.top));
+    carFit = cols.map((c, i) => clamp(Math.min(avail, tallest) / Math.max(1, c.offsetHeight), .3, i === 1 ? 1 : 1.2));
+    const free = innerHeight - 20 - (stR.bottom - sR.top);
+    carY = free >= 0 ? free / 2 : free;
     gsap.set(stage, { x: carX[0], y: carY });
     return { mob: true, y2: docPos(band).y, room: Math.max(0, band.offsetHeight - innerHeight) };
   }

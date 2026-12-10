@@ -281,6 +281,7 @@
 #h2Platforms.h2-car .h2-plat-stage{display:flex;align-items:flex-end;justify-content:flex-start;gap:clamp(40px,8vw,120px);width:max-content;will-change:transform}
 #h2Platforms.h2-car .h2-plat-col{flex:none;order:0;transform-origin:50% 100%;will-change:transform,opacity}
 #h2Platforms.h2-car .h2-plat-col--web{grid-column:auto;width:min(520px,calc(100vw - 72px));max-width:none;justify-self:auto}
+@media (max-width:759px){#h2Platforms.h2-car .h2-plat-col--web{width:calc(100vw - 32px)}}
 
 .h2-cur{position:fixed;left:0;top:0;z-index:60;width:18px;height:18px;pointer-events:none;opacity:0;color:var(--ds-colour-actionSecondary)}
 .h2-cur svg{display:block;width:100%;height:100%;fill:currentColor}
