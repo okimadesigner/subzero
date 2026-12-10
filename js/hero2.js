@@ -280,6 +280,7 @@
   let car = false;
   let carX = [0, 0, 0];
   let carFit = [1, 1, 1];
+  const stackChips = [...document.querySelectorAll('#h2StackChips .h2-stack-chip')];
   let carY = 0;
   const platStage = $('#h2PlatStage');
   const platCols = [platAndroidSlot.parentElement, platWeb, platIos];
@@ -408,6 +409,7 @@
         gsap.set(col, { opacity: (0.3 + 0.7 * a) * (i ? rHead : 1), scale: carFit[i] * (0.88 + 0.12 * a) });
       });
       gsap.set(platHead, { opacity: lerp(0.1, 1, rHead), y: lerp(16, 0, rHead) });
+      stackChips.forEach((c, i) => c.setAttribute('data-on', Math.round(pos) === i ? '1' : '0'));
       if (platThemeSwitch) {
         gsap.set(platThemeSwitch, { opacity: rSw, y: lerp(10, 0, rSw), pointerEvents: rSw > 0.4 ? 'auto' : 'none' });
       }

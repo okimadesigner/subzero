@@ -267,6 +267,13 @@
   #h2Platforms.h2-car .h2-plat-head h2{font-size:clamp(24px,7vw,32px)}
 }
 #h2Platforms.h2-car .h2-plat-in{width:100%;margin:0}
+#h2Platforms.h2-car .h2-plat-switch{display:none}
+.h2-stack-chips{display:none}
+#h2Platforms.h2-car .h2-stack-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+.h2-stack-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px 6px 8px;border-radius:999px;background:var(--ds-colour-surfacePrimary);box-shadow:inset 0 0 0 1px var(--ds-colour-strokeDefault);font:700 12px/1 var(--ds-typo-fontFamily);color:var(--ds-colour-typoSecondary);white-space:nowrap;transition:background .3s,color .3s,box-shadow .3s}
+.h2-stack-chip svg{width:16px;height:16px;flex:none}
+.h2-stack-chip[data-on="1"]{background:var(--ds-colour-actionPrimary);color:var(--ds-colour-typoOnSurface);box-shadow:none}
+@media (max-width:759px){.h2-stack-chip{font-size:11px;padding:5px 9px 5px 7px}}
 #h2Platforms.h2-car .h2-plat-head{padding:0 24px}
 #h2Platforms.h2-car .h2-plat-stage{display:flex;align-items:flex-end;justify-content:flex-start;gap:clamp(40px,8vw,120px);width:max-content;will-change:transform}
 #h2Platforms.h2-car .h2-plat-col{flex:none;order:0;transform-origin:50% 100%;will-change:transform,opacity}
