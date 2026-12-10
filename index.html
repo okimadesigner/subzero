@@ -68,8 +68,8 @@ var __SZ_H4=!__SZ_H2&&!__SZ_H3&&!__SZ_H5&&/[?&]hero=4\b/.test(location.search);
 if(__SZ_H4){
   document.documentElement.classList.add('h4');
   var __h4s=document.createElement('style');__h4s.textContent='html.h4 #hero,html.h4 #cardsFlow{display:none}';document.head.appendChild(__h4s);
-  var __h4l=document.createElement('link');__h4l.rel='stylesheet';__h4l.href='css/hero4.css?v=20261211f';document.head.appendChild(__h4l);
-  ['hero2.css?v=20261211c','ebplat.css?v=20261211c'].forEach(function(f){var l=document.createElement('link');l.rel='stylesheet';l.href='css/'+f;document.head.appendChild(l)});
+  var __h4l=document.createElement('link');__h4l.rel='stylesheet';__h4l.href='css/hero4.css?v=20261211i';document.head.appendChild(__h4l);
+  ['hero2.css?v=20261211c','ebplat.css?v=20261211d'].forEach(function(f){var l=document.createElement('link');l.rel='stylesheet';l.href='css/'+f;document.head.appendChild(l)});
 }
 </script>
 <script>/* Hero 6 to 10 flag (?hero=6 … ?hero=10, ignored when ?hero=2, 3, 4 or 5 is present). Without it nothing below runs.
@@ -80,7 +80,7 @@ if(__SZ_H4){
   var n=+m[1],c={6:['ebhero6','','loader'],7:['ebhero-glass','lens7','loader'],8:['ebhero8','lens8','loader'],9:['ebhero-glass','lens9','loader-brush'],10:['ebhero-glass','lens10','loader-brush']}[n];
   window.__SZ_EB={n:n,hero:c[0],lens:c[1],loader:c[2]};
   document.documentElement.classList.add('eb','h'+n);
-  if(n===7)document.write('<link rel="stylesheet" href="css/hero2.css?v=20261211c"><link rel="stylesheet" href="css/ebplat.css?v=20261211c">');
+  if(n===7)document.write('<link rel="stylesheet" href="css/hero2.css?v=20261211c"><link rel="stylesheet" href="css/ebplat.css?v=20261211d">');
   document.write('<link rel="stylesheet" href="css/loader.css?v=20261209b"><link rel="stylesheet" href="css/ai-scroll.css?v=20261209a"><link rel="stylesheet" href="css/'+c[0]+'.css?v=20261211a">');
 })();
 </script>

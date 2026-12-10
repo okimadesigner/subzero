@@ -119,7 +119,17 @@ html.h4-glass .h4-c .h4-act2-in>.logo .mark-stack,html.h4-glass .h4-c .h4-act2-i
 .h4-c .h4-act2-in>.logo{margin:20px 0 16px}
 .h4-c .h4-act2-in>.logo .wm{display:none}
 .h4-c.h4-dsec .dsec{min-height:0;padding:40px 20px 56px}
-.h4-c.h4-dsec .dsec-head,.h4-c.h4-dsec .h4-dsec-col--r,.h4-c.h4-dsec .h4-dsec-col--l .h4-blk-k{display:none}
+.h4-c.h4-dsec .h4-dsec-col--r,.h4-c.h4-dsec .h4-dsec-col--l .h4-blk-k{display:none}
+.h4-c.h4-dsec .dsec-head{order:1}
+.h4-c.h4-dsec .dsec-slot{order:2}
+.h4-c.h4-dsec .h4-dsec-col{order:3}
+.h4-c.h4-dsec .h4-dsec-col--l{display:contents}
+.h4-c.h4-dsec .h4-dsec-col--l>*{order:3}
+.h4-c.h4-dsec .h4-dsec-col--l>.dsec-head{order:1;justify-self:center}
+.h4-c.h4-dsec .dsec-head{display:block;grid-column:1;grid-row:auto;text-align:center}
+.h4-c.h4-dsec .dsec-head .eyebrow{display:flex;justify-content:center;margin-bottom:12px;font-size:10px}
+.h4-c.h4-dsec .dsec-head h2{font:900 clamp(32px,9.6vw,52px)/1.08 var(--ds-typo-fontFamily)}
+.h4-c.h4-dsec .dsec-head p{display:block;margin:10px auto 0;font-size:15px;line-height:1.45;max-width:36ch}
 .h4-c .h4-themes{width:auto;max-width:none;margin-top:0}
 .h4-c .h4-themes button{font-size:0;gap:0;width:52px;padding:0}
 .h4-c .h4-themes button svg{width:20px;height:20px}

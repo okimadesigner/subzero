@@ -17,7 +17,7 @@
 /* Phones: same pinned Android -> Web -> iOS carousel as Hero 2 (js/ebplat.js sets .h2-car); the landing phone docks in the Android slot */
 #ebpBand.h2-car{min-height:320vh}
 #ebpBand.h2-car .h2-plat-sticky{position:sticky;top:0;overflow-x:clip;height:100vh;min-height:0;box-sizing:border-box;align-items:flex-start;padding:calc(var(--nav-h,64px) + 16px) 0 20px}
-#ebpBand.h2-car .h2-plat-head{margin-bottom:16px;padding:0 24px}
+#ebpBand.h2-car .h2-plat-head{margin-bottom:16px;padding:28px 24px 0}
 #ebpBand.h2-car .h2-plat-head h2{font-size:clamp(24px,7vw,32px)}
 #ebpBand.h2-car .h2-plat-in{width:100%;margin:0}
 #ebpBand.h2-car .h2-plat-switch{display:none}
