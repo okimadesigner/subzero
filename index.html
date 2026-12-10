@@ -41,7 +41,7 @@ var __SZ_H2=/[?&]hero=2\b/.test(location.search);
 if(__SZ_H2){
   document.documentElement.classList.add('h2');
   var __hs=document.createElement('style');__hs.textContent='html.h2 #hero,html.h2 #cardsFlow{display:none}';document.head.appendChild(__hs);
-  var __hl=document.createElement('link');__hl.rel='stylesheet';__hl.href='css/hero2.css?v=20261210c';document.head.appendChild(__hl);
+  var __hl=document.createElement('link');__hl.rel='stylesheet';__hl.href='css/hero2.css?v=20261210d';document.head.appendChild(__hl);
 }
 </script>
 <style>html:not(.h3) #hero3{display:none}html.js-pending.h3 .h3-stage{visibility:hidden}</style>
@@ -79,8 +79,8 @@ if(__SZ_H4){
   var n=+m[1],c={6:['ebhero6','','loader'],7:['ebhero-glass','lens7','loader'],8:['ebhero8','lens8','loader'],9:['ebhero-glass','lens9','loader-brush'],10:['ebhero-glass','lens10','loader-brush']}[n];
   window.__SZ_EB={n:n,hero:c[0],lens:c[1],loader:c[2]};
   document.documentElement.classList.add('eb','h'+n);
-  if(n===7)document.write('<link rel="stylesheet" href="css/hero2.css?v=20261210c"><link rel="stylesheet" href="css/ebplat.css?v=20261209a">');
-  document.write('<link rel="stylesheet" href="css/loader.css?v=20261209b"><link rel="stylesheet" href="css/ai-scroll.css?v=20261209a"><link rel="stylesheet" href="css/'+c[0]+'.css?v=20261209r">');
+  if(n===7)document.write('<link rel="stylesheet" href="css/hero2.css?v=20261210d"><link rel="stylesheet" href="css/ebplat.css?v=20261209a">');
+  document.write('<link rel="stylesheet" href="css/loader.css?v=20261209b"><link rel="stylesheet" href="css/ai-scroll.css?v=20261209a"><link rel="stylesheet" href="css/'+c[0]+'.css?v=20261210a">');
 })();
 </script>
 </head>
@@ -879,7 +879,7 @@ if(__SZ_H4){
     if(s.indexOf('js/hero.js')===0){O.push('js/'+E.hero+'.js?v=20261209r');if(E.lens)O.push('js/'+E.lens+'.js?v=20261209j');if(E.n===7)O.push('js/ebplat.js?v=20261209a');return}
     O.push(s);if(s.indexOf('js/sections.js')===0)O.push('js/ai-scroll.js?v=20261209a');
   });L=O}
-  if(window.__SZ_H2){L=L.filter(function(s){return s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero2.js?v=20261210c':s})}
+  if(window.__SZ_H2){L=L.filter(function(s){return s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?'js/hero2.js?v=20261210d':s})}
   L.push('js/heroswitch.js?v=20261209a');
   L.forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.body.appendChild(e)});
 })();

@@ -300,7 +300,8 @@
     const sR = platStage.parentElement.parentElement.getBoundingClientRect();
     const stR = platStage.getBoundingClientRect();
     const avail = innerHeight - (stR.top - sR.top) - 20;
-    carFit = platCols.map(c => clamp(avail / Math.max(1, c.offsetHeight), 0.3, 1));
+    const tallest = Math.max(...platCols.map(c => c.offsetHeight));
+    carFit = platCols.map((c, i) => clamp(Math.min(avail, tallest) / Math.max(1, c.offsetHeight), 0.3, i === 1 ? 1 : 1.6));
     carY = Math.min(0, innerHeight - 20 - (stR.bottom - sR.top));
     gsap.set(platStage, { x: carX[0], y: carY });
   }
