@@ -7,16 +7,18 @@
   const RMQ = matchMedia('(prefers-reduced-motion: reduce)');
   const root = $('#ebp'), band = $('#ebpBand'), sticky = $('#ebpSticky'), slot = $('#ebpSlot');
   let dev = $('#ebdDev'), devWrap = $('#devWrap'), screenEl = $('#screen');
-  const ebdThemeEl = $('#heroTheme');
-  /* Hero 4 has no landing phone to dock, so the Android build is rendered fresh in the slot */
-  const H4 = !dev && !!$('#hero4') && !!slot;
+  const ebdThemeEl = $('#heroTheme') || $('#h4Themes');
+  /* Hero 4: the themes phone itself travels into the Android slot on phones and tablets; a static Android build fills the slot otherwise */
+  const H4 = !dev && !!$('#hero4') && !!slot && !!$('#h4DevWrap');
+  let freshWrap = null, sharedOn = false;
   if (H4) {
-    devWrap = document.createElement('div'); devWrap.className = 'dev-wrap'; devWrap.setAttribute('role', 'img'); devWrap.setAttribute('aria-label', 'Axis Bank Invoicing app, All Invoices screen, Android build');
-    devWrap.innerHTML = '<div class="device"><div class="bezel"><i class="key key--pwr"></i><i class="key key--vol"></i></div><div class="screen"><div class="app" aria-hidden="true"></div><div class="sys" aria-hidden="true"></div></div></div>';
-    screenEl = devWrap.querySelector('.screen');
-    SZ.renderScreen(devWrap.querySelector('.app')); SZ.renderSystem(devWrap.querySelector('.sys'));
-    slot.appendChild(devWrap); dev = slot;
+    freshWrap = document.createElement('div'); freshWrap.className = 'dev-wrap'; freshWrap.setAttribute('role', 'img'); freshWrap.setAttribute('aria-label', 'Axis Bank Invoicing app, All Invoices screen, Android build');
+    freshWrap.innerHTML = '<div class="device"><div class="bezel"><i class="key key--pwr"></i><i class="key key--vol"></i></div><div class="screen"><div class="app" aria-hidden="true"></div><div class="sys" aria-hidden="true"></div></div></div>';
+    SZ.renderScreen(freshWrap.querySelector('.app')); SZ.renderSystem(freshWrap.querySelector('.sys'));
+    slot.appendChild(freshWrap);
+    devWrap = $('#h4DevWrap'); screenEl = $('#h4Screen'); dev = $('#dsecSlot');
   }
+  const freshScreen = freshWrap && freshWrap.querySelector('.screen');
   if (!root || !band || !dev || !devWrap || !screenEl) return;
   const head = $('#ebpHead'), web = $('#ebpWeb'), ios = $('#ebpIos'), sw = $('#ebpSwitch');
   const browser = $('#ebpBrowser'), iosWrap = $('#ebpIosWrap'), iosScreen = $('#ebpIosScreen');
@@ -51,7 +53,7 @@
   const phoneTheme = () => (SZ.THEMES.find(x => screenEl.hasAttribute('data-' + x.id)) || SZ.THEMES[0]).id;
   const syncTheme = () => {
     const t = phoneTheme();
-    [browser, iosWrap, iosScreen].forEach(el => { SZ.THEMES.forEach(x => el.removeAttribute('data-' + x.id)); el.setAttribute('data-' + t, ''); });
+    [browser, iosWrap, iosScreen, freshScreen].filter(Boolean).forEach(el => { SZ.THEMES.forEach(x => el.removeAttribute('data-' + x.id)); el.setAttribute('data-' + t, ''); });
     sw.style.setProperty('--ti', Math.max(0, SZ.THEMES.findIndex(x => x.id === t)));
     $$('button', sw).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === t)));
   };
@@ -76,14 +78,20 @@
   const cols = [slot.parentElement, web, ios];
   let carX = [0, 0, 0], carFit = [1, 1, 1], carY = 0;
   const dock = on => {
-    if (docked === on) return; docked = on;
-    if (on) { slot.appendChild(devWrap); gsap.set(devWrap, { clearProps: 'transform' }); } else dev.appendChild(devWrap);
+    if (H4 && !sharedOn) return;
+    const target = on ? slot : dev;
+    if (devWrap.parentElement === target) return;
+    target.appendChild(devWrap);
+    gsap.set(devWrap, { clearProps: 'transform' });
   };
 
   /* Phones: Android -> Web -> iOS slide through the centre of the pinned band, as in Hero 2 */
   function measureCarousel() {
     document.documentElement.classList.add('ebp-mob');
     band.classList.add('h2-car');
+    if (freshWrap) freshWrap.style.display = 'none';
+    dock(false);
+    const p = H4 ? docPos(devWrap) : null, dw = devWrap.offsetWidth;
     dock(true);
     gsap.set([stage, ...cols], { clearProps: 'transform,opacity' });
     const inR = stage.parentElement.getBoundingClientRect();
@@ -94,12 +102,20 @@
     const free = innerHeight - 20 - (stR.bottom - sR.top);
     carY = free >= 0 ? free / 2 : free;
     gsap.set(stage, { x: carX[0], y: carY });
-    return { mob: true, y2: docPos(band).y, room: Math.max(0, band.offsetHeight - innerHeight) };
+    let tr = null;
+    if (H4) {
+      gsap.set(cols[0], { scale: carFit[0] });
+      const sr = slot.getBoundingClientRect(), y2 = docPos(band).y, dy = clamp(scrollY - y2, 0, Math.max(0, band.offsetHeight - innerHeight));
+      tr = { cx: p.x + devWrap.offsetWidth / 2, cy: p.y + devWrap.offsetHeight / 2, sx: sr.left + scrollX + sr.width / 2, sy: sr.top + scrollY - dy + sr.height / 2, k: sr.width / Math.max(1, dw), y1: docPos($('#dsec')).y };
+    }
+    return { mob: true, tr, y2: docPos(band).y, room: Math.max(0, band.offsetHeight - innerHeight) };
   }
 
   function measure() {
     const mob = !RMQ.matches && innerWidth < (H4 ? 900 : 760) && innerHeight >= 600;
+    sharedOn = H4 && mob;
     if (H4) root.style.display = !mob && innerWidth >= 900 ? 'none' : '';
+    if (freshWrap) freshWrap.style.display = mob ? 'none' : '';
     if (!mob) {
       document.documentElement.classList.remove('ebp-mob');
       band.classList.remove('h2-car');
@@ -108,6 +124,7 @@
       dock(false);
       return measureCarousel();
     }
+    if (H4) return { y2: docPos(band).y, room: 0, isSticky: false };
     dock(false);
     gsap.set(devWrap, { clearProps: 'transform' });
     dev.style.width = dev.style.height = '';
@@ -130,6 +147,15 @@
     if (!M) return;
     if (M.mob) {
       const { y2, room } = M, at = f => y2 + room * f;
+      if (M.tr) {
+        const T = M.tr;
+        if (y >= y2) dock(true);
+        else {
+          dock(false);
+          const t0 = T.y1 + (y2 - T.y1) * .36, u = easeIO(prog(y, t0, y2));
+          gsap.set(devWrap, u <= 0 ? { clearProps: 'transform' } : { x: (T.sx - T.cx) * u, y: (T.sy - T.cy) * u, scale: lerp(1, T.k, u) });
+        }
+      }
       const rHead = easeO(prog(y, y2 - innerHeight * .22, at(.06)));
       const pos = easeIO(prog(y, at(.10), at(.38))) + easeIO(prog(y, at(.50), at(.78)));
       gsap.set(stage, { y: carY, x: pos <= 1 ? lerp(carX[0], carX[1], pos) : lerp(carX[1], carX[2], pos - 1) });
