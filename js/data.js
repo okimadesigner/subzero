@@ -401,7 +401,7 @@ SZ.THEMES = [
 SZ.PANELS = {
   invoice: {
     eyebrow: 'INVOICE DETAIL',
-    title: 'Riya Enterprises',
+    title: 'Pranav Enterprises',
     status: 'Due in 2 days',
     statusTone: 'warning',
     no: 'INV-2041',

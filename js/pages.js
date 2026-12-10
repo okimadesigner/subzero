@@ -119,7 +119,7 @@
   const TS = [['Display', 'display', 76, 1.1, 900], ['Heading large', 'heading-l', 56, 1.1, 900], ['Heading medium', 'heading-m', 40, 1.3, 900], ['Heading small', 'heading-s', 28, 1.3, 700], ['Title', 'title', 20, 1.3, 700], ['Body large', 'body-l', 18, 1.5, 400], ['Body', 'body', 16, 1.5, 400], ['Caption', 'caption', 13, 1.5, 400]];
   let tsK = 1;
   const drawTs = () => {
-    const txt = ($('#ttest').value || 'Send ₹25,000 to Riya').replace(/</g, '&lt;');
+    const txt = ($('#ttest').value || 'Send ₹25,000 to Pranav').replace(/</g, '&lt;');
     $('#tscale').innerHTML = TS.map(([n, t, s, l, w]) => `<div class="trow"><div class="m"><b>${n}</b><code>$sz-type-${t}</code><span>${Math.round(s * tsK)} / ${l}x · ${w}</span></div><div class="s" style="font-size:${Math.min(s * tsK, s > 40 ? 64 : 200)}px;line-height:${l};font-weight:${w};letter-spacing:${s >= 40 ? '-.03em' : '0'}">${txt}</div></div>`).join('') + '<div class="trow" style="display:block"><p class="fnote" style="margin:0">Display text is scaled down to fit this preview.</p></div>';
   };
   drawTs();
@@ -371,8 +371,8 @@
 
   /* Theme lab */
   const TX = {
-    en: { title: 'Send money', name: 'Riya Shah', acct: 'Savings ••4821', amount: 'Amount', words: 'Twenty five thousand rupees', fav: 'Save as favourite', cta: 'Continue' },
-    hi: { title: 'पैसे भेजें', name: 'रिया शाह', acct: 'बचत ••4821', amount: 'राशि', words: 'पच्चीस हज़ार रुपये', fav: 'पसंदीदा में सेव करें', cta: 'आगे बढ़ें' },
+    en: { title: 'Send money', name: 'Pranav Shah', acct: 'Savings ••4821', amount: 'Amount', words: 'Twenty five thousand rupees', fav: 'Save as favourite', cta: 'Continue' },
+    hi: { title: 'पैसे भेजें', name: 'प्रणव शाह', acct: 'बचत ••4821', amount: 'राशि', words: 'पच्चीस हज़ार रुपये', fav: 'पसंदीदा में सेव करें', cta: 'आगे बढ़ें' },
     gu: { title: 'પૈસા મોકલો', name: 'રિયા શાહ', acct: 'બચત ••4821', amount: 'રકમ', words: 'પચીસ હજાર રૂપિયા', fav: 'મનપસંદમાં સેવ કરો', cta: 'આગળ વધો' }
   };
   const ph = $('#ph'), dev = $('#pdev');
