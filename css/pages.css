@@ -153,10 +153,10 @@ html[data-highcontrast] .sz-subpages .etiles,html[data-sz=hc] .sz-subpages .etil
 .sz-subpages .cc{padding:0;border-radius:22px;border:1px solid var(--line);background:var(--card);overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,opacity .3s;scroll-margin-top:150px}
 .sz-subpages .cc:hover{transform:translateY(-6px);box-shadow:var(--sh)}
 .sz-subpages .cc.hid{display:none}
-.sz-subpages .cpv{height:150px;background:var(--n1);display:grid;place-items:center;position:relative;overflow:hidden;color:#282828}
+.sz-subpages .cpv{width:100%;box-sizing:border-box;height:150px;background:var(--n1);display:grid;place-items:center;position:relative;overflow:hidden;color:#282828}
 html[data-dark] .sz-subpages .cpv,html[data-sz=dark] .sz-subpages .cpv{background:#1c1c1c}
 html[data-highcontrast] .sz-subpages .cpv,html[data-sz=hc] .sz-subpages .cpv{background:#000;border-bottom:1px solid #fff}
-.sz-subpages .cc .cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px}
+.sz-subpages .cc .cb{width:100%;box-sizing:border-box;padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px}
 .sz-subpages .cc .cb b{font-size:17px}
 .sz-subpages .cc .cb .row{display:flex;justify-content:space-between;align-items:center}
 .sz-subpages .cc .cb small{font-size:13px;color:var(--ink3)}
