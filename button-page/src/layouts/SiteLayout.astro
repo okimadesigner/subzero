@@ -1,0 +1,137 @@
+---
+import '../styles.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-light>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('sz-theme');
+        if (theme === 'dark' || theme === 'highcontrast') {
+          document.documentElement.removeAttribute('data-light');
+          document.documentElement.setAttribute(`data-${theme}`, '');
+        }
+      } catch {
+        console.warn('Could not read the saved SubZero theme preference.');
+      }
+    </script>
+    <link rel="preload" href="/fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/tokens.css?v=20261128z" />
+    <link rel="stylesheet" href="/css/topnav.css?v=20261128z" />
+    <link rel="stylesheet" href="/css/screen.css?v=20261128z" />
+    <link rel="stylesheet" href="/css/logo.css?v=20261128z" />
+    <link rel="stylesheet" href="/css/sections.css?v=20261130k" />
+    <link rel="stylesheet" href="/css/pages.css?v=20261130k" />
+    <link rel="stylesheet" href="/css/content.css?v=20261128z" />
+    <link rel="stylesheet" href="/css/type-scale.css?v=20261211a" />
+  </head>
+  <body>
+    <header class="nav" id="szNav">
+      <div class="nav__bar">
+        <a class="nav__brand" id="navBrand" href="#/"></a>
+        <nav class="nav__menu" id="navMenu" aria-label="Main"></nav>
+        <div class="nav__tools">
+          <button class="nav__search" id="szSearch" type="button" aria-label="Search Button documentation" aria-keyshortcuts="Meta+K Control+K"></button>
+          <button class="nav__theme" id="szTheme" type="button"></button>
+          <button class="nav__burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu"><i></i><i></i></button>
+        </div>
+      </div>
+      <div class="nav__panel" id="navPanel"><div class="nav__shell" id="navShell"></div></div>
+      <div class="nav__drawer" id="navDrawer"></div>
+    </header>
+    <main class="page" id="main">
+      <div class="sz-page on" data-page="components">
+        <div class="sz-sections">
+          <slot />
+          <footer>
+            <div class="wrap">
+              <div class="fl">
+                <div>
+                  <a class="lk site-footer__brand" id="footerBrand" href="#/" aria-label="SubZero home"></a>
+                  <p style="color:var(--ink3);margin-top:16px;line-height:1.5;max-width:320px">The design system behind Axis Bank's digital products.</p>
+                </div>
+                <div><h5>Foundations</h5><a href="#/foundations/colour">Colour</a><a href="#/foundations/type">Typography</a><a href="#/foundations/spacing">Spacing</a><a href="#/foundations/radius">Corner radius</a><a href="#/foundations/elevation">Elevation</a></div>
+                <div><h5>Build</h5><a href="#/components">Components</a><a href="#/accessibility">Accessibility</a><a href="#/content">Content design</a><a href="/components/button/">Button</a></div>
+                <div><h5>Help</h5><a href="#/start">Get started</a><a href="#/home/ai">AI readiness</a><a href="#/releases">What's new</a><a href="#/contribute">Contribute</a></div>
+              </div>
+              <div class="fb"><span>Axis Bank · SubZero V.2.0</span><span>Built with love by the DBAT team.</span></div>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </main>
+    <div id="pal" class="button-search" role="dialog" aria-modal="true" aria-label="Search Button documentation" hidden>
+      <div class="pbox">
+        <div class="pin2">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+          <input id="buttonSearchInput" type="search" placeholder="Search Button documentation" autocomplete="off" />
+          <button id="buttonSearchClose" type="button">Close</button>
+        </div>
+        <div id="buttonSearchResults" role="listbox"></div>
+      </div>
+    </div>
+    <div id="tst" role="status" aria-live="polite"></div>
+    <script is:inline src="/js/icons.js?v=20261128z"></script>
+    <script is:inline src="/js/data.js?v=20261201a"></script>
+    <script is:inline src="/js/nav.js?v=20261128z"></script>
+    <script is:inline>
+      const footerBrand = document.getElementById('footerBrand');
+      footerBrand.innerHTML = document.getElementById('navBrand').innerHTML;
+
+      document.addEventListener('click', (event) => {
+        const anchor = event.target instanceof Element ? event.target.closest('a[href^="#/"]') : null;
+        if (anchor) anchor.setAttribute('href', `/${anchor.getAttribute('href')}`);
+      }, true);
+
+      const searchDialog = document.getElementById('pal');
+      const searchInput = document.getElementById('buttonSearchInput');
+      const searchResults = document.getElementById('buttonSearchResults');
+      const closeSearch = () => {
+        searchDialog.hidden = true;
+        searchDialog.classList.remove('on');
+      };
+      const searchItems = [
+        ['Overview', '#overview'],
+        ['Design', '#design'],
+        ['Code', '#code'],
+        ['Accessibility', '#accessibility'],
+        ['Storybook Button stories', 'https://storybook.axis.bank.in/v2/?path=/story/design-system-button--docs'],
+        ['React package', 'https://www.npmjs.com/package/@am92/react-design-system']
+      ];
+      const renderSearch = () => {
+        const query = searchInput.value.trim().toLowerCase();
+        const matches = searchItems.filter(([label]) => label.toLowerCase().includes(query));
+        searchResults.innerHTML = matches.length
+          ? matches.map(([label, href]) => `<a class="nav__link" role="option" href="${href}">${label}</a>`).join('')
+          : '<p class="button-search__empty">No Button documentation results.</p>';
+      };
+      document.addEventListener('sz:search', () => {
+        searchDialog.hidden = false;
+        searchDialog.classList.add('on');
+        searchInput.value = '';
+        renderSearch();
+        searchInput.focus();
+      });
+      searchInput.addEventListener('input', renderSearch);
+      document.getElementById('buttonSearchClose').addEventListener('click', closeSearch);
+      searchDialog.addEventListener('click', (event) => {
+        if (event.target === searchDialog || (event.target instanceof Element && event.target.closest('a'))) closeSearch();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !searchDialog.hidden) closeSearch();
+      });
+    </script>
+  </body>
+</html>

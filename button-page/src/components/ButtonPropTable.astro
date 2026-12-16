@@ -1,0 +1,20 @@
+---
+import buttonData from '../generated/button-data.json';
+---
+
+<div class="button-page__table-wrap" role="region" aria-label="Core published Button props" tabindex="0">
+  <table class="button-page__table">
+    <thead>
+      <tr><th scope="col">Prop</th><th scope="col">Published type</th><th scope="col">Optional</th></tr>
+    </thead>
+    <tbody>
+      {buttonData.props.map((prop) => (
+        <tr>
+          <th scope="row"><code>{prop.name}</code></th>
+          <td><code>{prop.type}</code></td>
+          <td>{prop.optional ? 'Yes' : 'No'}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

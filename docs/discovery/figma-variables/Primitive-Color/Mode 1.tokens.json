@@ -1,0 +1,370 @@
+{
+  "Black&White": {
+    "White": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "hex": "#FFFFFF"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38231",
+        "com.figma.hiddenFromPublishing": true
+      }
+    },
+    "Black": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 1,
+        "hex": "#000000"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38230",
+        "com.figma.hiddenFromPublishing": true
+      }
+    }
+  },
+  "Brand": {
+    "Pink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.929411768913269,
+          0.06666667014360428,
+          0.3921568691730499
+        ],
+        "alpha": 1,
+        "hex": "#ED1164"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38242",
+        "com.figma.hiddenFromPublishing": true
+      }
+    },
+    "Burgundy": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5921568870544434,
+          0.0784313753247261,
+          0.3019607961177826
+        ],
+        "alpha": 1,
+        "hex": "#97144D"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38243",
+        "com.figma.hiddenFromPublishing": true
+      }
+    },
+    "Teal": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0470588244497776,
+          0.45490196347236633,
+          0.42352941632270813
+        ],
+        "alpha": 1,
+        "hex": "#0C746C"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38241",
+        "com.figma.hiddenFromPublishing": true
+      }
+    }
+  },
+  "Neutral": {
+    "Grey-50": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9764705896377563,
+          0.9764705896377563,
+          0.9764705896377563
+        ],
+        "alpha": 1,
+        "hex": "#F9F9F9"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38202",
+        "com.figma.hiddenFromPublishing": true
+      }
+    },
+    "Grey-100": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9450980424880981,
+          0.9450980424880981,
+          0.9450980424880981
+        ],
+        "alpha": 1,
+        "hex": "#F1F1F1"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38200",
+        "com.figma.hiddenFromPublishing": true
+      }
+    },
+    "Grey-200": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.886274516582489,
+          0.886274516582489,
+          0.886274516582489
+        ],
+        "alpha": 1,
+        "hex": "#E2E2E2"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38197",
+        "com.figma.hiddenFromPublishing": true
+      }
+    },
+    "Grey-300": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7960784435272217,
+          0.7960784435272217,
+          0.7960784435272217
+        ],
+        "alpha": 1,
+        "hex": "#CBCBCB"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38199",
+        "com.figma.hiddenFromPublishing": true
+      }
+    },
+    "Grey-400": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7058823704719543,
+          0.7058823704719543,
+          0.7058823704719543
+        ],
+        "alpha": 1,
+        "hex": "#B4B4B4"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38196",
+        "com.figma.hiddenFromPublishing": true
+      }
+    },
+    "Grey-500": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5647059082984924,
+          0.5647059082984924,
+          0.5647059082984924
+        ],
+        "alpha": 1,
+        "hex": "#909090"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38194",
+        "com.figma.hiddenFromPublishing": true
+      }
+    },
+    "Grey-600": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5215686559677124,
+          0.5215686559677124,
+          0.5215686559677124
+        ],
+        "alpha": 1,
+        "hex": "#858585"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38195",
+        "com.figma.hiddenFromPublishing": true
+      }
+    },
+    "Grey-700": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4313725531101227,
+          0.4313725531101227,
+          0.4313725531101227
+        ],
+        "alpha": 1,
+        "hex": "#6E6E6E"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38192",
+        "com.figma.hiddenFromPublishing": true
+      }
+    },
+    "Grey-800": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.34117648005485535,
+          0.34117648005485535,
+          0.34117648005485535
+        ],
+        "alpha": 1,
+        "hex": "#575757"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38193",
+        "com.figma.hiddenFromPublishing": true
+      }
+    },
+    "Grey-900": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.250980406999588,
+          0.250980406999588,
+          0.250980406999588
+        ],
+        "alpha": 1,
+        "hex": "#404040"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38201",
+        "com.figma.hiddenFromPublishing": true
+      }
+    },
+    "Grey-1000": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1568627506494522,
+          0.1568627506494522,
+          0.1568627506494522
+        ],
+        "alpha": 1,
+        "hex": "#282828"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38198",
+        "com.figma.hiddenFromPublishing": true
+      }
+    }
+  },
+  "Alert": {
+    "Typical": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.08627451211214066,
+          0.3490196168422699,
+          0.3921568691730499
+        ],
+        "alpha": 1,
+        "hex": "#165964"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38260",
+        "com.figma.hiddenFromPublishing": true
+      }
+    },
+    "Variable": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0784313753247261,
+          0.3333333432674408,
+          0.6000000238418579
+        ],
+        "alpha": 1,
+        "hex": "#145599"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38258",
+        "com.figma.hiddenFromPublishing": true
+      }
+    },
+    "Success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.15294118225574493,
+          0.5333333611488342,
+          0.16078431904315948
+        ],
+        "alpha": 1,
+        "hex": "#278829"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38259",
+        "com.figma.hiddenFromPublishing": true
+      }
+    },
+    "Warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8470588326454163,
+          0.250980406999588,
+          0.0313725508749485
+        ],
+        "alpha": 1,
+        "hex": "#D84008"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38261",
+        "com.figma.hiddenFromPublishing": true
+      }
+    },
+    "Danger": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9215686321258545,
+          0,
+          0
+        ],
+        "alpha": 1,
+        "hex": "#EB0000"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:40892:38262",
+        "com.figma.hiddenFromPublishing": true
+      }
+    }
+  },
+  "$extensions": {
+    "com.figma.modeName": "Mode 1"
+  }
+}

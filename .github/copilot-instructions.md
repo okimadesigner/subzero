@@ -7,7 +7,7 @@ Readers: designers and developers equally, slightly more developers for now.
 ## Sources
 | Source | Where | Use it for |
 | --- | --- | --- |
-| Figma library | https://www.figma.com/design/9o1qfErgy23YgsDzoaXpw7/Subzero-V.2.0-Design-System?m=auto&node-id=1-292&t=ACM0lIzSPfu1jNrJ-1 (read with Figma MCP) | Variables, styles, component names, anatomy, variants, states |
+| Figma library | `.local/figma-library-url.txt` (gitignored; read with Figma MCP) | Variables, styles, component names, anatomy, variants, states |
 | Live site | https://www.subzero.axis.bank.in/ | What is in production: colours, type, tokens, component list, existing guidance |
 | Storybook 7.6 | https://storybook.axis.bank.in/v2/ (index: /v2/index.json) | Stories, examples, args. No MCP server. |
 | React library | npm `@am92/react-design-system` (read `dist/**/*.d.ts`) | The only authority on props and types. We do not have its source. |

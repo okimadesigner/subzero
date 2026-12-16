@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const projectDir = resolve(scriptDir, '..');
-const repoRoot = resolve(scriptDir, '..', '..', '..', '..');
+const repoRoot = resolve(scriptDir, '..', '..');
 const publicDir = resolve(projectDir, 'public');
 
 await mkdir(publicDir, { recursive: true });

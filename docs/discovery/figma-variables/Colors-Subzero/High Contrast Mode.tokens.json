@@ -1,0 +1,2233 @@
+{
+  "sz": {
+    "colour": {
+      "overlay": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.5,
+          "hex": "#000000"
+        },
+        "$description": "Overlay color shall be used only for modal or scrim",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:40695:4657",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      },
+      "Shimmer": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 0.25,
+          "hex": "#FFFFFF"
+        },
+        "$description": "Use Shimmer colors exclusively for skeleton screens and loading indicators to create a seamless preloading experience.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:40695:4659",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      },
+      "action": {
+        "primary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.40784314274787903,
+              0.9215686321258545,
+              0.6980392336845398
+            ],
+            "alpha": 1,
+            "hex": "#68EBB2"
+          },
+          "$description": "The primary color shall be used only for primary clickable actions in UI such as CTA",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10730:24389",
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ]
+          }
+        },
+        "secondary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.40784314274787903,
+              0.9215686321258545,
+              0.6980392336845398
+            ],
+            "alpha": 1,
+            "hex": "#68EBB2"
+          },
+          "$description": "The secondary color shall be used only for secondary clickable actions in UI such as text buttons, radio, toggle and components color.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10732:24390",
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ]
+          }
+        },
+        "tertiary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.40784314274787903,
+              0.9215686321258545,
+              0.6980392336845398
+            ],
+            "alpha": 1,
+            "hex": "#68EBB2"
+          },
+          "$description": "The tertiary color shall be used only for clickable actions in UI such as upload actions. This should be considered as least priority for any clickable action",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10732:24391",
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ]
+          }
+        }
+      },
+      "surface": {
+        "background": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1568627506494522,
+              0.1568627506494522,
+              0.1568627506494522
+            ],
+            "alpha": 1,
+            "hex": "#282828"
+          },
+          "$description": "Surface color to be used only as background color of the UI screen.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10732:24392",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:0623bb765206a6925e1a1888d8effe2102e45696/-1:-1",
+              "targetVariableName": "Neutral/Grey-1000",
+              "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+              "targetVariableSetName": "Primitive: Color"
+            }
+          }
+        },
+        "primary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 1,
+            "hex": "#000000"
+          },
+          "$description": "Surface color to be used only as background color of of component background.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10732:24393",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:a703d0615502f992a3a0bc117a476e0b44f81d95/-1:-1",
+              "targetVariableName": "Black&White/Black",
+              "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+              "targetVariableSetName": "Primitive: Color"
+            }
+          }
+        },
+        "secondary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1568627506494522,
+              0.1568627506494522,
+              0.1568627506494522
+            ],
+            "alpha": 1,
+            "hex": "#282828"
+          },
+          "$description": "Surface color to be used only as background color of the UI screen or component background.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10732:24394",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:0623bb765206a6925e1a1888d8effe2102e45696/-1:-1",
+              "targetVariableName": "Neutral/Grey-1000",
+              "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+              "targetVariableSetName": "Primitive: Color"
+            }
+          }
+        },
+        "tertiary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9764705896377563,
+              0.9764705896377563,
+              0.9764705896377563
+            ],
+            "alpha": 1,
+            "hex": "#F9F9F9"
+          },
+          "$description": "Surface color to be used only as background color of the components such as toast and tooltip.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10732:24395",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:5647bdfc57f411acaaea8ea3013fdf17b0da63f3/-1:-1",
+              "targetVariableName": "Neutral/Grey-50",
+              "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+              "targetVariableSetName": "Primitive: Color"
+            }
+          }
+        }
+      },
+      "typography": {
+        "primary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "hex": "#FFFFFF"
+          },
+          "$description": "Typography primary color to be used majorly for headings or subheadings.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10734:24396",
+            "com.figma.scopes": [
+              "TEXT_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:7ef0c8a9b8d331352115684e57dde5c4cc7078ec/-1:-1",
+              "targetVariableName": "Black&White/White",
+              "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+              "targetVariableSetName": "Primitive: Color"
+            }
+          }
+        },
+        "secondary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "hex": "#FFFFFF"
+          },
+          "$description": "Typography secondary color to be used majorly for body text.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10734:24397",
+            "com.figma.scopes": [
+              "TEXT_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:7ef0c8a9b8d331352115684e57dde5c4cc7078ec/-1:-1",
+              "targetVariableName": "Black&White/White",
+              "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+              "targetVariableSetName": "Primitive: Color"
+            }
+          }
+        },
+        "tertiary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.886274516582489,
+              0.886274516582489,
+              0.886274516582489
+            ],
+            "alpha": 1,
+            "hex": "#E2E2E2"
+          },
+          "$description": "Typography tertiary color to be used majorly for body or caption text.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10734:24398",
+            "com.figma.scopes": [
+              "TEXT_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:298531fab80e863f6db161734cecab58960e6964/-1:-1",
+              "targetVariableName": "Neutral/Grey-200",
+              "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+              "targetVariableSetName": "Primitive: Color"
+            }
+          }
+        },
+        "action-primary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.40784314274787903,
+              0.9215686321258545,
+              0.6980392336845398
+            ],
+            "alpha": 1,
+            "hex": "#68EBB2"
+          },
+          "$description": "Typography primary-action color to be used majorly for typography clickable actions in UI such as CTA.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10734:24399",
+            "com.figma.scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        },
+        "action-secondary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.40784314274787903,
+              0.9215686321258545,
+              0.6980392336845398
+            ],
+            "alpha": 1,
+            "hex": "#68EBB2"
+          },
+          "$description": "Typography secondary-action color to be used majorly for typography secondary clickable actions in UI such as text buttons.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10734:24400",
+            "com.figma.scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        },
+        "action-tertiary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.40784314274787903,
+              0.9215686321258545,
+              0.6980392336845398
+            ],
+            "alpha": 1,
+            "hex": "#68EBB2"
+          },
+          "$description": "Typography tertiary-action color to be used majorly in typography of clickable actions in UI. This should be considered as least priority for any clickable action",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10734:24401",
+            "com.figma.scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        },
+        "on-surface": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1568627506494522,
+              0.1568627506494522,
+              0.1568627506494522
+            ],
+            "alpha": 1,
+            "hex": "#282828"
+          },
+          "$description": "Typography on-surface color to be used majorly for text only when accompanied with a background.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10734:24402",
+            "com.figma.scopes": [
+              "TEXT_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:0623bb765206a6925e1a1888d8effe2102e45696/-1:-1",
+              "targetVariableName": "Neutral/Grey-1000",
+              "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+              "targetVariableSetName": "Primitive: Color"
+            }
+          }
+        },
+        "on-surface-dynamic": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1568627506494522,
+              0.1568627506494522,
+              0.1568627506494522
+            ],
+            "alpha": 1,
+            "hex": "#282828"
+          },
+          "$description": "This typography color is specifically designed for components accompanied by tertiary surface, suitable for text on tertiary surface in light mode.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:40695:15986",
+            "com.figma.scopes": [
+              "TEXT_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:0623bb765206a6925e1a1888d8effe2102e45696/-1:-1",
+              "targetVariableName": "Neutral/Grey-1000",
+              "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+              "targetVariableSetName": "Primitive: Color"
+            }
+          }
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5647059082984924,
+              0.5647059082984924,
+              0.5647059082984924
+            ],
+            "alpha": 1,
+            "hex": "#909090"
+          },
+          "$description": "Typography disabled color to be used majorly for typography in disabled states of compoenets.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10734:24403",
+            "com.figma.scopes": [
+              "TEXT_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:43b5090f2d9223a0c1264509ba97b7e38a5459d3/-1:-1",
+              "targetVariableName": "Neutral/Grey-500",
+              "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+              "targetVariableSetName": "Primitive: Color"
+            }
+          }
+        },
+        "typical": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6274510025978088,
+              0.886274516582489,
+              0.9686274528503418
+            ],
+            "alpha": 1,
+            "hex": "#A0E2F7"
+          },
+          "$description": "Typical typography color to be used to represent default state information status for typography in chips",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10734:24404",
+            "com.figma.scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "hex": "#FFFFFF"
+          },
+          "$description": "Default icon color to be applied as default state of SVG/icons in components and UI elements",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24431",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:7ef0c8a9b8d331352115684e57dde5c4cc7078ec/-1:-1",
+              "targetVariableName": "Black&White/White",
+              "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+              "targetVariableSetName": "Primitive: Color"
+            }
+          }
+        },
+        "secondary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "hex": "#FFFFFF"
+          },
+          "$description": "secondary icon colour to be applied as secondary state of SVG/icons in components and UI elements.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:68699:4",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:7ef0c8a9b8d331352115684e57dde5c4cc7078ec/-1:-1",
+              "targetVariableName": "Black&White/White",
+              "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+              "targetVariableSetName": "Primitive: Color"
+            }
+          }
+        },
+        "tertiary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.886274516582489,
+              0.886274516582489,
+              0.886274516582489
+            ],
+            "alpha": 1,
+            "hex": "#E2E2E2"
+          },
+          "$description": "tertiary icon colour to be applied as tertiary state of SVG/icons in components and UI elements",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:68699:36561",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:298531fab80e863f6db161734cecab58960e6964/-1:-1",
+              "targetVariableName": "Neutral/Grey-200",
+              "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+              "targetVariableSetName": "Primitive: Color"
+            }
+          }
+        },
+        "on-surface": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1568627506494522,
+              0.1568627506494522,
+              0.1568627506494522
+            ],
+            "alpha": 1,
+            "hex": "#282828"
+          },
+          "$description": "On-surface icon color to be applied majorly for SVG/icon only when accompanied with a background.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24429",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:0623bb765206a6925e1a1888d8effe2102e45696/-1:-1",
+              "targetVariableName": "Neutral/Grey-1000",
+              "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+              "targetVariableSetName": "Primitive: Color"
+            }
+          }
+        },
+        "on-surface-dynamic": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1568627506494522,
+              0.1568627506494522,
+              0.1568627506494522
+            ],
+            "alpha": 1,
+            "hex": "#282828"
+          },
+          "$description": "This colour is specifically designed for icons appearing on tertiary surfaces",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:40695:15992",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:0623bb765206a6925e1a1888d8effe2102e45696/-1:-1",
+              "targetVariableName": "Neutral/Grey-1000",
+              "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+              "targetVariableSetName": "Primitive: Color"
+            }
+          }
+        },
+        "action-primary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.40784314274787903,
+              0.9215686321258545,
+              0.6980392336845398
+            ],
+            "alpha": 1,
+            "hex": "#68EBB2"
+          },
+          "$description": "Primary-action icon color to be applied only for all primary clickable SVG/icon actions in UI such as CTA",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24426",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        },
+        "action-secondary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.40784314274787903,
+              0.9215686321258545,
+              0.6980392336845398
+            ],
+            "alpha": 1,
+            "hex": "#68EBB2"
+          },
+          "$description": "Secondary-action icon color to be applied only for all secondary clickable SVG/icon actions in UI such as radio, toggle, CTA and component icon color.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24427",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        },
+        "action-tertiary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.40784314274787903,
+              0.9215686321258545,
+              0.6980392336845398
+            ],
+            "alpha": 1,
+            "hex": "#68EBB2"
+          },
+          "$description": "Tertiary-action icon color to be applied only for all clickable icon in UI such as upload actions SVG/icon.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24428",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5647059082984924,
+              0.5647059082984924,
+              0.5647059082984924
+            ],
+            "alpha": 1,
+            "hex": "#909090"
+          },
+          "$description": "Disabled icon color to be used majorly for SVG/icons in disabled states of components.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24430",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:43b5090f2d9223a0c1264509ba97b7e38a5459d3/-1:-1",
+              "targetVariableName": "Neutral/Grey-500",
+              "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+              "targetVariableSetName": "Primitive: Color"
+            }
+          }
+        },
+        "positive": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6274510025978088,
+              0.886274516582489,
+              0.9686274528503418
+            ],
+            "alpha": 1,
+            "hex": "#A0E2F7"
+          },
+          "$description": "Positive icon color to be applied for positive states of SVG/icons",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24424",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        },
+        "negative": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6274510025978088,
+              0.886274516582489,
+              0.9686274528503418
+            ],
+            "alpha": 1,
+            "hex": "#A0E2F7"
+          },
+          "$description": "Negative icon color to be applied for negative states of SVG/icons",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24423",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        },
+        "warning": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6274510025978088,
+              0.886274516582489,
+              0.9686274528503418
+            ],
+            "alpha": 1,
+            "hex": "#A0E2F7"
+          },
+          "$description": "Warning icon color to be applied for warning states of SVG/icons",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24425",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        },
+        "typical": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6274510025978088,
+              0.886274516582489,
+              0.9686274528503418
+            ],
+            "alpha": 1,
+            "hex": "#A0E2F7"
+          },
+          "$description": "Typical icon color to be used to represent default state information status for SVG/icons in chips",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24432",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "stroke": {
+        "default": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9764705896377563,
+              0.9764705896377563,
+              0.9764705896377563
+            ],
+            "alpha": 1,
+            "hex": "#F9F9F9"
+          },
+          "$description": "Default stroke color to be used as default color on component/UI element borders",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24433",
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:5647bdfc57f411acaaea8ea3013fdf17b0da63f3/-1:-1",
+              "targetVariableName": "Neutral/Grey-50",
+              "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+              "targetVariableSetName": "Primitive: Color"
+            }
+          }
+        },
+        "selected": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.40784314274787903,
+              0.9215686321258545,
+              0.6980392336845398
+            ],
+            "alpha": 1,
+            "hex": "#68EBB2"
+          },
+          "$description": "Selected stroke color to be used only for selected state of component/UI element borders",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24434",
+            "com.figma.scopes": [
+              "STROKE"
+            ]
+          }
+        },
+        "secondary-selected": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.40784314274787903,
+              0.9215686321258545,
+              0.6980392336845398
+            ],
+            "alpha": 1,
+            "hex": "#68EBB2"
+          },
+          "$description": "Secondary-Selected color to be used only as stroke color for container tab",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24435",
+            "com.figma.scopes": [
+              "STROKE"
+            ]
+          }
+        },
+        "hover": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.40784314274787903,
+              0.9215686321258545,
+              0.6980392336845398
+            ],
+            "alpha": 1,
+            "hex": "#68EBB2"
+          },
+          "$description": "Hover stroke color to be used only for hover state of component/UI element borders",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24436",
+            "com.figma.scopes": [
+              "STROKE"
+            ]
+          }
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5647059082984924,
+              0.5647059082984924,
+              0.5647059082984924
+            ],
+            "alpha": 1,
+            "hex": "#909090"
+          },
+          "$description": "Disabled stroke color to be used only for disasbled state of component/UI element borders",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24437",
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:43b5090f2d9223a0c1264509ba97b7e38a5459d3/-1:-1",
+              "targetVariableName": "Neutral/Grey-500",
+              "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+              "targetVariableSetName": "Primitive: Color"
+            }
+          }
+        },
+        "active": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "hex": "#FFFFFF"
+          },
+          "$description": "Active stroke color to be used only for active state of component/UI element borders such as text field",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24438",
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:7ef0c8a9b8d331352115684e57dde5c4cc7078ec/-1:-1",
+              "targetVariableName": "Black&White/White",
+              "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+              "targetVariableSetName": "Primitive: Color"
+            }
+          }
+        },
+        "negative": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6274510025978088,
+              0.886274516582489,
+              0.9686274528503418
+            ],
+            "alpha": 0.25,
+            "hex": "#A0E2F7"
+          },
+          "$description": "Stroke-negative color to be used only for the component/UI element borders which has support-negative-neutral background color.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:69725:786",
+            "com.figma.scopes": [
+              "STROKE"
+            ]
+          }
+        },
+        "positive": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6274510025978088,
+              0.886274516582489,
+              0.9686274528503418
+            ],
+            "alpha": 0.25,
+            "hex": "#A0E2F7"
+          },
+          "$description": "Stroke-positive color to be used only for the component/UI element borders which has support-positive-neutral background color.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:69725:785",
+            "com.figma.scopes": [
+              "STROKE"
+            ]
+          }
+        },
+        "warning": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6274510025978088,
+              0.886274516582489,
+              0.9686274528503418
+            ],
+            "alpha": 0.25,
+            "hex": "#A0E2F7"
+          },
+          "$description": "Stroke-warning color to be used only for the component/UI element borders which has support -warning-neutral background color.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:69725:784",
+            "com.figma.scopes": [
+              "STROKE"
+            ]
+          }
+        },
+        "typical": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6274510025978088,
+              0.886274516582489,
+              0.9686274528503418
+            ],
+            "alpha": 0.25,
+            "hex": "#A0E2F7"
+          },
+          "$description": "Stroke-typical color to be used only for the component/UI element borders which has support-typical-neutral background color.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:69725:788",
+            "com.figma.scopes": [
+              "STROKE"
+            ]
+          }
+        },
+        "info": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 0.25,
+            "hex": "#FFFFFF"
+          },
+          "$description": "Stroke-info color to be used only for the component/UI element borders which has secondary grey background color.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:69725:787",
+            "com.figma.scopes": [
+              "STROKE"
+            ]
+          }
+        }
+      },
+      "neutral": {
+        "neutral-1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0470588244497776,
+              0.062745101749897,
+              0.08235294371843338
+            ],
+            "alpha": 1,
+            "hex": "#0C1015"
+          },
+          "$description": "Neutral-1 color to be used only as surface color for background in various UI elements",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24417",
+            "com.figma.scopes": [
+              "ALL_FILLS",
+              "STROKE"
+            ]
+          }
+        },
+        "neutral-2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0470588244497776,
+              0.062745101749897,
+              0.08235294371843338
+            ],
+            "alpha": 1,
+            "hex": "#0C1015"
+          },
+          "$description": "Neutral-2 color to be used only as surface color for background in various UI elements",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24418",
+            "com.figma.scopes": [
+              "ALL_FILLS",
+              "STROKE"
+            ]
+          }
+        },
+        "neutral-3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0470588244497776,
+              0.062745101749897,
+              0.08235294371843338
+            ],
+            "alpha": 1,
+            "hex": "#0C1015"
+          },
+          "$description": "Neutral-3 color to be used only as surface color for background in various UI elements",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24419",
+            "com.figma.scopes": [
+              "ALL_FILLS",
+              "STROKE"
+            ]
+          }
+        },
+        "neutral-4": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0470588244497776,
+              0.062745101749897,
+              0.08235294371843338
+            ],
+            "alpha": 1,
+            "hex": "#0C1015"
+          },
+          "$description": "Neutral-4 color to be used only as surface color for background in various UI elements",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24420",
+            "com.figma.scopes": [
+              "ALL_FILLS",
+              "STROKE"
+            ]
+          }
+        },
+        "neutral-5": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0470588244497776,
+              0.062745101749897,
+              0.08235294371843338
+            ],
+            "alpha": 1,
+            "hex": "#0C1015"
+          },
+          "$description": "Neutral-5 color to be used only as surface color\nfor background in various UI elements",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24421",
+            "com.figma.scopes": [
+              "ALL_FILLS",
+              "STROKE"
+            ]
+          }
+        },
+        "neutral-6": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0470588244497776,
+              0.062745101749897,
+              0.08235294371843338
+            ],
+            "alpha": 1,
+            "hex": "#0C1015"
+          },
+          "$description": "Neutral-6 color to be used only as surface color\nfor background in various UI elements",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24422",
+            "com.figma.scopes": [
+              "ALL_FILLS",
+              "STROKE"
+            ]
+          }
+        }
+      },
+      "support": {
+        "negative": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6274510025978088,
+              0.886274516582489,
+              0.9686274528503418
+            ],
+            "alpha": 1,
+            "hex": "#A0E2F7"
+          },
+          "$description": "Negative support color to be used to represent negative state information status for typography and component surface",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24439",
+            "com.figma.scopes": [
+              "ALL_FILLS",
+              "STROKE"
+            ]
+          }
+        },
+        "positive": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6274510025978088,
+              0.886274516582489,
+              0.9686274528503418
+            ],
+            "alpha": 1,
+            "hex": "#A0E2F7"
+          },
+          "$description": "Positive support color to be used to represent positive state information status for typography and component surface",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24440",
+            "com.figma.scopes": [
+              "ALL_FILLS",
+              "STROKE"
+            ]
+          }
+        },
+        "warning": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6274510025978088,
+              0.886274516582489,
+              0.9686274528503418
+            ],
+            "alpha": 1,
+            "hex": "#A0E2F7"
+          },
+          "$description": "Warning support color to be used to represent warning state information status for typography and component surface",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24441",
+            "com.figma.scopes": [
+              "ALL_FILLS",
+              "STROKE"
+            ]
+          }
+        },
+        "variable": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6274510025978088,
+              0.886274516582489,
+              0.9686274528503418
+            ],
+            "alpha": 1,
+            "hex": "#A0E2F7"
+          },
+          "$description": "Variable support color to be used to represent variable information status for typography and component surface",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24442",
+            "com.figma.scopes": [
+              "ALL_FILLS",
+              "STROKE"
+            ]
+          }
+        },
+        "typical": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6274510025978088,
+              0.886274516582489,
+              0.9686274528503418
+            ],
+            "alpha": 1,
+            "hex": "#A0E2F7"
+          },
+          "$description": "Typical support color to be used to represent default state information status for component surface such as chips",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24443",
+            "com.figma.scopes": [
+              "ALL_FILLS",
+              "STROKE"
+            ]
+          }
+        },
+        "negative-neutral": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0470588244497776,
+              0.062745101749897,
+              0.08235294371843338
+            ],
+            "alpha": 1,
+            "hex": "#0C1015"
+          },
+          "$description": "Negative-neutral support color to be used to represent warning state information status for typography and component surface",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24444",
+            "com.figma.scopes": [
+              "ALL_FILLS",
+              "STROKE"
+            ]
+          }
+        },
+        "positive-neutral": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0470588244497776,
+              0.062745101749897,
+              0.08235294371843338
+            ],
+            "alpha": 1,
+            "hex": "#0C1015"
+          },
+          "$description": "Positive-neutral support color to be used to represent warning state information status for typography and component surface",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24445",
+            "com.figma.scopes": [
+              "ALL_FILLS",
+              "STROKE"
+            ]
+          }
+        },
+        "warning-neutral": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0470588244497776,
+              0.062745101749897,
+              0.08235294371843338
+            ],
+            "alpha": 1,
+            "hex": "#0C1015"
+          },
+          "$description": "Warning-neutral support color to be used to represent warning state information status for typography and component surface",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24446",
+            "com.figma.scopes": [
+              "ALL_FILLS",
+              "STROKE"
+            ]
+          }
+        },
+        "typical-neutral": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0470588244497776,
+              0.062745101749897,
+              0.08235294371843338
+            ],
+            "alpha": 1,
+            "hex": "#0C1015"
+          },
+          "$description": "Typical-neutral support color to be used to represent default state information status for typography and component surface such as chips",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:10736:24447",
+            "com.figma.scopes": [
+              "ALL_FILLS",
+              "STROKE"
+            ]
+          }
+        }
+      },
+      "dataViz": {
+        "cat": {
+          "DataVis-1": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.772549033164978,
+                0.47058823704719543,
+                0.8274509906768799
+              ],
+              "alpha": 1,
+              "hex": "#C578D3"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:4656",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.8470588326454163,
+                0.27450981736183167,
+                0.27450981736183167
+              ],
+              "alpha": 1,
+              "hex": "#D84646"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5217",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-3": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.32156863808631897,
+                0.45098039507865906,
+                0.800000011920929
+              ],
+              "alpha": 1,
+              "hex": "#5273CC"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5218",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-4": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.8470588326454163,
+                0.4901960790157318,
+                0.13725490868091583
+              ],
+              "alpha": 1,
+              "hex": "#D87D23"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5219",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-5": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.16078431904315948,
+                0.6470588445663452,
+                0.5921568870544434
+              ],
+              "alpha": 1,
+              "hex": "#29A597"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5220",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-6": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.15294118225574493,
+                0.3137255012989044,
+                0.7607843279838562
+              ],
+              "alpha": 1,
+              "hex": "#2750C2"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5221",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-7": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.6274510025978088,
+                0.20000000298023224,
+                0.20000000298023224
+              ],
+              "alpha": 1,
+              "hex": "#A03333"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5222",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          }
+        },
+        "seq": {
+          "DataVis-1-1": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.4117647111415863,
+                0.14901961386203766,
+                0.4588235318660736
+              ],
+              "alpha": 1,
+              "hex": "#692675"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5231",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-1-2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.5882353186607361,
+                0.21176470816135406,
+                0.6549019813537598
+              ],
+              "alpha": 1,
+              "hex": "#9636A7"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5232",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-1-3": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.7176470756530762,
+                0.34117648005485535,
+                0.7843137383460999
+              ],
+              "alpha": 1,
+              "hex": "#B757C8"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5233",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-1-4": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.772549033164978,
+                0.47058823704719543,
+                0.8274509906768799
+              ],
+              "alpha": 1,
+              "hex": "#C578D3"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5234",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-1-5": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.8039215803146362,
+                0.5411764979362488,
+                0.8509804010391235
+              ],
+              "alpha": 1,
+              "hex": "#CD8AD9"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5235",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-1-6": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.8509804010391235,
+                0.6470588445663452,
+                0.886274516582489
+              ],
+              "alpha": 1,
+              "hex": "#D9A5E2"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5236",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-1-7": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.8941176533699036,
+                0.7529411911964417,
+                0.9215686321258545
+              ],
+              "alpha": 1,
+              "hex": "#E4C0EB"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5237",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-2-1": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.4313725531101227,
+                0.09019608050584793,
+                0.09019608050584793
+              ],
+              "alpha": 1,
+              "hex": "#6E1717"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5238",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-2-2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.615686297416687,
+                0.12941177189350128,
+                0.12941177189350128
+              ],
+              "alpha": 1,
+              "hex": "#9D2121"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5239",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-2-3": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.800000011920929,
+                0.16862745583057404,
+                0.16862745583057404
+              ],
+              "alpha": 1,
+              "hex": "#CC2B2B"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5240",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-2-4": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.8470588326454163,
+                0.27450981736183167,
+                0.27450981736183167
+              ],
+              "alpha": 1,
+              "hex": "#D84646"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5241",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-2-5": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.8666666746139526,
+                0.37254902720451355,
+                0.37254902720451355
+              ],
+              "alpha": 1,
+              "hex": "#DD5F5F"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5242",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-2-6": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.8980392217636108,
+                0.5176470875740051,
+                0.5176470875740051
+              ],
+              "alpha": 1,
+              "hex": "#E58484"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5243",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-2-7": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.929411768913269,
+                0.6627451181411743,
+                0.6627451181411743
+              ],
+              "alpha": 1,
+              "hex": "#EDA9A9"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5244",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-5-1": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.07450980693101883,
+                0.2980392277240753,
+                0.2705882489681244
+              ],
+              "alpha": 1,
+              "hex": "#134C45"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5245",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-5-2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.10588235408067703,
+                0.4274509847164154,
+                0.38823530077934265
+              ],
+              "alpha": 1,
+              "hex": "#1B6D63"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5246",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-5-3": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.13725490868091583,
+                0.5529412031173706,
+                0.5058823823928833
+              ],
+              "alpha": 1,
+              "hex": "#238D81"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5247",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-5-4": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.16078431904315948,
+                0.6470588445663452,
+                0.5921568870544434
+              ],
+              "alpha": 1,
+              "hex": "#29A597"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5248",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-5-5": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.1921568661928177,
+                0.7686274647712708,
+                0.7019608020782471
+              ],
+              "alpha": 1,
+              "hex": "#31C4B3"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5249",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-5-6": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.3607843220233917,
+                0.8392156958580017,
+                0.7843137383460999
+              ],
+              "alpha": 1,
+              "hex": "#5CD6C8"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5250",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-5-7": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.5529412031173706,
+                0.886274516582489,
+                0.8470588326454163
+              ],
+              "alpha": 1,
+              "hex": "#8DE2D8"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5251",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-6-1": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.07058823853731155,
+                0.14901961386203766,
+                0.35686275362968445
+              ],
+              "alpha": 1,
+              "hex": "#12265B"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5252",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-6-2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.10196078568696976,
+                0.21176470816135406,
+                0.5137255191802979
+              ],
+              "alpha": 1,
+              "hex": "#1A3683"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5253",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-6-3": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.13333334028720856,
+                0.27450981736183167,
+                0.6666666865348816
+              ],
+              "alpha": 1,
+              "hex": "#2246AA"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5254",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-6-4": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.15294118225574493,
+                0.3137255012989044,
+                0.7607843279838562
+              ],
+              "alpha": 1,
+              "hex": "#2750C2"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5255",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-6-5": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.21960784494876862,
+                0.3843137323856354,
+                0.8470588326454163
+              ],
+              "alpha": 1,
+              "hex": "#3862D8"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5256",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-6-6": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.4000000059604645,
+                0.5254902243614197,
+                0.8823529481887817
+              ],
+              "alpha": 1,
+              "hex": "#6686E1"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5257",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "DataVis-6-7": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.5803921818733215,
+                0.6705882549285889,
+                0.9176470637321472
+              ],
+              "alpha": 1,
+              "hex": "#94ABEA"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:5258",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          }
+        }
+      },
+      "state": {
+        "selected": {
+          "primary-hover": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.5686274766921997,
+                0.9529411792755127,
+                0.7843137383460999
+              ],
+              "alpha": 0.20000000298023224,
+              "hex": "#91F3C8"
+            },
+            "$description": "Hover/Focus color to be applied for hover state\nin interaction of components",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40695:4658",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "primary-pressed": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.8117647171020508,
+                1,
+                0.9176470637321472
+              ],
+              "alpha": 1,
+              "hex": "#CFFFEA"
+            },
+            "$description": "Pressed color to be applied on click/press interaction \nwith components such as menu item, and to show progress on components like secondary button, content slider",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40879:23032",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "secondary-hover": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0313725508749485,
+                0.09803921729326248,
+                0.09803921729326248
+              ],
+              "alpha": 1,
+              "hex": "#081919"
+            },
+            "$description": "Secondary - Hover/ Focus/ Selected color to be applied for hover state\nof components such as file uploader and active container tab",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40879:23033",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "secondary-pressed": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.08235294371843338,
+                0.29411765933036804,
+                0.24705882370471954
+              ],
+              "alpha": 1,
+              "hex": "#154B3F"
+            },
+            "$description": "Secondary-Pressed to be applied for stroke of hover state interaction of file uploader",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40879:23034",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          },
+          "visited-textlink": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.47058823704719543,
+                0.05098039284348488,
+                0.7333333492279053
+              ],
+              "alpha": 1,
+              "hex": "#780DBB"
+            },
+            "$description": "Visited-textlink color to be applied for visited state in typography such as breadcrumb",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40879:23035",
+              "com.figma.scopes": [
+                "ALL_FILLS"
+              ]
+            }
+          }
+        },
+        "unselected": {
+          "default": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.5647059082984924,
+                0.5647059082984924,
+                0.5647059082984924
+              ],
+              "alpha": 1,
+              "hex": "#909090"
+            },
+            "$description": "Unselected-Default to be applied as complimentry surface colour of components for unselected states",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40879:23036",
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:43b5090f2d9223a0c1264509ba97b7e38a5459d3/-1:-1",
+                "targetVariableName": "Neutral/Grey-500",
+                "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+                "targetVariableSetName": "Primitive: Color"
+              }
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.7058823704719543,
+                0.7058823704719543,
+                0.7058823704719543
+              ],
+              "alpha": 0.20000000298023224,
+              "hex": "#B4B4B4"
+            },
+            "$description": "Unselected-Hover/Focus color to be applied for hover state interaction of unselected components",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40879:23037",
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.7058823704719543,
+                0.7058823704719543,
+                0.7058823704719543
+              ],
+              "alpha": 0.25,
+              "hex": "#B4B4B4"
+            },
+            "$description": "Unselected- Pressed color to be applied for click/press interaction with unselected components such as toggle, radio item and checkbox",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40879:23038",
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "disabled": {
+          "default": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.5647059082984924,
+                0.5647059082984924,
+                0.5647059082984924
+              ],
+              "alpha": 1,
+              "hex": "#909090"
+            },
+            "$description": "Disabled-Default to be applied as backgrounds of disabled components",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:72815:87987",
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:43b5090f2d9223a0c1264509ba97b7e38a5459d3/-1:-1",
+                "targetVariableName": "Neutral/Grey-500",
+                "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+                "targetVariableSetName": "Primitive: Color"
+              }
+            }
+          },
+          "surface": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.250980406999588,
+                0.250980406999588,
+                0.250980406999588
+              ],
+              "alpha": 1,
+              "hex": "#404040"
+            },
+            "$description": "Disabled-Surface to be applied as surfaces/ backgrounds of disabled components",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:40879:23041",
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:04b38245c3e16daa7576088be26acd334ea4619e/-1:-1",
+                "targetVariableName": "Neutral/Grey-900",
+                "targetVariableSetId": "VariableCollectionId:72f7d57de63846dc8adb7787a37e252f2ebfe5da/-1:-1",
+                "targetVariableSetName": "Primitive: Color"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$extensions": {
+    "com.figma.modeName": "High Contrast Mode"
+  }
+}

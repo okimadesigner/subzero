@@ -37,6 +37,6 @@
 ## Revamp and deliverables
 
 - The repo is plain HTML, CSS, and JavaScript with no package manifest or build step. [`README.md`](../../README.md) and [`serve.py`](../../serve.py) describe the current setup.
-- The component grid lists 40 entries. In [`../../js/pages.js`](../../js/pages.js), only Button routes to the playground; the other cards show an “Opening …” toast rather than opening a detail page.
+- The component grid lists 40 entries. Button now links to `/components/button/`; other entries are marked Coming soon until their documentation pages are built.
 - `inventory.csv` is not complete yet. The Storybook base is now settled, but the live component list and Figma variable exports are still missing. Candidate matches and source-only entries are listed in [`conflicts.md`](./conflicts.md); no item has been added or dropped.
-- The installed package’s full props and variants, story args, live component sections, and Figma variable export still need verification before building.
+- The Button page is grounded in the installed package declarations, Storybook stories, the inspected Figma Button frame, and the supplied variable exports. Exact token-to-Button assignments and several Figma-to-package mappings remain unresolved and are marked **MISSING** on the page.

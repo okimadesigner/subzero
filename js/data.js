@@ -12,7 +12,7 @@ SZ.LINKS = {
   getStarted: '#/start',
   components: '#/components',
   figmaCommunity: '#/start/designers',
-  storybook: '#/components/playground'
+  storybook: '/components/button/'
 };
 
 /* ---------- Hero copy ----------
@@ -84,7 +84,7 @@ SZ.NAV = {
         { t: 'Inputs', d: 'Input field, amount input, switch', href: '#/components/inputs' },
         { t: 'Data display', d: 'Cards, list row, tag', href: '#/components/data' },
         { t: 'Navigation', d: 'App bar, tabs, bottom navigation', href: '#/components/navigation' },
-        { t: 'Playground', d: 'Change props, see the code', href: '#/components/playground' }
+        { t: 'Button', d: 'Explore design, code, and accessibility guidance', href: '/components/button/' }
       ],
       feature: { tag: 'All components', t: 'Every building block', d: 'Browse component details, variants and examples.', href: '#/components' }
     } },
@@ -103,7 +103,7 @@ SZ.NAV = {
       cols: 1,
       links: [
         { t: 'Designer setup', d: 'Figma library setup guide', href: '#/start/designers' },
-        { t: 'Developer guide', d: 'Install steps and component playground', href: '#/start/developers' },
+        { t: 'Developer guide', d: 'Install steps and the Button example', href: '#/start/developers' },
         { t: 'Release notes', d: 'Every update, by platform', href: '#/releases' },
         { t: 'Contribute', d: 'Propose a component or report an issue', href: '#/contribute' }
       ]
@@ -506,7 +506,7 @@ SZ.RELEASES = {
 SZ.START = {
   title: 'Get started',
   h1: ['Start with', 'Subzero.'],
-  lead: 'Design-system guidance for Figma, install guides for web, Android and iOS, and an interactive component playground.',
+  lead: 'Design-system guidance for Figma, install guides for web, Android and iOS, and an interactive Button playground.',
   paths: [
     { id: 'designers', logo: 'figma', t: 'Designers', d: 'Figma library', href: '#/start/designers' },
     { id: 'web', logo: 'web', t: 'Web', d: 'React', href: '#/start/web' },
@@ -526,7 +526,7 @@ SZ.START = {
   developers: {
     k: 'For developers', t: 'Developer’s Toolkit',
     p: 'Subzero is a collection of guidelines and components shared by designers and developers, so Axis Bank customers get one seamless experience.',
-    card: { logo: 'storybook', t: 'Component playground', d: 'Explore interactive component variants and code examples.', cta: 'Open the playground', link: 'storybook' },
+    card: { logo: 'storybook', t: 'Button component', d: 'Explore the interactive Button example and its documentation.', cta: 'Open Button docs', link: 'storybook' },
     setupT: 'How to set up and install Subzero',
     setupP: 'Everything you need to get up and running as a developer.',
     releaseT: 'Release notes',

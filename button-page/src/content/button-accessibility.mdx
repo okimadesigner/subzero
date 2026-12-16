@@ -1,0 +1,27 @@
+### Keyboard
+
+**Draft.** The preview uses a native button through `DsButton`. Keyboard behavior and the package's focus treatment still need a component-specific review.
+
+| Input | Expected behavior | Status |
+| --- | --- | --- |
+| Tab | Move focus to the enabled Button. | Verify |
+| Enter or Space | Activate the focused Button. | Verify |
+| Disabled | Do not activate the Button. | Verify |
+
+### Screen reader
+
+The rendered name and state for each Button configuration are **MISSING** until checked with a screen reader. Keep a visible label. Icon-only Button guidance is **MISSING**.
+
+### Contrast and themes
+
+The supplied Figma exports include light, dark, and high-contrast color values. The Button-specific foreground and background mapping, and contrast results for each state, are **MISSING**.
+
+### Text size and touch target
+
+The site offers three text scales. Whether SubZero scales Button label text independently of the Button `size` prop is **MISSING**. The playground keeps those controls separate and does not override Button typography.
+
+Figma frame heights are 56 px, 44 px, and 34 px. The interactive hit-region size is **MISSING**.
+
+### Test status
+
+Automated axe-core WCAG 2.2 A/AA checks on 2026-12-16 found no violations on all four tabs in light theme, plus the Overview in dark and high-contrast themes, at a 360 px viewport. Other theme-and-tab combinations were not scanned. Manual keyboard, screen-reader, contrast-ratio, and touch-target checks remain **Draft** and need review before release.

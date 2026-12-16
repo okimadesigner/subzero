@@ -4,7 +4,7 @@
 
 Subzero is the design system behind Axis Bank's digital products. This site is its front door: a scroll-driven story that opens on the Subzero mark, assembles a banking screen from foundations and components, and ends in the code beneath it. It is also a working argument for the system itself. If a page on this site can be calm, consistent and precise using only the tokens, then so can a product.
 
-Plain HTML, CSS and JavaScript with GSAP and ScrollTrigger. No build step, no framework, no network calls at runtime.
+The root experience remains plain HTML, CSS and JavaScript with GSAP and ScrollTrigger. The Button documentation is a separate Astro build that renders the published React component and generates its API and token data from source files.
 
 ---
 
@@ -32,7 +32,7 @@ The logo, the scroll animation and the inspector all tell that one story. Anythi
 Every value, named once. Colour, typography, spacing, corner radius, borders and elevation, all read live from the token file and ready to copy. Includes a colour explorer, a type scale that follows your text, a spacing ladder from deepfreeze to plasma, and live radius, border and elevation specimens.
 
 ### Components
-Every building block, browsable by type (Actions, Feedback, Inputs, Data display, Navigation) with a playground to change props and see the code.
+The component grid lists 40 entries. Button links to its full documentation page, with a live package-backed playground and Overview, Design, Code and Accessibility tabs. Other entries are marked Coming soon.
 
 ### AI ready
 Subzero is structured so people and AI tools build by the same rules. An animated loan-journey chat (thinking, loading, offer) shows what that looks like in a real banking flow, using the Subzero components themselves.

@@ -207,7 +207,7 @@
 
   /* ---------- Components ---------- */
   const CL = [
-    ['Button', 'actions', 'Primary, secondary and tertiary actions'], ['Button group', 'actions', 'Two or three actions side by side'], ['Hyperlink', 'actions', 'Inline links in text'], ['Chip', 'actions', 'Filters and quick choices'],
+    ['Button', 'actions', 'Action control · documentation available'], ['Button group', 'actions', 'Two or three actions side by side'], ['Hyperlink', 'actions', 'Inline links in text'], ['Chip', 'actions', 'Filters and quick choices'],
     ['Input field', 'inputs', 'Text entry with label and help'], ['Amount input', 'inputs', 'Rupee amounts with words below'], ['Search', 'inputs', 'Find within a list or the app'], ['Checkbox', 'inputs', 'Pick any number of options'], ['Radio button', 'inputs', 'Pick exactly one option'], ['Switch', 'inputs', 'Turn a setting on or off'], ['Toggle', 'inputs', 'Switch between two views'], ['Slider', 'inputs', 'Choose a value in a range'], ['Date picker', 'inputs', 'Pick a date or a range'], ['File uploader', 'inputs', 'Add documents and photos'], ['Segmented control', 'inputs', 'Switch between related views'],
     ['App bar', 'navigation', 'Title and actions at the top'], ['Header', 'navigation', 'Page title with context'], ['Bottom navigation', 'navigation', 'Main sections of the app'], ['Side navigation', 'navigation', 'Sections on larger screens'], ['Tabs', 'navigation', 'Switch content in place'], ['Breadcrumb', 'navigation', 'Show where you are'], ['Menu', 'navigation', 'A list of actions'],
     ['Toast', 'feedback', 'Short confirmation that goes away'], ['Tooltip', 'feedback', 'A hint on press or hover'], ['Dialog', 'feedback', 'Ask before something important'], ['Bottom sheet', 'feedback', 'Extra options from below'], ['Loaders', 'feedback', 'Show that something is working'], ['Progress tracker', 'feedback', 'Steps in a longer journey'], ['Onboarding and coachmark', 'feedback', 'Point out what is new'],
@@ -215,7 +215,6 @@
   ];
   const ln = (w, c) => `<div class="xln" style="width:${w}px${c ? ';background:' + c : ''}"></div>`;
   const PV = {
-    'Button': `<div class="xv" style="flex-direction:column"><div class="xb">Continue</div><div class="xb o">Cancel</div></div>`,
     'Button group': `<div class="xv"><div class="xb o">Back</div><div class="xb">Continue</div></div>`,
     'Hyperlink': `<div class="xv" style="font:400 14px Lato;color:#282828">Read the <span style="color:#97144D;font-weight:700;text-decoration:underline">terms</span> first</div>`,
     'Chip': `<div class="xv"><div class="xc on">All</div><div class="xc">UPI</div><div class="xc">Cards</div></div>`,
@@ -258,7 +257,13 @@
   };
   let ccat = 'all';
   const CATS = ['actions', 'inputs', 'navigation', 'feedback', 'data'];
-  $('#cgrid').innerHTML = CL.map(([n, c, d]) => `<button class="cc" data-c="${c}" data-n="${n.toLowerCase()}" ${n === 'Button' ? 'data-go="/button-pilot/"' : `data-toast="Opening ${n}"`}><div class="cpv">${PV[n] || ''}</div><div class="cb"><div class="row"><b>${n}</b></div><small>${d}</small></div></button>`).join('');
+  $('#cgrid').innerHTML = CL.map(([n, c, d]) => {
+    const built = n === 'Button';
+    const label = built ? d : 'Coming soon';
+    const destination = built ? '/components/button/' : '#/components';
+    const status = built ? '' : `data-toast="Coming soon: ${n}"`;
+    return `<a class="cc" href="${destination}" data-c="${c}" data-n="${n.toLowerCase()}" aria-label="${n}, ${built ? 'open documentation' : 'coming soon'}" ${status}><div class="cpv">${PV[n] || ''}</div><div class="cb"><div class="row"><b>${n}</b></div><small>${label}</small></div></a>`;
+  }).join('');
   const cfilter = () => {
     const q = $('#cq').value.trim().toLowerCase();
     let n = 0;
@@ -296,62 +301,6 @@
     });
   });
   $('#cq').addEventListener('input', cfilter);
-
-  /* Button playground */
-  const ST = { variant: 'primary', size: 'large', state: 'default', icon: 'none', label: 'Continue' };
-  let prevCode = [], ctab = 'react';
-  const VERBS = ['add', 'apply', 'book', 'buy', 'cancel', 'change', 'check', 'choose', 'close', 'confirm', 'continue', 'copy', 'create', 'download', 'edit', 'enable', 'explore', 'find', 'get', 'go', 'invest', 'learn', 'log', 'make', 'manage', 'open', 'pay', 'proceed', 'read', 'recharge', 'remove', 'request', 'retry', 'review', 'save', 'see', 'select', 'send', 'set', 'share', 'show', 'sign', 'start', 'submit', 'top', 'track', 'transfer', 'try', 'update', 'upload', 'verify', 'view', 'withdraw'];
-  const pbtn = $('#pbtn');
-  function pgRender(flash = true) {
-    const lab = ST.label.trim() || 'Continue';
-    pbtn.className = `szb v-${ST.variant} s-${ST.size} st-${ST.state}`;
-    const ic = `<svg class="i" style="width:1.1em;height:1.1em"><use href="#i-arrow"/></svg>`;
-    pbtn.innerHTML = (ST.icon === 'leading' ? ic.replace('i-arrow', 'i-wallet') : '') + `<span>${lab.replace(/</g, '&lt;')}</span>` + (ST.icon === 'trailing' ? ic : '');
-    $('#selnm').textContent = `Button / ${cap(ST.variant)} / ${cap(ST.size)}`;
-    requestAnimationFrame(() => setTimeout(() => { $('#selsz').textContent = `W ${Math.round(pbtn.offsetWidth)} × H ${Math.round(pbtn.offsetHeight)}`; }, 360));
-    const L = [];
-    if (ctab === 'react') {
-      L.push(`<span class="cm">// Button configuration</span>`, `<span class="tg">import</span> { Button } <span class="tg">from</span> <span class="sv">'@am92/react-design-system'</span>;`, '', `<span class="tg">&lt;Button</span>`, `  <span class="at">variant</span>=<span class="sv">"${ST.variant}"</span>`, `  <span class="at">size</span>=<span class="sv">"${ST.size}"</span>`);
-      if (ST.icon !== 'none') L.push(`  <span class="at">icon</span>=<span class="sv">"${ST.icon === 'leading' ? 'wallet-3-line' : 'arrow-right-line'}"</span>`, `  <span class="at">iconPosition</span>=<span class="sv">"${ST.icon}"</span>`);
-      if (ST.state === 'disabled') L.push(`  <span class="at">disabled</span>`);
-      if (ST.state === 'pressed') L.push(`  <span class="cm">// pressed is a visual state, set on touch</span>`);
-      L.push(`<span class="tg">&gt;</span>`, `  ${lab.replace(/</g, '&lt;')}`, `<span class="tg">&lt;/Button&gt;</span>`);
-    } else {
-      const sz = { large: [56, 'mild', '24px', 18], medium: [48, 'mild', '24px', 16], small: [36, 'bittercold', '16px', 14] }[ST.size];
-      const bg = ST.state === 'disabled' ? 'neutral-disabled' : ST.variant === 'primary' ? 'action-primary' : 'surface';
-      L.push(`<span class="cm">/* ${cap(ST.variant)} · ${cap(ST.size)} · ${cap(ST.state)} */</span>`, `<span class="at">.sz-button</span> {`, `  <span class="at">background</span>: <span class="sv">var(--sz-colour-${bg})</span>;`, `  <span class="at">color</span>: <span class="sv">var(--sz-colour-${ST.variant === 'primary' && ST.state !== 'disabled' ? 'text-on-action' : 'action-primary'})</span>;`, `  <span class="at">height</span>: <span class="sv">${sz[0]}px</span>;`, `  <span class="at">padding-inline</span>: <span class="sv">var(--sz-spacing-${sz[1]})</span>; <span class="cm">/* ${sz[2]} */</span>`, `  <span class="at">border-radius</span>: <span class="sv">var(--sz-radius-frostbite)</span>; <span class="cm">/* 12px */</span>`, `  <span class="at">gap</span>: <span class="sv">var(--sz-spacing-glacial)</span>; <span class="cm">/* 8px */</span>`, `  <span class="at">font</span>: <span class="sv">700 ${sz[3]}px Lato</span>;`);
-      if (ST.variant === 'secondary') L.push(`  <span class="at">border</span>: <span class="sv">var(--sz-border-mildfreeze) solid var(--sz-colour-action-primary)</span>;`);
-      if (ST.variant === 'tertiary') L.push(`  <span class="at">text-transform</span>: <span class="sv">uppercase</span>; <span class="cm">/* tertiary only */</span>`);
-      L.push('}');
-    }
-    $('#code').innerHTML = L.map((l, i) => `<span class="ln${flash && prevCode.length && prevCode[i] !== l ? ' fl' : ''}">${l || ' '}</span>`).join('');
-    prevCode = L;
-    requestAnimationFrame(() => requestAnimationFrame(() => $$('#code .fl').forEach(x => x.classList.remove('fl'))));
-    const w = lab.split(/\s+/)[0].toLowerCase(), li = $('#lint');
-    let m = '';
-    if (/!/.test(lab)) m = 'Save exclamation marks for success screens';
-    else if (lab === lab.toUpperCase() && /[A-Z]/.test(lab) && ST.variant !== 'tertiary') m = 'Use sentence case. Caps are only for tertiary buttons';
-    else if (!VERBS.includes(w)) m = 'Start the label with a verb, like "Pay now"';
-    else if (lab.length > 20) m = 'Keep button labels short';
-    li.className = 'lint' + (m ? ' bad' : '');
-    li.innerHTML = m ? '⚠ ' + m : '✓ Follows the content rules';
-  }
-  $$('.props .ch', subRoot).forEach(g => g.addEventListener('click', e => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    ST[g.dataset.p] = b.dataset.v;
-    pgRender();
-  }));
-  $('#blab').addEventListener('input', e => { ST.label = e.target.value; pgRender(); });
-  $$('.ctabs [data-c]', subRoot).forEach(b => b.addEventListener('click', () => {
-    $$('.ctabs [data-c]', subRoot).forEach(x => x.setAttribute('aria-pressed', x === b));
-    ctab = b.dataset.c;
-    prevCode = [];
-    pgRender(false);
-  }));
-  $('#ccp').addEventListener('click', () => copy($('#code').innerText, 'Code'));
-  pgRender(false);
 
   /* ---------- Accessibility ---------- */
   const CK = [
@@ -406,7 +355,7 @@
 
   /* ---------- Command Palette ---------- */
   const IDX = [
-    ['Page', 'Home', 'Overview & hero'], ['Page', 'Get started', 'Figma setup, component playground, install guides'], ['Page', 'Foundations', 'Colour, type, spacing, radius'], ['Page', 'Components', '64 components · 40 documented entries'], ['Page', 'Accessibility', 'Guidelines, themes and text sizes'], ['Page', 'Content', 'Voice, tone, India rules, words'], ['Page', 'Releases', 'Release notes for web, iOS and Android'],
+    ['Page', 'Home', 'Overview & hero'], ['Page', 'Get started', 'Figma setup, Button example, install guides'], ['Page', 'Foundations', 'Colour, type, spacing, radius'], ['Page', 'Components', '64 components · 40 documented entries'], ['Page', 'Accessibility', 'Guidelines, themes and text sizes'], ['Page', 'Content', 'Voice, tone, India rules, words'], ['Page', 'Releases', 'Release notes for web, iOS and Android'],
     ['Component', 'Accordion', 'Components'], ['Component', 'Amount input', 'Components'], ['Component', 'App bar', 'Components'], ['Component', 'Avatar', 'Components'], ['Component', 'Badge', 'Components'], ['Component', 'Bank logos', 'Components'], ['Component', 'Bottom navigation', 'Components'], ['Component', 'Bottom sheet', 'Components'], ['Component', 'Breadcrumb', 'Components'], ['Component', 'Button', 'Components'], ['Component', 'Button group', 'Components'], ['Component', 'Cards', 'Components'], ['Component', 'Carousel', 'Components'], ['Component', 'Checkbox', 'Components'], ['Component', 'Chip', 'Components'], ['Component', 'Content slider', 'Components'], ['Component', 'Data tables', 'Components'], ['Component', 'Date picker', 'Components'], ['Component', 'Dialog', 'Components'], ['Component', 'Divider', 'Components'], ['Component', 'File uploader', 'Components'], ['Component', 'Header', 'Components'], ['Component', 'Hyperlink', 'Components'], ['Component', 'Input field', 'Components'], ['Component', 'List row', 'Components'], ['Component', 'Menu', 'Components'], ['Component', 'Onboarding and coachmark', 'Components'], ['Component', 'Progress tracker', 'Components'], ['Component', 'Radio button', 'Components'], ['Component', 'Search', 'Components'], ['Component', 'Segmented control', 'Components'], ['Component', 'Side navigation', 'Components'], ['Component', 'Slider', 'Components'], ['Component', 'Switch', 'Components'], ['Component', 'Tabs', 'Components'], ['Component', 'Tag', 'Components'], ['Component', 'Toast', 'Components'], ['Component', 'Toggle', 'Components'], ['Component', 'Tooltip', 'Components'], ['Component', 'Loaders', 'Components'],
     ['Token', '$sz-spacing-zero', '0px'], ['Token', '$sz-spacing-deepfreeze', '2px'], ['Token', '$sz-spacing-quickfreeze', '4px'], ['Token', '$sz-spacing-gelid', '6px'], ['Token', '$sz-spacing-glacial', '8px'], ['Token', '$sz-spacing-frostbite', '12px'], ['Token', '$sz-spacing-bittercold', '16px'], ['Token', '$sz-spacing-cool', '20px'], ['Token', '$sz-spacing-mild', '24px'], ['Token', '$sz-spacing-pleasant', '28px'], ['Token', '$sz-spacing-warm', '32px'], ['Token', '$sz-spacing-tepid', '36px'], ['Token', '$sz-spacing-tropical', '40px'], ['Token', '$sz-spacing-hot', '44px'], ['Token', '$sz-spacing-blazing', '48px'], ['Token', '$sz-spacing-molten', '64px'], ['Token', '$sz-spacing-superheated', '80px'], ['Token', '$sz-spacing-meltdown', '96px'], ['Token', '$sz-spacing-whitehot', '112px'], ['Token', '$sz-spacing-plasma', '128px'],
     ['Token', '$sz-radius-zero', '0px radius'], ['Token', '$sz-radius-quickfreeze', '4px radius'], ['Token', '$sz-radius-glacial', '8px radius'], ['Token', '$sz-radius-frostbite', '12px radius'], ['Token', '$sz-radius-mild', '24px radius'], ['Token', '$sz-radius-pill', '999px radius'],
@@ -434,8 +383,11 @@
     closeP();
     if (h[0] === 'Token') copy(h[1]);
     else if (h[0] === 'Component') {
-      location.hash = '#/components';
-      setTimeout(() => { $('#cq').value = h[1]; cfilter(); }, 40);
+      if (h[1] === 'Button') location.href = '/components/button/';
+      else {
+        location.hash = '#/components';
+        setTimeout(() => { $('#cq').value = h[1]; cfilter(); }, 40);
+      }
     } else if (h[0] === 'Page') {
       location.hash = h[1] === 'Home' ? '#/' : h[1] === 'Get started' ? '#/start' : '#/' + h[1].toLowerCase();
     } else if (FR[h[1]]) {
@@ -494,7 +446,6 @@
   const SECT = {
     foundations: { colour: 'f-colour', type: 'f-type', spacing: 'temp', radius: 'f-radius', border: 'f-border', elevation: 'f-elevation' },
     start: { designers: 'st-designers', developers: 'st-developers', web: 'st-install', android: 'st-install', ios: 'st-install' },
-    components: { playground: 'play' },
     accessibility: { coverage: 'a-coverage', themes: 'lab', research: 'a-research', guidelines: 'a-guide' },
     content: { principles: 'c-principles', voice: 'c-voice', tone: 'c-tone', india: 'c-india', words: 'c-words', skill: 'c-skill', roadmap: 'c-roadmap' }
   };
@@ -522,7 +473,6 @@
       curPage = p;
       document.title = p === 'home' ? baseTitle : (p === 'start' ? 'Get started' : cap(p)) + ' · SubZero · Axis Bank design system';
       dispatchEvent(new Event('resize'));
-      if (p === 'components') requestAnimationFrame(() => pgRender(false));
       if (p === 'foundations' || p === 'accessibility') requestAnimationFrame(() => segPlaces.forEach(fn => fn()));
       if (p === 'home') requestAnimationFrame(() => { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); });
     }

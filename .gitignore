@@ -8,3 +8,4 @@ serve.py
 .vscode/
 .DS_Store
 Thumbs.db
+.local/figma-library-url.txt

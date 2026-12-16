@@ -1,0 +1,62 @@
+{
+  "figmaNodeId": "3446:15530",
+  "libraryExport": "DsButton",
+  "package": "@am92/react-design-system@3.0.2",
+  "storybookStoryIds": [
+    "design-system-button--docs",
+    "design-system-button--button-primary",
+    "design-system-button--button-secondary",
+    "design-system-button--button-flushed",
+    "design-system-button--button-text-variant",
+    "design-system-button--button-with-icon"
+  ],
+  "status": "Draft",
+  "lastSynced": "2026-12-16",
+  "snapshot": {
+    "figmaPageName": "✅ Button",
+    "figmaVariants": [
+      "Primary",
+      "Secondary",
+      "Flushed"
+    ],
+    "figmaSizes": [
+      {
+        "name": "Large",
+        "label": "L",
+        "frameHeightPx": 56
+      },
+      {
+        "name": "Medium",
+        "label": "M",
+        "frameHeightPx": 44
+      },
+      {
+        "name": "Small",
+        "label": "S",
+        "frameHeightPx": 34
+      }
+    ],
+    "figmaStates": [
+      "Default",
+      "Loader",
+      "Hover",
+      "Focus",
+      "Pressed",
+      "Disabled"
+    ],
+    "packageVariants": [
+      "contained",
+      "text",
+      "flushed"
+    ],
+    "packageColors": [
+      "primary",
+      "secondary"
+    ],
+    "unresolvedMappings": {
+      "Primary": "MISSING",
+      "Secondary": "MISSING",
+      "Text Variant": "MISSING"
+    }
+  }
+}

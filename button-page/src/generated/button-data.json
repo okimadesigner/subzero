@@ -1,0 +1,449 @@
+{
+  "manifest": {
+    "figmaNodeId": "3446:15530",
+    "libraryExport": "DsButton",
+    "package": "@am92/react-design-system@3.0.2",
+    "storybookStoryIds": [
+      "design-system-button--docs",
+      "design-system-button--button-primary",
+      "design-system-button--button-secondary",
+      "design-system-button--button-flushed",
+      "design-system-button--button-text-variant",
+      "design-system-button--button-with-icon"
+    ],
+    "status": "Draft",
+    "lastSynced": "2026-12-16",
+    "snapshot": {
+      "figmaPageName": "✅ Button",
+      "figmaVariants": [
+        "Primary",
+        "Secondary",
+        "Flushed"
+      ],
+      "figmaSizes": [
+        {
+          "name": "Large",
+          "label": "L",
+          "frameHeightPx": 56
+        },
+        {
+          "name": "Medium",
+          "label": "M",
+          "frameHeightPx": 44
+        },
+        {
+          "name": "Small",
+          "label": "S",
+          "frameHeightPx": 34
+        }
+      ],
+      "figmaStates": [
+        "Default",
+        "Loader",
+        "Hover",
+        "Focus",
+        "Pressed",
+        "Disabled"
+      ],
+      "packageVariants": [
+        "contained",
+        "text",
+        "flushed"
+      ],
+      "packageColors": [
+        "primary",
+        "secondary"
+      ],
+      "unresolvedMappings": {
+        "Primary": "MISSING",
+        "Secondary": "MISSING",
+        "Text Variant": "MISSING"
+      }
+    }
+  },
+  "props": [
+    {
+      "name": "variant",
+      "optional": true,
+      "type": "OverridableStringUnion<\"text\" | \"outlined\" | \"contained\", ButtonPropsVariantOverrides> | undefined"
+    },
+    {
+      "name": "color",
+      "optional": true,
+      "type": "OverridableStringUnion<\"inherit\" | \"primary\" | \"secondary\" | \"success\" | \"error\" | \"info\" | \"warning\", ButtonPropsColorOverrides> | undefined"
+    },
+    {
+      "name": "size",
+      "optional": true,
+      "type": "OverridableStringUnion<\"small\" | \"medium\" | \"large\", ButtonPropsSizeOverrides> | undefined"
+    },
+    {
+      "name": "disabled",
+      "optional": true,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "loading",
+      "optional": true,
+      "type": "boolean | null | undefined"
+    },
+    {
+      "name": "autoFocus",
+      "optional": true,
+      "type": "boolean | undefined"
+    },
+    {
+      "name": "startIcon",
+      "optional": true,
+      "type": "React.ReactNode"
+    },
+    {
+      "name": "endIcon",
+      "optional": true,
+      "type": "React.ReactNode"
+    },
+    {
+      "name": "children",
+      "optional": true,
+      "type": "React.ReactNode"
+    }
+  ],
+  "colors": [
+    {
+      "label": "Action / primary",
+      "path": "sz.colour.action.primary",
+      "values": {
+        "light": "#97144D",
+        "dark": "#97144D",
+        "highContrast": "#68EBB2"
+      },
+      "description": "The primary color shall be used only for primary clickable actions in UI such as CTA"
+    },
+    {
+      "label": "Action / secondary",
+      "path": "sz.colour.action.secondary",
+      "values": {
+        "light": "#ED1164",
+        "dark": "#ED1164",
+        "highContrast": "#68EBB2"
+      },
+      "description": "The secondary color shall be used only for secondary clickable actions in UI such as text buttons, radio, toggle and components color."
+    },
+    {
+      "label": "Typography / action-primary",
+      "path": "sz.colour.typography.action-primary",
+      "values": {
+        "light": "#97144D",
+        "dark": "#FFFFFF",
+        "highContrast": "#68EBB2"
+      },
+      "description": "Typography primary-action color to be used majorly for typography clickable actions in UI such as CTA."
+    },
+    {
+      "label": "Typography / action-secondary",
+      "path": "sz.colour.typography.action-secondary",
+      "values": {
+        "light": "#ED1164",
+        "dark": "#ED1164",
+        "highContrast": "#68EBB2"
+      },
+      "description": "Typography secondary-action color to be used majorly for typography secondary clickable actions in UI such as text buttons."
+    },
+    {
+      "label": "Typography / disabled",
+      "path": "sz.colour.typography.disabled",
+      "values": {
+        "light": "#B4B4B4",
+        "dark": "#909090",
+        "highContrast": "#909090"
+      },
+      "description": "Typography disabled color to be used majorly for typography in disabled states of compoenets."
+    },
+    {
+      "label": "Icon / action-primary",
+      "path": "sz.colour.icon.action-primary",
+      "values": {
+        "light": "#97144D",
+        "dark": "#FFFFFF",
+        "highContrast": "#68EBB2"
+      },
+      "description": "Primary-action icon color to be applied only for all primary clickable SVG/icon actions in UI such as CTA"
+    },
+    {
+      "label": "Icon / action-secondary",
+      "path": "sz.colour.icon.action-secondary",
+      "values": {
+        "light": "#ED1164",
+        "dark": "#ED1164",
+        "highContrast": "#68EBB2"
+      },
+      "description": "Secondary-action icon color to be applied only for all secondary clickable SVG/icon actions in UI such as radio, toggle, CTA and component icon color."
+    },
+    {
+      "label": "Icon / disabled",
+      "path": "sz.colour.icon.disabled",
+      "values": {
+        "light": "#B4B4B4",
+        "dark": "#909090",
+        "highContrast": "#909090"
+      },
+      "description": "Disabled icon color to be used majorly for SVG/icons in disabled states of components."
+    },
+    {
+      "label": "State / selected / primary-hover",
+      "path": "sz.colour.state.selected.primary-hover",
+      "values": {
+        "light": "#F14687",
+        "dark": "#F9B0CC",
+        "highContrast": "#91F3C8"
+      },
+      "description": "Hover/Focus color to be applied for hover state\nin interaction of components"
+    },
+    {
+      "label": "State / selected / primary-pressed",
+      "path": "sz.colour.state.selected.primary-pressed",
+      "values": {
+        "light": "#F9B0CC",
+        "dark": "#F9B0CC",
+        "highContrast": "#CFFFEA"
+      },
+      "description": "Pressed color to be applied on click/press interaction \nwith components such as menu item, and to show progress on components like secondary button, content slider"
+    },
+    {
+      "label": "Stroke / default",
+      "path": "sz.colour.stroke.default",
+      "values": {
+        "light": "#E2E2E2",
+        "dark": "#6E6E6E",
+        "highContrast": "#F9F9F9"
+      },
+      "description": "Default stroke color to be used as default color on component/UI element borders"
+    },
+    {
+      "label": "Stroke / hover",
+      "path": "sz.colour.stroke.hover",
+      "values": {
+        "light": "#F9B0CC",
+        "dark": "#F9B0CC",
+        "highContrast": "#68EBB2"
+      },
+      "description": "Hover stroke color to be used only for hover state of component/UI element borders"
+    },
+    {
+      "label": "Stroke / disabled",
+      "path": "sz.colour.stroke.disabled",
+      "values": {
+        "light": "#B4B4B4",
+        "dark": "#909090",
+        "highContrast": "#909090"
+      },
+      "description": "Disabled stroke color to be used only for disasbled state of component/UI element borders"
+    },
+    {
+      "label": "State / disabled / default",
+      "path": "sz.colour.state.disabled.default",
+      "values": {
+        "light": "#B4B4B4",
+        "dark": "#909090",
+        "highContrast": "#909090"
+      },
+      "description": "Disabled-Default to be applied as backgrounds of disabled components"
+    },
+    {
+      "label": "State / disabled / surface",
+      "path": "sz.colour.state.disabled.surface",
+      "values": {
+        "light": "#F1F1F1",
+        "dark": "#404040",
+        "highContrast": "#404040"
+      },
+      "description": "Disabled-Surface to be applied as surfaces/ backgrounds of disabled components"
+    }
+  ],
+  "spacing": [
+    {
+      "name": "zero",
+      "path": "spacing.zero",
+      "value": 0
+    },
+    {
+      "name": "deepfreeze",
+      "path": "spacing.deepfreeze",
+      "value": 2
+    },
+    {
+      "name": "quickfreeze",
+      "path": "spacing.quickfreeze",
+      "value": 4
+    },
+    {
+      "name": "gelid",
+      "path": "spacing.gelid",
+      "value": 6
+    },
+    {
+      "name": "glacial",
+      "path": "spacing.glacial",
+      "value": 8
+    },
+    {
+      "name": "frostbite",
+      "path": "spacing.frostbite",
+      "value": 12
+    },
+    {
+      "name": "bittercold",
+      "path": "spacing.bittercold",
+      "value": 16
+    },
+    {
+      "name": "cool",
+      "path": "spacing.cool",
+      "value": 20
+    },
+    {
+      "name": "mild",
+      "path": "spacing.mild",
+      "value": 24
+    },
+    {
+      "name": "pleasant",
+      "path": "spacing.pleasant",
+      "value": 28
+    },
+    {
+      "name": "warm",
+      "path": "spacing.warm",
+      "value": 32
+    },
+    {
+      "name": "tepid",
+      "path": "spacing.tepid",
+      "value": 36
+    },
+    {
+      "name": "tropical",
+      "path": "spacing.tropical",
+      "value": 40
+    },
+    {
+      "name": "hot",
+      "path": "spacing.hot",
+      "value": 44
+    },
+    {
+      "name": "blazing",
+      "path": "spacing.blazing",
+      "value": 48
+    },
+    {
+      "name": "molten",
+      "path": "spacing.molten",
+      "value": 64
+    },
+    {
+      "name": "superheated",
+      "path": "spacing.superheated",
+      "value": 80
+    },
+    {
+      "name": "meltdown",
+      "path": "spacing.meltdown",
+      "value": 96
+    },
+    {
+      "name": "whitehot",
+      "path": "spacing.whitehot",
+      "value": 112
+    },
+    {
+      "name": "plasma",
+      "path": "spacing.plasma",
+      "value": 128
+    }
+  ],
+  "radius": [
+    {
+      "name": "zero",
+      "path": "radius.zero",
+      "value": 0
+    },
+    {
+      "name": "deepfreeze",
+      "path": "radius.deepfreeze",
+      "value": 2
+    },
+    {
+      "name": "quickfreeze",
+      "path": "radius.quickfreeze",
+      "value": 4
+    },
+    {
+      "name": "gelid",
+      "path": "radius.gelid",
+      "value": 6
+    },
+    {
+      "name": "glacial",
+      "path": "radius.glacial",
+      "value": 8
+    },
+    {
+      "name": "frostbite",
+      "path": "radius.frostbite",
+      "value": 12
+    },
+    {
+      "name": "bittercold",
+      "path": "radius.bittercold",
+      "value": 16
+    },
+    {
+      "name": "cool",
+      "path": "radius.cool",
+      "value": 20
+    },
+    {
+      "name": "mild",
+      "path": "radius.mild",
+      "value": 24
+    },
+    {
+      "name": "pleasant",
+      "path": "radius.pleasant",
+      "value": 28
+    },
+    {
+      "name": "pill",
+      "path": "radius.pill",
+      "value": 999
+    }
+  ],
+  "border": [
+    {
+      "name": "glacial",
+      "path": "border.Width.glacial",
+      "value": 8
+    },
+    {
+      "name": "quickfreeze",
+      "path": "border.Width.quickfreeze",
+      "value": 4
+    },
+    {
+      "name": "deepfreeze",
+      "path": "border.Width.deepfreeze",
+      "value": 2
+    },
+    {
+      "name": "mildfreeze",
+      "path": "border.Width.mildfreeze",
+      "value": 1.5
+    },
+    {
+      "name": "arctic",
+      "path": "border.Width.arctic",
+      "value": 1
+    }
+  ]
+}

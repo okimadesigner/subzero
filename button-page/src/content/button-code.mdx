@@ -1,0 +1,33 @@
+### Install
+
+```sh
+npm install @am92/react-design-system
+```
+
+### Theme setup, import, and render
+
+This example uses the published package and its declared Button props.
+
+```tsx
+import { DsButton, DsCssBaseline, getTheme } from '@am92/react-design-system';
+import { ThemeProvider } from '@mui/material/styles';
+
+const theme = getTheme();
+
+export function ContinueButton() {
+  return (
+    <ThemeProvider theme={theme}>
+      <DsCssBaseline enableColorScheme />
+      <DsButton variant="contained" color="primary" size="medium">
+        Continue
+      </DsButton>
+    </ThemeProvider>
+  );
+}
+```
+
+The package's `DsButtonProps` extends MUI `ButtonProps`. The core-prop table is generated from the installed package declarations. The component also inherits the package's MUI Button props.
+
+### Other platforms
+
+Android and iOS Button API status is **MISSING**.

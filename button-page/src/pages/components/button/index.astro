@@ -1,0 +1,131 @@
+---
+import ButtonDesignData from '../../../components/ButtonDesignData';
+import ButtonPlayground from '../../../components/ButtonPlayground';
+import ButtonPropTable from '../../../components/ButtonPropTable.astro';
+import ButtonOverview from '../../../content/button-overview.mdx';
+import ButtonDesign from '../../../content/button-design.mdx';
+import ButtonCode from '../../../content/button-code.mdx';
+import ButtonAccessibility from '../../../content/button-accessibility.mdx';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import buttonData from '../../../generated/button-data.json';
+
+const storyUrl = `https://storybook.axis.bank.in/v2/?path=/story/${buttonData.manifest.storybookStoryIds[0]}`;
+---
+
+<SiteLayout
+  title="Button | SubZero Design System"
+  description="Design, code, and accessibility guidance for the SubZero Button component."
+>
+  <div class="button-page">
+    <header class="button-page__hero">
+      <nav class="button-page__breadcrumb" aria-label="Breadcrumb">
+        <a href="/#/">Home</a><span aria-hidden="true">/</span>
+        <a href="/#/components">Components</a><span aria-hidden="true">/</span>
+        <span aria-current="page">Button</span>
+      </nav>
+      <div class="button-page__hero-grid">
+        <div>
+          <p class="button-page__eyebrow">Component · Actions</p>
+          <h1>Button</h1>
+          <p class="button-page__lead">A control that lets a person trigger an action.</p>
+        </div>
+        <div class="button-page__metadata" aria-label="Component source details">
+          <span class="button-page__status">Draft · needs review</span>
+          <span>Published package: <code>{buttonData.manifest.package}</code></span>
+          <span>Last synced: <time datetime={buttonData.manifest.lastSynced}>{buttonData.manifest.lastSynced}</time></span>
+          <span>Figma node: <code>{buttonData.manifest.figmaNodeId}</code></span>
+        </div>
+      </div>
+      <div class="button-page__source-links">
+        <a href={storyUrl} target="_blank" rel="noreferrer">Storybook stories <span aria-hidden="true">↗</span></a>
+        <a href="https://www.npmjs.com/package/@am92/react-design-system" target="_blank" rel="noreferrer">React package <span aria-hidden="true">↗</span></a>
+        <a href="/components/button.md">Markdown for AI tools <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <nav class="button-page__tabs" role="tablist" aria-label="Button documentation">
+      <a id="overview-tab" role="tab" aria-selected="true" aria-controls="overview-panel" tabindex="0" href="#overview" data-button-tab="overview">Overview</a>
+      <a id="design-tab" role="tab" aria-selected="false" aria-controls="design-panel" tabindex="-1" href="#design" data-button-tab="design">Design</a>
+      <a id="code-tab" role="tab" aria-selected="false" aria-controls="code-panel" tabindex="-1" href="#code" data-button-tab="code">Code</a>
+      <a id="accessibility-tab" role="tab" aria-selected="false" aria-controls="accessibility-panel" tabindex="-1" href="#accessibility" data-button-tab="accessibility">Accessibility</a>
+    </nav>
+
+    <section id="overview-panel" class="button-page__panel" role="tabpanel" aria-labelledby="overview-tab" tabindex="0" data-button-panel="overview">
+      <ButtonPlayground client:only="react" />
+      <article class="button-page__copy">
+        <ButtonOverview />
+      </article>
+    </section>
+
+    <section id="design-panel" class="button-page__panel" role="tabpanel" aria-labelledby="design-tab" tabindex="0" data-button-panel="design" hidden>
+      <article class="button-page__copy">
+        <ButtonDesign />
+      </article>
+      <ButtonDesignData />
+    </section>
+
+    <section id="code-panel" class="button-page__panel" role="tabpanel" aria-labelledby="code-tab" tabindex="0" data-button-panel="code" hidden>
+      <article class="button-page__copy">
+        <ButtonCode />
+      </article>
+      <section class="button-page__section">
+        <h2>Core published Button props</h2>
+        <p>Generated from the installed <code>@am92/react-design-system</code> declarations.</p>
+        <ButtonPropTable />
+      </section>
+      <p class="button-page__note">The playground React output uses the same selected settings as the live Button. Token assignments remain <strong>MISSING</strong>.</p>
+    </section>
+
+    <section id="accessibility-panel" class="button-page__panel" role="tabpanel" aria-labelledby="accessibility-tab" tabindex="0" data-button-panel="accessibility" hidden>
+      <article class="button-page__copy">
+        <ButtonAccessibility />
+      </article>
+    </section>
+
+    <div class="button-page__changelog">
+      <span>Changelog</span>
+      <p>{buttonData.manifest.lastSynced} · Draft page assembled from package declarations, Storybook stories, Figma snapshot, and supplied variable exports.</p>
+    </div>
+  </div>
+
+  <script>
+    const tabs = [...document.querySelectorAll<HTMLAnchorElement>('[data-button-tab]')];
+    const panels = [...document.querySelectorAll<HTMLElement>('[data-button-panel]')];
+
+    function selectTab(selected: HTMLAnchorElement, moveFocus = false) {
+      for (const tab of tabs) {
+        const active = tab === selected;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+      }
+      for (const panel of panels) panel.hidden = panel.dataset.buttonPanel !== selected.dataset.buttonTab;
+      if (moveFocus) {
+        selected.focus();
+        if (location.hash !== selected.hash) history.replaceState(null, '', selected.hash);
+      }
+    }
+
+    function selectFromHash() {
+      const name = location.hash.slice(1);
+      const selected = tabs.find((tab) => tab.dataset.buttonTab === name) ?? tabs[0];
+      selectTab(selected);
+    }
+
+    for (const tab of tabs) {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const current = tabs.indexOf(tab);
+        const next = event.key === 'Home'
+          ? 0
+          : event.key === 'End'
+            ? tabs.length - 1
+            : (current + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        selectTab(tabs[next], true);
+      });
+    }
+    addEventListener('hashchange', selectFromHash);
+    selectFromHash();
+  </script>
+</SiteLayout>
