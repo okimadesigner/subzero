@@ -215,6 +215,7 @@
   ];
   const ln = (w, c) => `<div class="xln" style="width:${w}px${c ? ';background:' + c : ''}"></div>`;
   const PV = {
+    'Button': `<div class="xv" style="flex-direction:column"><div class="xb">Continue</div><div class="xb o">Cancel</div></div>`,
     'Button group': `<div class="xv"><div class="xb o">Back</div><div class="xb">Continue</div></div>`,
     'Hyperlink': `<div class="xv" style="font:400 14px Lato;color:#282828">Read the <span style="color:#97144D;font-weight:700;text-decoration:underline">terms</span> first</div>`,
     'Chip': `<div class="xv"><div class="xc on">All</div><div class="xc">UPI</div><div class="xc">Cards</div></div>`,
