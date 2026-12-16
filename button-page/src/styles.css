@@ -519,6 +519,9 @@ html[data-dark] .sz-subpages .rsc a { color: var(--ink); }
 .bp-links { display: flex; flex-wrap: nowrap; gap: 8px; margin-top: 32px; }
 .sz-subpages .bp-links .btn { flex: 0 1 auto; min-width: 0; height: 44px; padding: 0 20px; font-size: 15px; white-space: nowrap; justify-content: center; }
 .bp-hero { min-width: 0; min-height: 300px; }
+.sz-subpages .phg { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .sz-subpages .phg { grid-template-columns: minmax(0, 1fr); } }
+.sz-subpages .phg > * { min-width: 0; }
 .bp-pkg { font-size: 28px !important; }
 
 /* The tab bar sits flush under the site nav. Only the active pill is filled, so there is one clear marker. */
