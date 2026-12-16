@@ -1,0 +1,44 @@
+@font-face {
+  font-family: Lato;
+  font-style: normal;
+  font-weight: 400;
+  src: url('/fonts/lato-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Lato;
+  font-style: normal;
+  font-weight: 700;
+  src: url('/fonts/lato-latin-700-normal.woff2') format('woff2');
+}
+
+html {
+  font-family: Lato, sans-serif;
+}
+
+.control {
+  display: grid;
+  gap: var(--ds-spacing-glacial);
+  min-width: 10rem;
+}
+
+.control select {
+  border: 1px solid var(--palette-divider);
+  border-radius: var(--ds-radius-quickFreeze);
+  background: var(--palette-background-paper);
+  color: var(--palette-text-primary);
+  font: inherit;
+  padding: var(--ds-spacing-glacial) var(--ds-spacing-bitterCold);
+}
+
+main[data-text-size='small'] .MuiButton-root {
+  font-size: var(--ds-typo-bodyBoldSmall-fontSize);
+}
+
+main[data-text-size='medium'] .MuiButton-root {
+  font-size: var(--ds-typo-bodyBoldMedium-fontSize);
+}
+
+main[data-text-size='large'] .MuiButton-root {
+  font-size: var(--ds-typo-bodyBoldLarge-fontSize);
+}

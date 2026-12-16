@@ -39,7 +39,11 @@
   });
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-go]');
-    if (a) { e.preventDefault(); location.hash = a.dataset.go; }
+    if (a) {
+      e.preventDefault();
+      if (a.dataset.go.startsWith('/')) location.assign(a.dataset.go);
+      else location.hash = a.dataset.go;
+    }
   });
 
   /* Reveal observer for subpages */
@@ -254,7 +258,7 @@
   };
   let ccat = 'all';
   const CATS = ['actions', 'inputs', 'navigation', 'feedback', 'data'];
-  $('#cgrid').innerHTML = CL.map(([n, c, d]) => `<button class="cc" data-c="${c}" data-n="${n.toLowerCase()}" ${n === 'Button' ? 'data-go="#/components/playground"' : `data-toast="Opening ${n}"`}><div class="cpv">${PV[n] || ''}</div><div class="cb"><div class="row"><b>${n}</b></div><small>${d}</small></div></button>`).join('');
+  $('#cgrid').innerHTML = CL.map(([n, c, d]) => `<button class="cc" data-c="${c}" data-n="${n.toLowerCase()}" ${n === 'Button' ? 'data-go="/button-pilot/"' : `data-toast="Opening ${n}"`}><div class="cpv">${PV[n] || ''}</div><div class="cb"><div class="row"><b>${n}</b></div><small>${d}</small></div></button>`).join('');
   const cfilter = () => {
     const q = $('#cq').value.trim().toLowerCase();
     let n = 0;

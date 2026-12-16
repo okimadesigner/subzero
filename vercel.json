@@ -1,0 +1,5 @@
+{
+  "installCommand": "npm install --prefix docs/discovery/button-pilot --ignore-scripts",
+  "buildCommand": "npm --prefix docs/discovery/button-pilot run build",
+  "outputDirectory": "docs/discovery/button-pilot/dist"
+}
