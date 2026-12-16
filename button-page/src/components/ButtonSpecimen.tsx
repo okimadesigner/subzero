@@ -62,11 +62,11 @@ function Hero() {
   return (
     <div className="bp-art" aria-hidden="true" inert>
       <div className="bp-art__row">
-        <DsButton variant="contained" color="primary" size="large">Primary</DsButton>
-        <DsButton variant="contained" color="secondary" size="large">Secondary</DsButton>
+        <DsButton variant="contained" color="primary" size="medium">Primary</DsButton>
+        <DsButton variant="contained" color="secondary" size="medium">Secondary</DsButton>
       </div>
       <div className="bp-art__row bp-art__row--bar">
-        <DsButton variant="flushed" color="primary" size="large" fullWidth>Flushed</DsButton>
+        <DsButton variant="flushed" color="primary" size="medium" fullWidth>Flushed</DsButton>
       </div>
       <div className="bp-art__row">
         <DsButton variant="text" size="medium">Text button</DsButton>
