@@ -1,45 +1,3 @@
-const img = (name: string) => `/figma/button/${name}.webp`;
-
-export const figma = {
-  hero: img('hero'),
-  pyramid: img('pyramid'),
-  variantsContained: img('variants-contained'),
-  variantsGroup: img('variants-group'),
-  statesContained: img('states-contained'),
-  statesTextFloating: img('states-text-floating'),
-  structure: img('structure'),
-  padding: img('padding'),
-  tokens: img('tokens'),
-  theming: img('theming'),
-};
-
-export const anatomy = [
-  {
-    title: 'Container button',
-    image: img('anatomy-container'),
-    alt: 'Container button with callouts 1 for the container, 2 for the text label and 3 for the optional icon.',
-    parts: ['Container', 'Text label', 'Icon (optional)'],
-  },
-  {
-    title: 'Button group',
-    image: img('anatomy-group'),
-    alt: 'Button group with callouts 1 for a button and 2 for the whole group.',
-    parts: ['Button', 'Button group'],
-  },
-  {
-    title: 'Text button',
-    image: img('anatomy-text'),
-    alt: 'Text button with callouts for the text label, the leading icon and the trailing icon.',
-    parts: ['Text label', 'Leading icon', 'Trailing icon'],
-  },
-  {
-    title: 'Floating button',
-    image: img('anatomy-floating'),
-    alt: 'Floating icon button with callouts for the container, the icon and the text label.',
-    parts: ['Container', 'Icon', 'Text label'],
-  },
-];
-
 export const variants = [
   { group: 'Contained button', items: [
     ['Primary', 'High-emphasis actions. Use it for the vital call to action. It should appear once on a screen.'],
@@ -118,4 +76,4 @@ export const bestPractices = [
     do: ['Maintain equal width', 'Keep the primary and secondary buttons in a group at equal width.'],
     dont: ['Don’t change the width', 'Do not change the width of either the primary or the secondary button in a group.'],
   },
-].map((p) => ({ ...p, doImg: img(`bp-${p.slug}-do`), dontImg: img(`bp-${p.slug}-dont`) }));
+] as const;

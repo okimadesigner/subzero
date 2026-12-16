@@ -1,6 +1,7 @@
 ---
 import ButtonDesignData from '../../../components/ButtonDesignData';
 import ButtonPlayground from '../../../components/ButtonPlayground';
+import ButtonSpecimen from '../../../components/ButtonSpecimen';
 import ButtonPropTable from '../../../components/ButtonPropTable.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import buttonData from '../../../generated/button-data.json';
@@ -8,7 +9,7 @@ import variantsSource from '../../../examples/ButtonVariantsExample.tsx?raw';
 import groupSource from '../../../examples/ButtonGroupExample.tsx?raw';
 import statesSource from '../../../examples/ButtonStatesExample.tsx?raw';
 import setupSource from '../../../examples/ButtonCodeExample.tsx?raw';
-import { anatomy, bestPractices, figma, iconButtonRows, paddingRows, states, structureRows, variants } from '../../../content/buttonDocs';
+import { bestPractices, iconButtonRows, paddingRows, states, structureRows, variants } from '../../../content/buttonDocs';
 
 const storyBase = 'https://storybook.axis.bank.in/v2/?path=/story/';
 const storyUrl = `${storyBase}${buttonData.manifest.storybookStoryIds[0]}`;
@@ -39,14 +40,12 @@ const tabs = [
           <h1 class="ph1">Button</h1>
           <p class="lead">Buttons start an action. The label tells the user what will happen when they use it. A button lets the user <strong>perform an action</strong> or <strong>start a process</strong> with a click or tap.</p>
           <div class="bp-links">
-            <a class="btn bp" href={storyUrl} target="_blank" rel="noreferrer">Open in Storybook <span aria-hidden="true">↗</span></a>
-            <a class="btn bs" href={figmaUrl} target="_blank" rel="noreferrer">View in Figma <span aria-hidden="true">↗</span></a>
-            <a class="btn bs" href="https://www.npmjs.com/package/@am92/react-design-system" target="_blank" rel="noreferrer">React package <span aria-hidden="true">↗</span></a>
+            <a class="btn bp" href={storyUrl} target="_blank" rel="noreferrer" aria-label="Storybook (opens in a new tab)">Storybook <span aria-hidden="true">↗</span></a>
+            <a class="btn bs" href={figmaUrl} target="_blank" rel="noreferrer" aria-label="Figma (opens in a new tab)">Figma <span aria-hidden="true">↗</span></a>
+            <a class="btn bs" href="https://www.npmjs.com/package/@am92/react-design-system" target="_blank" rel="noreferrer" aria-label="npm package (opens in a new tab)">npm <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <figure class="bp-hero">
-          <img src={figma.hero} width="640" height="310" alt="Primary, secondary, flushed, text and icon buttons from the Figma library." fetchpriority="high" />
-        </figure>
+        <div class="bp-hero"><ButtonSpecimen client:only="react" kind="hero" /></div>
       </div>
       <div class="pstats">
         <div><b>3</b><span>Contained variants: primary, secondary, flushed</span></div>
@@ -103,9 +102,12 @@ const tabs = [
               ))}
             </div>
             <div class="bp-stack" data-rv>
-              <figure class="bp-fig"><img src={figma.variantsContained} width="366" height="254" loading="lazy" alt="Contained buttons: primary, secondary and flushed." /><figcaption>Contained: primary, secondary, flushed</figcaption></figure>
-              <figure class="bp-fig"><img src={figma.variantsGroup} width="366" height="271" loading="lazy" alt="Button group on mobile with padding, on web without, and a text button group." /><figcaption>Button groups: mobile, web, text</figcaption></figure>
+              <ButtonSpecimen client:only="react" kind="variants" />
             </div>
+          </div>
+          <div class="bp-block" data-rv>
+            <h3 class="bp-h3">Button groups</h3>
+            <ButtonSpecimen client:only="react" kind="groups" />
           </div>
         </div>
       </section>
@@ -121,7 +123,7 @@ const tabs = [
               <li>Secondary buttons look less prominent because they are less saturated. They still carry tonal weight.</li>
               <li>If a screen has <strong>many actions</strong> or navigation, use a low-emphasis text button.</li>
             </ul>
-            <figure class="bp-fig" data-rv><img src={figma.pyramid} width="477" height="318" loading="lazy" alt="Emphasis pyramid: primary at the top, secondary in the middle, tertiary at the bottom." /><figcaption>Primary, secondary, tertiary (text button)</figcaption></figure>
+            <div data-rv><ButtonSpecimen client:only="react" kind="emphasis" /></div>
           </div>
         </div>
       </section>
@@ -142,16 +144,12 @@ const tabs = [
       <section class="fs" id="anatomy">
         <div class="wrap">
           <div class="ahd" data-rv><div><span class="n">01</span><h2>Anatomy</h2></div><p>The parts of each button type.</p></div>
-          <div class="gdg bp-two">
-            {anatomy.map((item) => (
-              <article class="gd" data-rv>
-                <h3>{item.title}</h3>
-                <figure class="bp-fig bp-fig--flat"><img src={item.image} loading="lazy" alt={item.alt} /></figure>
-                <ol class="bp-parts">{item.parts.map((part) => <li>{part}</li>)}</ol>
-              </article>
-            ))}
+          <div class="bp-anats" data-rv>
+            <ButtonSpecimen client:only="react" kind="anatomy-container" />
+            <ButtonSpecimen client:only="react" kind="anatomy-group" />
+            <ButtonSpecimen client:only="react" kind="anatomy-text" />
           </div>
-          <p class="fnote">Figma numbers the third part of the text button and the floating button as “2”. This page numbers every part in order. Please confirm.</p>
+          <p class="fnote">Figma also shows a floating button with a container, icon and text label. Its package component (<code>DsFab</code> or <code>DsIconButton</code>) is <strong>MISSING</strong>, so it is not drawn here.</p>
         </div>
       </section>
 
@@ -178,10 +176,6 @@ const tabs = [
               </div>
               <p class="fnote"><strong>Conflict:</strong> Figma gives medium as 44 for a contained button and 48 for a button group. The playground shows the published <code>medium</code> button at 48 high. Which one is right?</p>
             </div>
-            <figure class="bp-fig" data-rv>
-              <img src={figma.structure} width="1200" height="1797" loading="lazy" alt="Figma structure sheet showing heights for contained button, button group, text button and icon button." />
-              <figcaption>Figma: Structure frame</figcaption>
-            </figure>
           </div>
         </div>
       </section>
@@ -201,45 +195,29 @@ const tabs = [
               </div>
               <p class="fnote">Token values in the repo: quickFreeze 4, glacial 8, frostbite 12, bitterCold 16 (<code>css/tokens.css</code>). Figma writes <code>quick-freeze</code> for the text button and <code>quickfreeze</code> elsewhere. This page keeps both spellings as given. Please confirm the correct one. Figma also says “8px” for grouped text button padding, which does not match its own 12 value.</p>
             </div>
-            <div class="bp-stack" data-rv>
-              <figure class="bp-fig"><img src={figma.padding} width="1200" height="2283" loading="lazy" alt="Figma padding and margin sheet for each button type and size." /><figcaption>Figma: Padding and margin</figcaption></figure>
-              <figure class="bp-fig"><img src={figma.tokens} width="1200" height="2283" loading="lazy" alt="Figma token sheet naming the spacing token for each padding and margin." /><figcaption>Figma: Tokens</figcaption></figure>
-            </div>
           </div>
         </div>
       </section>
 
       <section class="fs alt" id="states">
         <div class="wrap">
-          <div class="ahd" data-rv><div><span class="n">04</span><h2>States</h2></div><p>Every state for each button type.</p></div>
-          <div class="bp-split">
-            <figure class="bp-fig" data-rv><img src={figma.statesContained} width="779" height="477" loading="lazy" alt="Primary, secondary and flushed buttons in default, hover, focus, pressed, disabled and progress states." /><figcaption>Contained: {states.contained.join(', ')}</figcaption></figure>
-            <div class="bp-stack" data-rv>
-              <figure class="bp-fig"><img src={figma.statesTextFloating} width="223" height="477" loading="lazy" alt="Text button in default and disabled states, and floating button in active and inactive states." /><figcaption>Text: {states.text.join(', ')}. Floating: {states.floating.join(', ')}</figcaption></figure>
-              <p class="fnote">Figma names the sixth contained state “Progress”. The playground and package call it “loader” and <code>loading</code>.</p>
-            </div>
-          </div>
+          <div class="ahd" data-rv><div><span class="n">04</span><h2>States</h2></div><p>Every state, drawn with the real component.</p></div>
+          <div data-rv><ButtonSpecimen client:only="react" kind="states" /></div>
+          <p class="fnote" data-rv>Text button states: {states.text.join(', ')}. Floating button states: {states.floating.join(', ')} (Figma). Figma names the loading state “Progress”. The package calls it <code>loading</code>.</p>
         </div>
       </section>
 
       <section class="fs" id="theming">
         <div class="wrap">
-          <div class="ahd" data-rv><div><span class="n">05</span><h2>Theming</h2></div><p>Buttons follow the light and dark themes. Colour contrast follows WCAG 2.1.</p></div>
-          <figure class="bp-fig" data-rv><img src={figma.theming} width="1200" height="752" loading="lazy" alt="Buttons in the light theme and in the dark theme." /><figcaption>Figma: Theming</figcaption></figure>
+          <div class="ahd" data-rv><div><span class="n">05</span><h2>Theming</h2></div><p>Buttons follow the light, dark and high-contrast themes. Colour contrast follows WCAG 2.1 (Figma).</p></div>
+          <p class="bp-status" data-rv>Every button on this page is live. Use the theme switch in the top bar to see each theme. Measured contrast ratios are <strong>MISSING</strong>.</p>
         </div>
       </section>
 
       <section class="fs alt" id="best-practices">
         <div class="wrap">
-          <div class="ahd" data-rv><div><span class="n">06</span><h2>Best practices</h2></div><p>Seven do and don’t pairs from Figma.</p></div>
-          <div class="bp-pairs">
-            {bestPractices.map((pair) => (
-              <div class="bp-pair" data-rv>
-                <figure class="bp-do"><img src={pair.doImg} width="600" height="299" loading="lazy" alt={`Do: ${pair.do[0]}`} /><figcaption><b>Do: {pair.do[0]}</b><span>{pair.do[1]}</span></figcaption></figure>
-                <figure class="bp-dont"><img src={pair.dontImg} width="599" height="299" loading="lazy" alt={`Don’t: ${pair.dont[0]}`} /><figcaption><b>{pair.dont[0]}</b><span>{pair.dont[1]}</span></figcaption></figure>
-              </div>
-            ))}
-          </div>
+          <div class="ahd" data-rv><div><span class="n">06</span><h2>Best practices</h2></div><p>Seven do and don’t pairs, drawn with the real component.</p></div>
+          <ButtonSpecimen client:only="react" kind="best-practices" pairs={bestPractices.map(({ slug, do: d, dont }) => ({ slug, do: d, dont }))} />
         </div>
       </section>
 
@@ -340,7 +318,7 @@ const tabs = [
       <section class="fs alt" id="test-status">
         <div class="wrap">
           <div class="ahd" data-rv><div><span class="n">04</span><h2>Test status</h2></div><p>What was checked and what was not.</p></div>
-          <p class="bp-status" data-rv>Automated: axe-core (WCAG 2.0 A/AA, 2.1 A/AA, 2.2 AA rules) on all four tabs, in light, dark and high-contrast themes, at 1440 px and 360 px. The page itself has no open violations. The only finding is the site-wide search button label, which is not part of this page. Not checked: manual keyboard walk-through, screen readers (NVDA, VoiceOver, TalkBack), measured contrast per state, touch-target size.</p>
+          <p class="bp-status" data-rv>Automated: axe-core (WCAG 2.0 A/AA, 2.1 A/AA, 2.2 AA rules) on all four tabs, in light, dark and high-contrast themes, at 1440 px and 360 px. The page itself has no open violations. The only finding is the site-wide search button label, which is not part of this page. Not checked: manual keyboard walk-through, screen readers (NVDA, VoiceOver, TalkBack), measured contrast per state, touch-target size. Finding: with <code>loading</code> set, the published Button has no accessible name (axe <code>button-name</code>). The examples on this page add an <code>aria-label</code>. Please confirm with the library team.</p>
         </div>
       </section>
     </section>

@@ -6,6 +6,7 @@ import {
   getTheme,
 } from '@am92/react-design-system';
 import { ThemeProvider, useColorScheme } from '@mui/material/styles';
+import Segmented from './Segmented';
 
 type Scheme = 'light' | 'dark' | 'highContrast';
 type Variant = 'contained' | 'text' | 'flushed';
@@ -85,21 +86,10 @@ function SegmentedControl<T extends string>({
   onChange: (value: T) => void;
 }) {
   return (
-    <fieldset className="button-playground__field">
-      <legend>{label}</legend>
-      <div className="button-playground__segments" role="group" aria-label={label}>
-        {options.map((option) => (
-          <button
-            key={option}
-            type="button"
-            aria-pressed={option === value}
-            onClick={() => onChange(option)}
-          >
-            {option}
-          </button>
-        ))}
-      </div>
-    </fieldset>
+    <div className="button-playground__field">
+      <span className="button-playground__legend" id={`bp-seg-${label}`}>{label}</span>
+      <Segmented label={label} value={value} options={options} onChange={onChange} />
+    </div>
   );
 }
 
@@ -111,22 +101,14 @@ function TextScaleControl({
   onChange: (value: CopyScale) => void;
 }) {
   return (
-    <fieldset className="button-playground__field">
-      <legend>Documentation text size</legend>
-      <div className="button-playground__segments" role="group" aria-label="Documentation text size">
-        {scales.map((scale) => (
-          <button
-            key={scale.value}
-            type="button"
-            aria-label={`Set documentation text size to ${scale.label}`}
-            aria-pressed={scale.value === value}
-            onClick={() => onChange(scale.value)}
-          >
-            {scale.label}
-          </button>
-        ))}
-      </div>
-    </fieldset>
+    <Segmented
+      label="Documentation text size"
+      value={value}
+      options={scales.map((scale) => scale.value)}
+      onChange={onChange}
+      getLabel={(v) => scales.find((scale) => scale.value === v)?.label ?? v}
+      getAriaLabel={(v) => `Set documentation text size to ${scales.find((scale) => scale.value === v)?.label}`}
+    />
   );
 }
 
@@ -263,6 +245,7 @@ function PlaygroundContent() {
                   color={settings.color}
                   size={settings.size}
                   loading={settings.state === 'loader'}
+                  aria-label={settings.state === 'loader' ? `${settings.label}, loading` : undefined}
                   disabled={settings.state === 'disabled'}
                   autoFocus={settings.state === 'focus'}
                   startIcon={settings.icon === 'leading' ? icon : undefined}
