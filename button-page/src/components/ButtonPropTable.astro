@@ -1,18 +1,19 @@
 ---
-import buttonData from '../generated/button-data.json';
+import { propRows } from '../content/buttonMeasured';
 ---
 
-<div class="button-page__table-wrap" role="region" aria-label="Core published Button props" tabindex="0">
-  <table class="button-page__table">
+<div class="button-page__table-wrap" role="region" aria-label="Button props" tabindex="0" data-rv>
+  <table class="button-page__table bp-props">
     <thead>
-      <tr><th scope="col">Prop</th><th scope="col">Published type</th><th scope="col">Optional</th></tr>
+      <tr><th scope="col">Prop</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Notes</th></tr>
     </thead>
     <tbody>
-      {buttonData.props.map((prop) => (
+      {propRows.map((p) => (
         <tr>
-          <th scope="row"><code>{prop.name}</code></th>
-          <td><code>{prop.type}</code></td>
-          <td>{prop.optional ? 'Yes' : 'No'}</td>
+          <th scope="row"><code>{p.name}</code><span class="bp-src">{p.source}</span></th>
+          <td><code>{p.type}</code></td>
+          <td><code>{p.def}</code></td>
+          <td>{p.note}</td>
         </tr>
       ))}
     </tbody>

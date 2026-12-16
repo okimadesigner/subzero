@@ -1,0 +1,14 @@
+---
+import { Code } from 'astro:components';
+interface Props {
+  title: string;
+  code: string;
+  lang?: 'tsx' | 'bash';
+}
+const { title, code, lang = 'tsx' } = Astro.props;
+---
+
+<div class="bp-code" data-rv>
+  <div class="bp-code__bar"><span>{title}</span><button type="button" data-copy aria-label={`Copy code: ${title}`}>Copy</button></div>
+  <Code code={code.trim()} lang={lang} themes={{ light: 'github-light', dark: 'github-dark' }} defaultColor={false} wrap={false} />
+</div>
