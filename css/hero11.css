@@ -1,0 +1,42 @@
+/* Subzero Hero 11 (?hero=11): Hero 2 with the v2 headline hero. Loads on top of hero2.css. */
+.h11 .h2-hero{height:auto;min-height:0;display:flex;justify-content:center;text-align:center;padding:calc(var(--nav-h,64px) + clamp(var(--ds-spacing-superheated),15vh,168px)) var(--ds-spacing-mild) clamp(var(--ds-spacing-superheated),12vh,128px)}
+.h11-in{display:grid;justify-items:center;width:100%}
+.h11-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.h11 .h11-title{margin:0;font-family:var(--ds-typo-fontFamily);font-weight:var(--ds-typo-fontWeightBold);font-size:clamp(var(--ds-typo-fontSizeTropical),6.4vw,5rem);line-height:1;letter-spacing:-.028em;color:var(--ds-colour-typoPrimary)}
+.h11-line{display:block;white-space:nowrap;padding-bottom:.04em}
+.h11-line.is-muted{color:var(--ds-colour-typoTertiary)}
+@media (max-width:639px){.h11-line{white-space:normal}}
+.h11-lede{margin:var(--ds-spacing-mild) 0 0;max-width:42em;font:400 var(--ds-typo-fontSizeBitterCold)/var(--ds-typo-bodyRegularLarge-lineHeight) var(--ds-typo-fontFamily);color:var(--ds-colour-typoSecondary);text-wrap:pretty}
+.h11-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--ds-spacing-frostbite);margin-top:var(--ds-spacing-warm)}
+.h11-ctas a:focus-visible{outline:2px solid var(--ds-colour-typoActionPrimary);outline-offset:2px}
+
+/* Entrance: rise out of a blur, after the loading state lifts. */
+@keyframes h11-rise{0%{opacity:0;filter:blur(8px);transform:translateY(12px)}}
+.h11-enter{animation:h11-rise 800ms ease var(--enter-delay,0ms) both}
+
+/* The slot: words sit together, then part to make room for the tile. */
+.hs{position:relative;display:inline-block;height:.72em;padding-inline:.36em;vertical-align:middle;white-space:pre}
+.hs__before,.hs__after{display:inline-block;animation:hs-before 420ms cubic-bezier(.23,1,.32,1) var(--slot-delay) both}
+.hs__after{animation-name:hs-after}
+@keyframes hs-before{from{transform:translateX(.36em)}to{transform:none}}
+@keyframes hs-after{from{transform:translateX(-.36em)}to{transform:none}}
+.hs__tile{position:absolute;top:0;left:50%;width:.72em;height:.72em;margin-left:-.36em;padding:0;border:0;background:none;cursor:pointer;font:inherit;animation:hs-in 440ms cubic-bezier(.23,1,.32,1) calc(var(--slot-delay) + 120ms) both}
+@keyframes hs-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.hs__layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;filter:blur(7px);transform:scale(.78);transition:opacity 420ms,filter 420ms,transform 420ms cubic-bezier(.16,1,.3,1)}
+.hs__layer[data-active="true"]{opacity:1;filter:none;transform:none}
+.hs__icon{width:100%;height:100%;overflow:visible;rotate:var(--rot);filter:drop-shadow(0 1px 1px rgb(0 0 0 / .1)) drop-shadow(0 3px 6px rgb(0 0 0 / .14))}
+.hs__out,.hs__out *{fill:var(--ds-colour-surfaceBackground);stroke:var(--ds-colour-surfaceBackground);stroke-width:4.6;stroke-linejoin:round}
+.hs__detail,.hs__detail *{fill:var(--ds-colour-typoOnSurface)}
+[data-dark] .hs__icon,[data-highcontrast] .hs__icon{filter:drop-shadow(0 1px 1px rgb(0 0 0 / .5)) drop-shadow(0 4px 10px rgb(0 0 0 / .6))}
+
+/* Ticker sits between the hero and the theme section. */
+.h11 #h2Hero+#mqSec{margin:0;z-index:4}
+
+@media (prefers-reduced-motion:reduce){.h11-enter,.hs__before,.hs__after,.hs__tile{animation:none}.hs__layer{transition:none}}
+
+/* The static page has no MUI theme provider, so give DsButton the palette it expects, from tokens.
+   typoActionPrimary (not actionPrimary) keeps the outlined label readable in dark: white there, not maroon. */
+.h11-ctas{--palette-primary-main:var(--ds-colour-typoActionPrimary);--palette-action-hoverOpacity:0}
+.h11-ctas a.MuiButton-outlined{--variant-outlinedBorder:var(--ds-colour-typoActionPrimary);--variant-outlinedColor:var(--ds-colour-typoActionPrimary)}
+.h11-ctas a.MuiButton-outlined:hover{--variant-outlinedBg:var(--ds-colour-stateSelectedPrimaryHover)}
+.h11-ctas a.MuiButton-contained:hover{background-image:linear-gradient(var(--ds-colour-stateSelectedPrimaryHover),var(--ds-colour-stateSelectedPrimaryHover))}

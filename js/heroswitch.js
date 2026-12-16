@@ -2,7 +2,7 @@
 (function () {
   const tools = document.querySelector('#szNav .nav__tools');
   if (!tools || document.getElementById('szHeroSw')) return;
-  const m = location.search.match(/[?&]hero=(\d+)/), cur = m ? Math.min(10, Math.max(1, +m[1])) : 1;
+  const m = location.search.match(/[?&]hero=(\d+)/), cur = m ? Math.min(11, Math.max(1, +m[1])) : 1;
 
   const st = document.createElement('style');
   st.textContent = `
@@ -22,7 +22,7 @@
   const box = document.createElement('div'); box.id = 'szHeroSw';
   box.innerHTML = '<button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Switch hero concept"><span>Hero ' + cur + '</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><ul role="list" aria-label="Hero concepts"></ul>';
   const btn = box.firstChild, ul = box.lastChild;
-  for (let n = 1; n <= 10; n++) {
+  for (let n = 1; n <= 11; n++) {
     const li = document.createElement('li'), b = document.createElement('button');
     b.type = 'button'; b.textContent = n; b.setAttribute('aria-label', 'Hero concept ' + n);
     if (n === cur) b.setAttribute('aria-current', 'true');
