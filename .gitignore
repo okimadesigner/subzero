@@ -9,3 +9,5 @@ serve.py
 .DS_Store
 Thumbs.db
 .local/figma-library-url.txt
+
+!button-page/public/figma/**

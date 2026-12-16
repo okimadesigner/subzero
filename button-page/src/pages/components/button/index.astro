@@ -2,130 +2,432 @@
 import ButtonDesignData from '../../../components/ButtonDesignData';
 import ButtonPlayground from '../../../components/ButtonPlayground';
 import ButtonPropTable from '../../../components/ButtonPropTable.astro';
-import ButtonOverview from '../../../content/button-overview.mdx';
-import ButtonDesign from '../../../content/button-design.mdx';
-import ButtonCode from '../../../content/button-code.mdx';
-import ButtonAccessibility from '../../../content/button-accessibility.mdx';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import buttonData from '../../../generated/button-data.json';
+import variantsSource from '../../../examples/ButtonVariantsExample.tsx?raw';
+import groupSource from '../../../examples/ButtonGroupExample.tsx?raw';
+import statesSource from '../../../examples/ButtonStatesExample.tsx?raw';
+import setupSource from '../../../examples/ButtonCodeExample.tsx?raw';
+import { anatomy, bestPractices, figma, iconButtonRows, paddingRows, states, structureRows, variants } from '../../../content/buttonDocs';
 
-const storyUrl = `https://storybook.axis.bank.in/v2/?path=/story/${buttonData.manifest.storybookStoryIds[0]}`;
+const storyBase = 'https://storybook.axis.bank.in/v2/?path=/story/';
+const storyUrl = `${storyBase}${buttonData.manifest.storybookStoryIds[0]}`;
+const figmaUrl = 'https://www.figma.com/design/9o1qfErgy23YgsDzoaXpw7/Subzero-V.2.0-Design-System?node-id=3446-15530';
+const stories = buttonData.manifest.storybookStoryIds.filter((id: string) => !id.endsWith('--docs'));
+const tabs = [
+  ['overview', 'Overview'],
+  ['design', 'Design'],
+  ['code', 'Code'],
+  ['accessibility', 'Accessibility'],
+] as const;
 ---
 
 <SiteLayout
   title="Button | SubZero Design System"
   description="Design, code, and accessibility guidance for the SubZero Button component."
 >
-  <div class="button-page">
-    <header class="button-page__hero">
-      <nav class="button-page__breadcrumb" aria-label="Breadcrumb">
+  <header class="phd">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
         <a href="/#/">Home</a><span aria-hidden="true">/</span>
         <a href="/#/components">Components</a><span aria-hidden="true">/</span>
-        <span aria-current="page">Button</span>
+        <b aria-current="page">Button</b>
       </nav>
-      <div class="button-page__hero-grid">
+      <div class="phg">
         <div>
-          <p class="button-page__eyebrow">Component · Actions</p>
-          <h1>Button</h1>
-          <p class="button-page__lead">A control that lets a person trigger an action.</p>
+          <p class="k">Component · Actions</p>
+          <h1 class="ph1">Button</h1>
+          <p class="lead">Buttons start an action. The label tells the user what will happen when they use it. A button lets the user <strong>perform an action</strong> or <strong>start a process</strong> with a click or tap.</p>
+          <div class="bp-links">
+            <a class="btn bp" href={storyUrl} target="_blank" rel="noreferrer">Open in Storybook <span aria-hidden="true">↗</span></a>
+            <a class="btn bs" href={figmaUrl} target="_blank" rel="noreferrer">View in Figma <span aria-hidden="true">↗</span></a>
+            <a class="btn bs" href="https://www.npmjs.com/package/@am92/react-design-system" target="_blank" rel="noreferrer">React package <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-        <div class="button-page__metadata" aria-label="Component source details">
-          <span class="button-page__status">Draft · needs review</span>
-          <span>Published package: <code>{buttonData.manifest.package}</code></span>
-          <span>Last synced: <time datetime={buttonData.manifest.lastSynced}>{buttonData.manifest.lastSynced}</time></span>
-          <span>Figma node: <code>{buttonData.manifest.figmaNodeId}</code></span>
-        </div>
+        <figure class="bp-hero">
+          <img src={figma.hero} width="640" height="310" alt="Primary, secondary, flushed, text and icon buttons from the Figma library." fetchpriority="high" />
+        </figure>
       </div>
-      <div class="button-page__source-links">
-        <a href={storyUrl} target="_blank" rel="noreferrer">Storybook stories <span aria-hidden="true">↗</span></a>
-        <a href="https://www.npmjs.com/package/@am92/react-design-system" target="_blank" rel="noreferrer">React package <span aria-hidden="true">↗</span></a>
-        <a href="/components/button.md">Markdown for AI tools <span aria-hidden="true">↗</span></a>
+      <div class="pstats">
+        <div><b>3</b><span>Contained variants: primary, secondary, flushed</span></div>
+        <div><b>3</b><span>Sizes: small, medium, large</span></div>
+        <div><b>6</b><span>States: default, hover, focus, pressed, disabled, progress</span></div>
+        <div><b class="bp-pkg">{buttonData.manifest.package.split('@').pop()}</b><span>Published package version</span></div>
       </div>
-    </header>
-
-    <nav class="button-page__tabs" role="tablist" aria-label="Button documentation">
-      <a id="overview-tab" role="tab" aria-selected="true" aria-controls="overview-panel" tabindex="0" href="#overview" data-button-tab="overview">Overview</a>
-      <a id="design-tab" role="tab" aria-selected="false" aria-controls="design-panel" tabindex="-1" href="#design" data-button-tab="design">Design</a>
-      <a id="code-tab" role="tab" aria-selected="false" aria-controls="code-panel" tabindex="-1" href="#code" data-button-tab="code">Code</a>
-      <a id="accessibility-tab" role="tab" aria-selected="false" aria-controls="accessibility-panel" tabindex="-1" href="#accessibility" data-button-tab="accessibility">Accessibility</a>
-    </nav>
-
-    <section id="overview-panel" class="button-page__panel" role="tabpanel" aria-labelledby="overview-tab" tabindex="0" data-button-panel="overview">
-      <ButtonPlayground client:only="react" />
-      <article class="button-page__copy">
-        <ButtonOverview />
-      </article>
-    </section>
-
-    <section id="design-panel" class="button-page__panel" role="tabpanel" aria-labelledby="design-tab" tabindex="0" data-button-panel="design" hidden>
-      <article class="button-page__copy">
-        <ButtonDesign />
-      </article>
-      <ButtonDesignData />
-    </section>
-
-    <section id="code-panel" class="button-page__panel" role="tabpanel" aria-labelledby="code-tab" tabindex="0" data-button-panel="code" hidden>
-      <article class="button-page__copy">
-        <ButtonCode />
-      </article>
-      <section class="button-page__section">
-        <h2>Core published Button props</h2>
-        <p>Generated from the installed <code>@am92/react-design-system</code> declarations.</p>
-        <ButtonPropTable />
-      </section>
-      <p class="button-page__note">The playground React output uses the same selected settings as the live Button. Token assignments remain <strong>MISSING</strong>.</p>
-    </section>
-
-    <section id="accessibility-panel" class="button-page__panel" role="tabpanel" aria-labelledby="accessibility-tab" tabindex="0" data-button-panel="accessibility" hidden>
-      <article class="button-page__copy">
-        <ButtonAccessibility />
-      </article>
-    </section>
-
-    <div class="button-page__changelog">
-      <span>Changelog</span>
-      <p>{buttonData.manifest.lastSynced} · Draft page assembled from package declarations, Storybook stories, Figma snapshot, and supplied variable exports.</p>
+      <p class="fnote">Status: draft, needs review. Last synced {buttonData.manifest.lastSynced}. Figma node <code>{buttonData.manifest.figmaNodeId}</code>. Items marked MISSING have no source yet.</p>
     </div>
+  </header>
+
+  <div class="subnav" id="buttonSubnav">
+    <div class="wrap">
+      <div class="sni" role="tablist" aria-label="Button documentation">
+        {tabs.map(([id, label], index) => (
+          <a id={`${id}-tab`} class={index === 0 ? 'on' : ''} role="tab" aria-selected={index === 0 ? 'true' : 'false'} aria-controls={`${id}-panel`} tabindex={index === 0 ? 0 : -1} href={`#${id}`} data-button-tab={id}>{label}</a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="bp-panels">
+    <!-- Overview -->
+    <section id="overview-panel" class="bp-panel" role="tabpanel" aria-labelledby="overview-tab" tabindex="-1" data-button-panel="overview">
+      <section class="fs" id="playground">
+        <div class="wrap">
+          <ButtonPlayground client:only="react" />
+        </div>
+      </section>
+
+      <section class="fs alt" id="usage">
+        <div class="wrap">
+          <div class="ahd" data-rv><div><span class="n">01</span><h2>When to use it</h2></div><p>Source: Figma Intro and Behaviour frames.</p></div>
+          <div class="gdg" data-rv>
+            <article class="gd"><span class="gi">✓</span><h3>Use a button to</h3><p class="rule">Start an action or a process. The label says what will happen.</p></article>
+            <article class="gd"><span class="gi">!</span><h3>Do not use a button when</h3><p class="rule"><strong>MISSING.</strong> No source lists cases to avoid. Figma says a text button can work as navigation.</p></article>
+            <article class="gd"><span class="gi">→</span><h3>Use something else when</h3><p class="rule"><strong>MISSING.</strong> The alternative component is not named in Figma, the live site or Storybook docs.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="fs" id="variants">
+        <div class="wrap">
+          <div class="ahd" data-rv><div><span class="n">02</span><h2>Variants</h2></div><p>Three contained variants, a text button and button groups.</p></div>
+          <div class="bp-split">
+            <div class="bp-stack" data-rv>
+              {variants.map((group) => (
+                <article class="gd">
+                  <h3>{group.group}</h3>
+                  <dl class="bp-dl">
+                    {group.items.map(([name, text]) => (<><dt>{name}</dt><dd>{text}</dd></>))}
+                  </dl>
+                </article>
+              ))}
+            </div>
+            <div class="bp-stack" data-rv>
+              <figure class="bp-fig"><img src={figma.variantsContained} width="366" height="254" loading="lazy" alt="Contained buttons: primary, secondary and flushed." /><figcaption>Contained: primary, secondary, flushed</figcaption></figure>
+              <figure class="bp-fig"><img src={figma.variantsGroup} width="366" height="271" loading="lazy" alt="Button group on mobile with padding, on web without, and a text button group." /><figcaption>Button groups: mobile, web, text</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="fs alt" id="emphasis">
+        <div class="wrap">
+          <div class="ahd" data-rv><div><span class="n">03</span><h2>Emphasis</h2></div><p>Keep a clear visual order between the buttons on a screen.</p></div>
+          <div class="bp-split">
+            <ul class="bp-list" data-rv>
+              <li>A screen should have <strong>one high-emphasis button</strong>. It shows that other buttons matter less. In SubZero, the primary container button is often used for this.</li>
+              <li>A <strong>medium-emphasis</strong> button handles less important actions. In SubZero, this is usually the secondary container button.</li>
+              <li>If a screen needs two emphasis levels, use a <strong>button group</strong> that holds the primary and secondary buttons.</li>
+              <li>Secondary buttons look less prominent because they are less saturated. They still carry tonal weight.</li>
+              <li>If a screen has <strong>many actions</strong> or navigation, use a low-emphasis text button.</li>
+            </ul>
+            <figure class="bp-fig" data-rv><img src={figma.pyramid} width="477" height="318" loading="lazy" alt="Emphasis pyramid: primary at the top, secondary in the middle, tertiary at the bottom." /><figcaption>Primary, secondary, tertiary (text button)</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="fs" id="interaction">
+        <div class="wrap">
+          <div class="ahd" data-rv><div><span class="n">04</span><h2>Interaction</h2></div><p>How people trigger a button.</p></div>
+          <div class="gdg bp-two" data-rv>
+            <article class="gd"><span class="gi">⌖</span><h3>Mouse</h3><p class="rule">A click anywhere inside the button container triggers the button.</p></article>
+            <article class="gd"><span class="gi">⌨</span><h3>Keyboard</h3><p class="rule">Press <kbd>Enter</kbd> or <kbd>Space</kbd> while the button has focus to trigger it.</p></article>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Design -->
+    <section id="design-panel" class="bp-panel" role="tabpanel" aria-labelledby="design-tab" tabindex="-1" data-button-panel="design" hidden>
+      <section class="fs" id="anatomy">
+        <div class="wrap">
+          <div class="ahd" data-rv><div><span class="n">01</span><h2>Anatomy</h2></div><p>The parts of each button type.</p></div>
+          <div class="gdg bp-two">
+            {anatomy.map((item) => (
+              <article class="gd" data-rv>
+                <h3>{item.title}</h3>
+                <figure class="bp-fig bp-fig--flat"><img src={item.image} loading="lazy" alt={item.alt} /></figure>
+                <ol class="bp-parts">{item.parts.map((part) => <li>{part}</li>)}</ol>
+              </article>
+            ))}
+          </div>
+          <p class="fnote">Figma numbers the third part of the text button and the floating button as “2”. This page numbers every part in order. Please confirm.</p>
+        </div>
+      </section>
+
+      <section class="fs alt" id="structure">
+        <div class="wrap">
+          <div class="ahd" data-rv><div><span class="n">02</span><h2>Structure</h2></div><p>Heights in px from the Figma Structure frame.</p></div>
+          <div class="bp-split">
+            <div class="bp-stack" data-rv>
+              <div class="button-page__table-wrap" role="region" aria-label="Button heights" tabindex="0">
+                <table class="button-page__table">
+                  <thead><tr><th scope="col">Type</th><th scope="col">S</th><th scope="col">M</th><th scope="col">L</th><th scope="col">Note</th></tr></thead>
+                  <tbody>
+                    {structureRows.map((row) => (<tr><th scope="row">{row[0]}</th><td>{row[1]}</td><td>{row[2]}</td><td>{row[3]}</td><td>{row[4]}</td></tr>))}
+                    <tr><th scope="row">Text button</th><td colspan="4">28 high, 100 wide (also 100 each when grouped)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="button-page__table-wrap" role="region" aria-label="Icon button sizes" tabindex="0">
+                <table class="button-page__table">
+                  <caption>Icon button (square or round)</caption>
+                  <thead><tr><th scope="col">Size</th><th scope="col">Icon</th><th scope="col">Label line height</th><th scope="col">Gap</th><th scope="col">Total height</th></tr></thead>
+                  <tbody>{iconButtonRows.map((row) => (<tr><th scope="row">{row[0]}</th><td>{row[1]}</td><td>{row[2]}</td><td>{row[3]}</td><td>{row[4]}</td></tr>))}</tbody>
+                </table>
+              </div>
+              <p class="fnote"><strong>Conflict:</strong> Figma gives medium as 44 for a contained button and 48 for a button group. The playground shows the published <code>medium</code> button at 48 high. Which one is right?</p>
+            </div>
+            <figure class="bp-fig" data-rv>
+              <img src={figma.structure} width="1200" height="1797" loading="lazy" alt="Figma structure sheet showing heights for contained button, button group, text button and icon button." />
+              <figcaption>Figma: Structure frame</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="fs" id="spacing">
+        <div class="wrap">
+          <div class="ahd" data-rv><div><span class="n">03</span><h2>Spacing and tokens</h2></div><p>Padding and margin in px, with the spacing token used in Figma.</p></div>
+          <div class="bp-split">
+            <div class="bp-stack" data-rv>
+              <div class="button-page__table-wrap" role="region" aria-label="Padding and margin tokens" tabindex="0">
+                <table class="button-page__table">
+                  <thead><tr><th scope="col">Type</th><th scope="col">Size</th><th scope="col">Padding (px)</th><th scope="col">Margin (px)</th><th scope="col">Padding token</th><th scope="col">Margin token</th></tr></thead>
+                  <tbody>
+                    {paddingRows.map((row) => (<tr><th scope="row">{row[0]}</th><td>{row[1]}</td><td>{row[2]}</td><td>{row[3]}</td><td><code>{row[4]}</code></td><td><code>{row[5]}</code></td></tr>))}
+                  </tbody>
+                </table>
+              </div>
+              <p class="fnote">Token values in the repo: quickFreeze 4, glacial 8, frostbite 12, bitterCold 16 (<code>css/tokens.css</code>). Figma writes <code>quick-freeze</code> for the text button and <code>quickfreeze</code> elsewhere. This page keeps both spellings as given. Please confirm the correct one. Figma also says “8px” for grouped text button padding, which does not match its own 12 value.</p>
+            </div>
+            <div class="bp-stack" data-rv>
+              <figure class="bp-fig"><img src={figma.padding} width="1200" height="2283" loading="lazy" alt="Figma padding and margin sheet for each button type and size." /><figcaption>Figma: Padding and margin</figcaption></figure>
+              <figure class="bp-fig"><img src={figma.tokens} width="1200" height="2283" loading="lazy" alt="Figma token sheet naming the spacing token for each padding and margin." /><figcaption>Figma: Tokens</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="fs alt" id="states">
+        <div class="wrap">
+          <div class="ahd" data-rv><div><span class="n">04</span><h2>States</h2></div><p>Every state for each button type.</p></div>
+          <div class="bp-split">
+            <figure class="bp-fig" data-rv><img src={figma.statesContained} width="779" height="477" loading="lazy" alt="Primary, secondary and flushed buttons in default, hover, focus, pressed, disabled and progress states." /><figcaption>Contained: {states.contained.join(', ')}</figcaption></figure>
+            <div class="bp-stack" data-rv>
+              <figure class="bp-fig"><img src={figma.statesTextFloating} width="223" height="477" loading="lazy" alt="Text button in default and disabled states, and floating button in active and inactive states." /><figcaption>Text: {states.text.join(', ')}. Floating: {states.floating.join(', ')}</figcaption></figure>
+              <p class="fnote">Figma names the sixth contained state “Progress”. The playground and package call it “loader” and <code>loading</code>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="fs" id="theming">
+        <div class="wrap">
+          <div class="ahd" data-rv><div><span class="n">05</span><h2>Theming</h2></div><p>Buttons follow the light and dark themes. Colour contrast follows WCAG 2.1.</p></div>
+          <figure class="bp-fig" data-rv><img src={figma.theming} width="1200" height="752" loading="lazy" alt="Buttons in the light theme and in the dark theme." /><figcaption>Figma: Theming</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="fs alt" id="best-practices">
+        <div class="wrap">
+          <div class="ahd" data-rv><div><span class="n">06</span><h2>Best practices</h2></div><p>Seven do and don’t pairs from Figma.</p></div>
+          <div class="bp-pairs">
+            {bestPractices.map((pair) => (
+              <div class="bp-pair" data-rv>
+                <figure class="bp-do"><img src={pair.doImg} width="600" height="299" loading="lazy" alt={`Do: ${pair.do[0]}`} /><figcaption><b>Do: {pair.do[0]}</b><span>{pair.do[1]}</span></figcaption></figure>
+                <figure class="bp-dont"><img src={pair.dontImg} width="599" height="299" loading="lazy" alt={`Don’t: ${pair.dont[0]}`} /><figcaption><b>{pair.dont[0]}</b><span>{pair.dont[1]}</span></figcaption></figure>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="fs" id="variables">
+        <div class="wrap">
+          <div class="ahd" data-rv><div><span class="n">07</span><h2>Colour, spacing and radius values</h2></div><p>From the supplied Figma variable exports. These are available values, not verified Button assignments.</p></div>
+          <ButtonDesignData />
+        </div>
+      </section>
+    </section>
+
+    <!-- Code -->
+    <section id="code-panel" class="bp-panel" role="tabpanel" aria-labelledby="code-tab" tabindex="-1" data-button-panel="code" hidden>
+      <section class="fs" id="install">
+        <div class="wrap">
+          <div class="ahd" data-rv><div><span class="n">01</span><h2>Install and set up</h2></div><p>React, with the published package.</p></div>
+          <div class="bp-code" data-rv><div class="bp-code__bar"><span>Terminal</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>npm install @am92/react-design-system</code></pre></div>
+          <div class="bp-code" data-rv><div class="bp-code__bar"><span>TSX · theme and first button</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>{setupSource}</code></pre></div>
+          <p class="fnote">Every sample on this page is a real file in <code>src/examples</code>. It is type-checked against <code>{buttonData.manifest.package}</code>.</p>
+        </div>
+      </section>
+
+      <section class="fs alt" id="examples">
+        <div class="wrap">
+          <div class="ahd" data-rv><div><span class="n">02</span><h2>Examples</h2></div><p>Variants, groups and states.</p></div>
+          <div class="bp-code" data-rv><div class="bp-code__bar"><span>Variants: contained, flushed, text</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>{variantsSource}</code></pre></div>
+          <div class="bp-code" data-rv><div class="bp-code__bar"><span>Button group</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>{groupSource}</code></pre></div>
+          <div class="bp-code" data-rv><div class="bp-code__bar"><span>Loading, disabled and trailing icon</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>{statesSource}</code></pre></div>
+          <p class="fnote">The trailing icon above is a plain character. Figma lists Remix Icon as the icon set.</p>
+        </div>
+      </section>
+
+      <section class="fs" id="props">
+        <div class="wrap">
+          <div class="ahd" data-rv><div><span class="n">03</span><h2>API</h2></div><p><code>DsButtonProps</code> extends MUI <code>ButtonProps</code>. The package adds the <code>flushed</code> variant.</p></div>
+          <ButtonPropTable />
+          <div class="gdg bp-two" data-rv style="margin-top:24px">
+            <article class="gd"><h3>Related components</h3><p class="rule"><code>DsButtonGroup</code> (props: <code>fullWidth</code>, <code>noPadding</code>, <code>size</code>), <code>DsIconButton</code> and <code>DsFab</code>. Figma’s mapping from the icon and floating buttons to these is <strong>MISSING</strong>.</p></article>
+            <article class="gd"><h3>Other platforms</h3><p class="rule">Android and iOS Button API status is <strong>MISSING</strong>.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="fs alt" id="stories">
+        <div class="wrap">
+          <div class="ahd" data-rv><div><span class="n">04</span><h2>Storybook</h2></div><p>Live examples in the team Storybook.</p></div>
+          <div class="rsg" data-rv>
+            <article class="rsc"><h3>Docs</h3><dl><dt>Story</dt><dd>design-system-button--docs</dd></dl><a href={storyUrl} target="_blank" rel="noreferrer">Open <span aria-hidden="true">↗</span></a></article>
+            {stories.map((id: string) => (
+              <article class="rsc"><h3>{id.replace('design-system-button--', '').replaceAll('-', ' ')}</h3><dl><dt>Story</dt><dd>{id}</dd></dl><a href={`${storyBase}${id}`} target="_blank" rel="noreferrer">Open <span aria-hidden="true">↗</span></a></article>
+            ))}
+          </div>
+          <p class="fnote">The match between Figma “Primary” and “Secondary” and the <code>color</code> values is by name only. Please confirm.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- Accessibility -->
+    <section id="accessibility-panel" class="bp-panel" role="tabpanel" aria-labelledby="accessibility-tab" tabindex="-1" data-button-panel="accessibility" hidden>
+      <section class="fs" id="keyboard">
+        <div class="wrap">
+          <div class="ahd" data-rv><div><span class="n">01</span><h2>Keyboard</h2></div><p>From the Figma Interaction frame. The package renders a native button.</p></div>
+          <div class="button-page__table-wrap" data-rv role="region" aria-label="Keyboard behaviour" tabindex="0">
+            <table class="button-page__table">
+              <thead><tr><th scope="col">Input</th><th scope="col">Behaviour</th><th scope="col">Source</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><kbd>Enter</kbd> or <kbd>Space</kbd></th><td>Triggers the focused button.</td><td>Figma</td></tr>
+                <tr><th scope="row"><kbd>Tab</kbd></th><td>Moves focus to the next enabled button.</td><td>Browser default. Not in Figma. Verify.</td></tr>
+                <tr><th scope="row">Disabled</th><td>Does not trigger.</td><td>Verify</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="fs alt" id="contrast">
+        <div class="wrap">
+          <div class="ahd" data-rv><div><span class="n">02</span><h2>Colour and contrast</h2></div><p>Figma states that contrast follows WCAG 2.1 in the light and dark themes.</p></div>
+          <div class="gdg" data-rv>
+            <article class="gd"><h3>Themes</h3><p class="rule">Light, dark and high-contrast values are in the variable exports on the Design tab.</p></article>
+            <article class="gd"><h3>Measured ratios</h3><p class="rule"><strong>MISSING.</strong> No source gives a ratio for each variant, state and theme.</p></article>
+            <article class="gd"><h3>Disabled state</h3><p class="rule">Figma shows a grey fill with grey text. Whether it is exempt from contrast rules is <strong>MISSING</strong>.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="fs" id="labels">
+        <div class="wrap">
+          <div class="ahd" data-rv><div><span class="n">03</span><h2>Labels, screen readers and touch</h2></div><p>What we know and what is still open.</p></div>
+          <div class="gdg" data-rv>
+            <article class="gd"><h3>Labels</h3><p class="rule">Keep the label to 2–3 words and never wrap or truncate it (Figma best practices). Always keep a visible label.</p></article>
+            <article class="gd"><h3>Screen reader</h3><p class="rule">Announced name and state for each configuration: <strong>MISSING</strong>. Icon-only button guidance: <strong>MISSING</strong>.</p></article>
+            <article class="gd"><h3>Touch target</h3><p class="rule">Figma heights are 34, 44 (48 in groups) and 56 px. The hit area size is <strong>MISSING</strong>.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="fs alt" id="test-status">
+        <div class="wrap">
+          <div class="ahd" data-rv><div><span class="n">04</span><h2>Test status</h2></div><p>What was checked and what was not.</p></div>
+          <p class="bp-status" data-rv>Automated: axe-core (WCAG 2.0 A/AA, 2.1 A/AA, 2.2 AA rules) on all four tabs, in light, dark and high-contrast themes, at 1440 px and 360 px. The page itself has no open violations. The only finding is the site-wide search button label, which is not part of this page. Not checked: manual keyboard walk-through, screen readers (NVDA, VoiceOver, TalkBack), measured contrast per state, touch-target size.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="fs bp-end">
+      <div class="wrap">
+        <p class="fnote"><strong>Changelog.</strong> {buttonData.manifest.lastSynced}: page rebuilt from the Figma Button frames, the published package declarations and Storybook story names.</p>
+      </div>
+    </section>
   </div>
 
   <script>
     const tabs = [...document.querySelectorAll<HTMLAnchorElement>('[data-button-tab]')];
     const panels = [...document.querySelectorAll<HTMLElement>('[data-button-panel]')];
+    const subnav = document.getElementById('buttonSubnav') as HTMLElement;
+    const header = document.querySelector('.phd') as HTMLElement;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { rootMargin: '0px 0px -8% 0px' });
 
-    function selectTab(selected: HTMLAnchorElement, moveFocus = false) {
+    function reveal(panel: HTMLElement) {
+      panel.querySelectorAll('[data-rv]:not(.in)').forEach((el) => (reduce.matches ? el.classList.add('in') : observer.observe(el)));
+    }
+
+    function selectTab(selected: HTMLAnchorElement, options: { focus?: boolean; scroll?: boolean } = {}) {
       for (const tab of tabs) {
         const active = tab === selected;
         tab.setAttribute('aria-selected', String(active));
+        tab.classList.toggle('on', active);
         tab.tabIndex = active ? 0 : -1;
       }
-      for (const panel of panels) panel.hidden = panel.dataset.buttonPanel !== selected.dataset.buttonTab;
-      if (moveFocus) {
-        selected.focus();
-        if (location.hash !== selected.hash) history.replaceState(null, '', selected.hash);
+      for (const panel of panels) {
+        const active = panel.dataset.buttonPanel === selected.dataset.buttonTab;
+        panel.hidden = !active;
+        if (active) reveal(panel);
+      }
+      if (options.focus) selected.focus();
+      if (options.scroll) {
+        // If the user has scrolled past the tab bar, start the new tab at its top. Otherwise leave the page where it is.
+        const stuck = parseFloat(getComputedStyle(subnav).top) || 0;
+        if (subnav.getBoundingClientRect().top <= stuck + 1) {
+          const top = header.getBoundingClientRect().bottom + scrollY - stuck;
+          scrollTo({ top: Math.max(0, top), behavior: reduce.matches ? 'auto' : 'smooth' });
+        }
       }
     }
 
-    function selectFromHash() {
+    function selectFromHash(scroll = false) {
       const name = location.hash.slice(1);
-      const selected = tabs.find((tab) => tab.dataset.buttonTab === name) ?? tabs[0];
-      selectTab(selected);
+      selectTab(tabs.find((tab) => tab.dataset.buttonTab === name) ?? tabs[0], { scroll });
     }
 
     for (const tab of tabs) {
-      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('click', (event) => {
+        event.preventDefault();
+        if (location.hash !== tab.hash) history.pushState(null, '', tab.hash);
+        selectTab(tab, { scroll: true });
+      });
       tab.addEventListener('keydown', (event) => {
         if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
         event.preventDefault();
         const current = tabs.indexOf(tab);
-        const next = event.key === 'Home'
-          ? 0
-          : event.key === 'End'
-            ? tabs.length - 1
-            : (current + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
-        selectTab(tabs[next], true);
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (current + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        history.replaceState(null, '', tabs[next].hash);
+        selectTab(tabs[next], { focus: true, scroll: true });
       });
     }
-    addEventListener('hashchange', selectFromHash);
+    addEventListener('hashchange', () => selectFromHash(true));
     selectFromHash();
+
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const code = button.closest('.bp-code')?.querySelector('code')?.textContent ?? '';
+        try {
+          await navigator.clipboard.writeText(code);
+          button.textContent = 'Copied';
+        } catch {
+          button.textContent = 'Copy failed';
+        }
+        setTimeout(() => (button.textContent = 'Copy'), 1800);
+      });
+    });
   </script>
 </SiteLayout>
