@@ -251,12 +251,12 @@ function PlaygroundContent() {
             </label>
           </DsPaper>
 
-          <div className="button-playground__output">
-            <DsPaper className="button-playground__preview" variant="outlined">
-              <p className="button-page__eyebrow">
+          <DsPaper className="button-playground__preview" variant="outlined">
+            <div className="button-playground__canvas">
+              <p className="button-playground__preview-label">
                 Button / {settings.variant} / {settings.size}
               </p>
-              <div className="button-playground__canvas">
+              <div className="button-playground__preview-stage">
                 <DsButton
                   ref={buttonRef}
                   variant={settings.variant}
@@ -282,41 +282,41 @@ function PlaygroundContent() {
                     : 'Press and hold the Button to inspect its real pressed treatment.'}
                 </p>
               )}
-            </DsPaper>
+            </div>
+          </DsPaper>
 
-            <DsPaper className="button-playground__code" variant="outlined">
-              <div className="button-playground__code-tabs" role="tablist" aria-label="Output type">
-                <button
-                  id="button-react-tab"
-                  type="button"
-                  role="tab"
-                  aria-selected={codeTab === 'react'}
-                  aria-controls="button-react-panel"
-                  onClick={() => setCodeTab('react')}
-                >
-                  React
-                </button>
-                <button
-                  id="button-tokens-tab"
-                  type="button"
-                  role="tab"
-                  aria-selected={codeTab === 'tokens'}
-                  aria-controls="button-tokens-panel"
-                  onClick={() => setCodeTab('tokens')}
-                >
-                  Tokens
-                </button>
+          <DsPaper className="button-playground__code" variant="outlined">
+            <div className="button-playground__code-tabs" role="tablist" aria-label="Output type">
+              <button
+                id="button-react-tab"
+                type="button"
+                role="tab"
+                aria-selected={codeTab === 'react'}
+                aria-controls="button-react-panel"
+                onClick={() => setCodeTab('react')}
+              >
+                React
+              </button>
+              <button
+                id="button-tokens-tab"
+                type="button"
+                role="tab"
+                aria-selected={codeTab === 'tokens'}
+                aria-controls="button-tokens-panel"
+                onClick={() => setCodeTab('tokens')}
+              >
+                Tokens
+              </button>
+            </div>
+            {codeTab === 'react' ? (
+              <pre id="button-react-panel" role="tabpanel" aria-labelledby="button-react-tab" tabIndex={0}><code>{code}</code></pre>
+            ) : (
+              <div id="button-tokens-panel" role="tabpanel" aria-labelledby="button-tokens-tab">
+                <p>Button token assignments are <strong>MISSING</strong>.</p>
+                <p>Available Figma variables are listed in the Design tab. No token is inferred from the selected props.</p>
               </div>
-              {codeTab === 'react' ? (
-                <pre id="button-react-panel" role="tabpanel" aria-labelledby="button-react-tab" tabIndex={0}><code>{code}</code></pre>
-              ) : (
-                <div id="button-tokens-panel" role="tabpanel" aria-labelledby="button-tokens-tab">
-                  <p>Button token assignments are <strong>MISSING</strong>.</p>
-                  <p>Available Figma variables are listed in the Design tab. No token is inferred from the selected props.</p>
-                </div>
-              )}
-            </DsPaper>
-          </div>
+            )}
+          </DsPaper>
         </div>
     </div>
   );
