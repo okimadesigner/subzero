@@ -312,8 +312,10 @@
     { t: 'KYC nudge', b: 'Kindly complete your KYC to proceed', g: 'Complete your e-KYC to continue', r: ['Skip "kindly"', 'Spell it e-KYC', 'Say "continue"'] },
     { t: 'Empty state', b: 'No data found.', g: "No transactions yet. They'll show up here.", r: ['Talk to "you"', 'Say what happens next', 'Plain words'] }
   ];
+  /* Hero 11 swaps this demo for the wand (js/h11-wand.js), which takes the same pairs */
+  const WAND = !CAPTURE && window.SZ && typeof SZ.h11Wand === 'function' && SZ.h11Wand(EX);
   const ctabs = $('#ctabs'), cbad = $('#cbad'), cgood = $('#cgood'), rules = $('#rules');
-  if (ctabs && cbad && cgood && rules) {
+  if (!WAND && ctabs && cbad && cgood && rules) {
     const RMC = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let ci = 0, cauto = true, ctimer = 0, run = 0, cvis = false, started = false;
     ctabs.innerHTML = EX.map((e, i) => `<button type="button" role="tab" aria-selected="false" tabindex="-1" data-i="${i}">${e.t}</button>`).join('');
