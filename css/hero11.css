@@ -15,6 +15,8 @@
 
 /* Entrance: rise out of a blur, after the loading state lifts. */
 @keyframes h11-rise{0%{opacity:0;filter:blur(8px);transform:translateY(12px)}}
+/* Hero 11 entrance waits behind the loader and starts when the loader hands over (html.sz-loading is removed then). */
+html.sz-loading .h11-enter,html.sz-loading .tk{animation-play-state:paused}
 .h11-enter{animation:h11-rise 600ms cubic-bezier(.23,1,.32,1) var(--enter-delay,0ms) both}
 
 /* Headline tokens: a quiet pill with a sticker that breaks out of it (the sticker overhangs the pill, with a die-cut outline).

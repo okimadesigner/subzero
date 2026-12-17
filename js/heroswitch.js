@@ -2,7 +2,7 @@
 (function () {
   const tools = document.querySelector('#szNav .nav__tools');
   if (!tools || document.getElementById('szHeroSw')) return;
-  const m = location.search.match(/[?&]hero=(\d+)/), cur = m ? Math.min(11, Math.max(1, +m[1])) : 1;
+  const m = location.search.match(/[?&]hero=(\d+)/), cur = m ? Math.min(11, Math.max(1, +m[1])) : (/[?&](capture|stage)\b/.test(location.search) ? 1 : 11);
 
   const st = document.createElement('style');
   st.textContent = `
@@ -29,7 +29,7 @@
     b.onclick = () => {
       if (n === cur) { close(); return; }
       const rest = location.search.replace(/^\?/, '').split('&').filter(p => p && !/^hero=/.test(p));
-      if (n > 1) rest.push('hero=' + n);
+      rest.push('hero=' + n);
       location.href = location.pathname + (rest.length ? '?' + rest.join('&') : '');
     };
     li.appendChild(b); ul.appendChild(li);
