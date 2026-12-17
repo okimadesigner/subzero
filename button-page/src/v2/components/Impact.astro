@@ -1,0 +1,109 @@
+---
+/* Impact across roles: four cards, one open at a time. Figures from the current site. Percentages are
+   team estimates (decision recorded in docs/redesign/PHASE-0-AUDIT.md) and carry an asterisk and a note.
+   Copy is draft for Axis review. */
+import Icon from './Icon.astro';
+import { COMPONENT_COUNT } from '../data/nav';
+
+type Stat = { v: string; t: string; est?: boolean };
+const roles: { id: string; glyph: string; title: string; text: string; stats: Stat[]; links: { label: string; href: string }[] }[] = [
+  { id: 'design', glyph: 'D', title: 'For designers', text: 'Designers stop rebuilding buttons and spend the time on the problem.',
+    stats: [{ v: String(COMPONENT_COUNT), t: 'ready-made components, nothing to rebuild' }, { v: '70%', t: 'less time spent rebuilding common UI', est: true }, { v: '6', t: 'foundations: colour, type, spacing, radius, border, elevation' }],
+    links: [{ label: 'Get started as a designer', href: '/#/start/designers' }, { label: 'Browse components', href: '/#/components' }] },
+  { id: 'dev', glyph: '{}', title: 'For developers', text: 'Code that matches Figma line for line, tested before it ships. One system across React, UIKit, SwiftUI and Jetpack Compose.',
+    stats: [{ v: '60%', t: 'faster build execution, with consistent output', est: true }, { v: '4', t: 'stacks covered: React, UIKit, SwiftUI, Compose' }, { v: '30%', t: 'fewer UI defects found in review', est: true }],
+    links: [{ label: 'Explore the Button docs', href: '/components/button/' }, { label: 'Browse tokens', href: '/#/foundations' }] },
+  { id: 'cust', glyph: 'Aa', title: 'For customers', text: 'One familiar, accessible experience in every Axis Bank app they open.',
+    stats: [{ v: '3', t: 'themes: light, dark and high contrast' }, { v: '3', t: 'text sizes for easier reading' }, { v: '48px', t: 'minimum recommended touch target' }],
+    links: [{ label: 'Explore accessibility', href: '/#/accessibility' }, { label: 'Read the guidelines', href: '/#/accessibility/guidelines' }] },
+  { id: 'bank', glyph: '₹', title: 'For Axis Bank', text: 'Fewer rebuilds, faster launches and one brand in every product.',
+    stats: [{ v: '40%', t: 'faster time to market for new features', est: true }, { v: '50%', t: 'fewer rework cycles between design and build', est: true }, { v: '1', t: 'brand, consistent in every product' }],
+    links: [{ label: 'Explore the foundations', href: '/#/foundations' }, { label: 'Read release notes', href: '/#/releases' }] },
+];
+---
+<section class="v2-section v2-impact" aria-labelledby="impactTitle">
+  <div class="v2-wrap">
+    <header class="v2-sechead">
+      <div>
+        <p class="v2-kicker">Impact across roles</p>
+        <h2 class="v2-statement" id="impactTitle"><span>One system.</span><span class="is-muted">Four wins.</span></h2>
+      </div>
+      <p>Designers, developers, customers and Axis Bank each gain something concrete from Subzero.</p>
+    </header>
+    <div class="im-row" data-impact>
+      {roles.map((r, i) => (
+        <article class={`im-card ${i === 3 ? 'is-open' : ''}`} data-role={r.id}>
+          <span class="im-glyph" aria-hidden="true">{r.glyph}</span>
+          <h3 class="im-head">
+            <button type="button" aria-expanded={i === 3 ? 'true' : 'false'} aria-controls={`im-${r.id}`} id={`im-b-${r.id}`}>
+              <span class="im-no">{String(i + 1).padStart(2, '0')}</span>
+              <span class="im-title">{r.title}</span>
+            </button>
+          </h3>
+          <div class="im-more" id={`im-${r.id}`} role="region" aria-labelledby={`im-b-${r.id}`}>
+            <p class="im-text">{r.text}</p>
+            <dl class="im-stats">
+              {r.stats.map((s) => <div><dt class="v2-sr">{s.t}</dt><dd><b>{s.v}{s.est && <sup aria-label="team estimate">*</sup>}</b><span>{s.t}</span></dd></div>)}
+            </dl>
+            <ul class="im-links" role="list">
+              {r.links.map((l) => <li><a href={l.href}>{l.label}<Icon name="arrow-right-line" size="s" /></a></li>)}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="im-note">* Team estimates, based on observation and team discussions. They will be replaced with measured figures.</p>
+  </div>
+</section>
+
+<style is:global>
+  .im-row { display: grid; gap: var(--ds-spacing-frostbite); }
+  @media (min-width: 1024px) { .im-row { display: flex; height: 560px; } }
+  .im-card { position: relative; overflow: hidden; display: flex; flex-direction: column; border-radius: var(--ds-radius-pleasant); background: var(--ds-colour-surfaceSecondary); border: 1px solid var(--ds-colour-strokeDefault); color: var(--ds-colour-typoPrimary); transition: flex-grow 560ms cubic-bezier(0.16, 1, 0.3, 1), background-color var(--v2-motion-story) var(--v2-ease), color var(--v2-motion-story) var(--v2-ease); }
+  @media (min-width: 1024px) { .im-card { flex: 1 1 0; min-width: 0; } .im-card.is-open { flex-grow: 2.6; } }
+  .im-card.is-open { background: var(--ds-colour-actionPrimary); border-color: transparent; color: var(--ds-colour-typoOnSurface); }
+  .im-glyph { position: absolute; top: -0.12em; right: -0.08em; font-size: 220px; line-height: 1; font-weight: var(--ds-typo-fontWeightBlackItalic); color: var(--ds-colour-typoPrimary); opacity: 0.05; pointer-events: none; transition: opacity var(--v2-motion-story) var(--v2-ease); }
+  .im-card.is-open .im-glyph { color: var(--ds-colour-typoOnSurface); opacity: 0.12; }
+  .im-head { margin: 0; flex: 1; display: flex; }
+  .im-head button { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: var(--ds-spacing-mild); min-height: 120px; padding: var(--ds-spacing-warm); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: inherit; }
+  .im-head button:focus-visible { outline: 2px solid var(--v2-focus); outline-offset: -4px; }
+  .im-card.is-open .im-head button:focus-visible { outline-color: var(--ds-colour-typoOnSurface); }
+  .im-no { font-family: var(--v2-mono); font-size: var(--ds-typo-fontSizeFrostbite); opacity: 0.7; }
+  .im-title { font-size: clamp(var(--ds-typo-fontSizeCool), 2.4vw, var(--ds-typo-fontSizeWarm)); font-weight: var(--ds-typo-fontWeightBlackItalic); line-height: 1.1; letter-spacing: -0.02em; }
+  .im-card.is-open .im-head { flex: 0 0 auto; }
+  .im-card.is-open .im-head button { min-height: 0; padding-bottom: var(--ds-spacing-frostbite); }
+  @media (min-width: 1024px) { .im-card.is-open .im-head button { padding-top: var(--ds-spacing-superheated); } }
+  .im-more { display: none; padding: 0 var(--ds-spacing-warm) var(--ds-spacing-warm); }
+  .im-card.is-open .im-more { display: grid; gap: var(--ds-spacing-mild); animation: v2-blur-rise 520ms ease 120ms both; }
+  .im-text { margin: 0; max-width: 34em; font-size: var(--ds-typo-fontSizeBitterCold); line-height: var(--ds-typo-bodyRegularLarge-lineHeight); }
+  .im-stats { margin: 0; display: grid; gap: var(--ds-spacing-mild); grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+  .im-stats dd { margin: 0; display: grid; gap: var(--ds-spacing-quickFreeze); }
+  .im-stats b { font-size: var(--ds-typo-fontSizeTropical); font-weight: var(--ds-typo-fontWeightBlackItalic); line-height: 1; letter-spacing: -0.02em; }
+  .im-stats sup { font-size: 0.45em; vertical-align: super; margin-left: 2px; }
+  .im-stats span { font-size: var(--ds-typo-fontSizeFrostbite); line-height: 1.4; }
+  .im-links { list-style: none; margin: 0; padding: 0; display: grid; }
+  .im-links a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-bottom: 1px solid color-mix(in oklab, currentColor 30%, transparent); color: inherit; font-weight: var(--ds-typo-fontWeightBold); text-decoration: none; }
+  .im-links .v2-ico { fill: currentColor; transition: transform var(--v2-motion-ui) var(--v2-ease); }
+  .im-links a:hover .v2-ico { transform: translateX(3px); }
+  .im-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .im-note { margin: var(--ds-spacing-bitterCold) 0 0; font-size: var(--ds-typo-fontSizeFrostbite); color: var(--ds-colour-typoTertiary); }
+  @media (prefers-reduced-motion: reduce) { .im-card { transition: none; } .im-card.is-open .im-more { animation: none; } }
+</style>
+
+<script>
+  /* One card open at a time. Hover opens on fine pointers; click and keyboard work everywhere. */
+  const row = document.querySelector<HTMLElement>('[data-impact]')!;
+  const cards = [...row.querySelectorAll<HTMLElement>('.im-card')];
+  const open = (card: HTMLElement) => cards.forEach((c) => {
+    const on = c === card;
+    c.classList.toggle('is-open', on);
+    c.querySelector('button')!.setAttribute('aria-expanded', String(on));
+  });
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)');
+  cards.forEach((c) => {
+    c.querySelector('button')!.addEventListener('click', () => open(c));
+    let t = 0;
+    c.addEventListener('pointerenter', () => { if (fine.matches) t = window.setTimeout(() => open(c), 90); });
+    c.addEventListener('pointerleave', () => window.clearTimeout(t));
+  });
+</script>

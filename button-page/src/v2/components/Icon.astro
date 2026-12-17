@@ -1,0 +1,17 @@
+---
+/* Remix Icon paths from the repo, plus four simple stroke icons the repo's set does not include. */
+import { ICONS } from '../data/icons';
+interface Props { name: string; size?: 's' | 'm'; class?: string }
+const { name, size = 'm', class: cls = '' } = Astro.props;
+const STROKE: Record<string, string> = {
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+};
+const isStroke = name in STROKE;
+const body = isStroke ? STROKE[name] : ICONS[name];
+if (!body) throw new Error(`Icon not found: ${name}`);
+const classes = ['v2-ico', size === 's' && 'v2-ico--s', isStroke && 'v2-ico--stroke', cls].filter(Boolean).join(' ');
+---
+<svg class={classes} viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={body} />

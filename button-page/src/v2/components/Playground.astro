@@ -1,0 +1,168 @@
+---
+/* Playground: the Axis "All invoices" screen as a web app and on a phone, in one tinted frame.
+   A glass control bar drives both: theme (the three Subzero themes), text size (Aa, Aa+, Aa++, as on the
+   current site) and phone platform. Screens are site illustrations built from Subzero tokens.
+   Copy is draft for Axis review. */
+import '../story.css';
+import Screen from './Screen.astro';
+import Icon from './Icon.astro';
+import { MARK } from '../data/brand';
+import { PACKAGE_VERSION } from '../data/nav';
+
+const stacks = [
+  { name: 'Web', tech: 'React', note: `@am92/react-design-system ${PACKAGE_VERSION}`, href: '/#/start/web' },
+  { name: 'Android', tech: 'Jetpack Compose', href: '/#/start/android' },
+  { name: 'iOS', tech: 'SwiftUI and UIKit', href: '/#/start/ios' },
+];
+---
+<section class="v2-section v2-play" aria-labelledby="playTitle">
+  <div class="v2-wrap">
+    <header class="v2-sechead">
+      <div>
+        <p class="v2-kicker"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d={MARK} /></svg>Subzero for React, Compose and SwiftUI</p>
+        <h2 class="v2-statement" id="playTitle"><span>One theme,</span><span class="is-muted">every Axis screen.</span></h2>
+      </div>
+      <p>The web app and the phone read the same tokens. Change the theme or the text size once, and both follow.</p>
+    </header>
+
+    <div class="v2-play__frame" data-play data-light>
+      <i class="v2-play__grid" aria-hidden="true" />
+      <div class="v2-play__stage" data-stage role="img" aria-label="The All invoices screen as a web app and on a phone">
+        <div class="v2-play__web" aria-hidden="true">
+          <div class="v2-web__inner"><div class="v2-web__chrome"><i /><i /><i /><b /></div><Screen platform="web" layer="all" wide /></div>
+        </div>
+        <div class="v2-play__phone" data-phone="android" aria-hidden="true">
+          <div class="v2-dev__inner"><div class="v2-bezel" data-dark><i class="v2-keys" /></div><div class="v2-stack"><Screen layer="all" /></div><i class="v2-island" data-dark /></div>
+        </div>
+        <div class="v2-play__phone" data-phone="ios" aria-hidden="true" hidden>
+          <div class="v2-ios__inner"><div class="v2-bezel" data-dark /><div class="v2-stack"><Screen platform="ios" layer="all" /></div><i class="v2-island" data-dark /></div>
+        </div>
+      </div>
+
+      <div class="v2-play__bar" role="group" aria-label="Playground settings" data-dark>
+        <fieldset class="v2-pg" data-ctl="theme">
+          <legend class="v2-pg__label">Theme</legend>
+          <label title="Light"><input type="radio" name="v2-play-theme" value="light" checked /><Icon name="sun-fill" size="s" /><span class="v2-sr">Light</span></label>
+          <label title="Dark"><input type="radio" name="v2-play-theme" value="dark" /><Icon name="moon-fill" size="s" /><span class="v2-sr">Dark</span></label>
+          <label title="High contrast"><input type="radio" name="v2-play-theme" value="highcontrast" /><Icon name="contrast-2-fill" size="s" /><span class="v2-sr">High contrast</span></label>
+        </fieldset>
+        <i class="v2-play__sep" aria-hidden="true" />
+        <fieldset class="v2-pg" data-ctl="size">
+          <legend class="v2-pg__label">Text</legend>
+          <label><input type="radio" name="v2-play-size" value="1" checked /><span aria-hidden="true">Aa</span><span class="v2-sr">Default size</span></label>
+          <label><input type="radio" name="v2-play-size" value="1.15" /><span aria-hidden="true">Aa+</span><span class="v2-sr">Large</span></label>
+          <label><input type="radio" name="v2-play-size" value="1.3" /><span aria-hidden="true">Aa++</span><span class="v2-sr">Largest</span></label>
+        </fieldset>
+        <i class="v2-play__sep" aria-hidden="true" />
+        <fieldset class="v2-pg" data-ctl="phone">
+          <legend class="v2-pg__label">Phone</legend>
+          <label><input type="radio" name="v2-play-phone" value="android" checked />Android</label>
+          <label><input type="radio" name="v2-play-phone" value="ios" />iOS</label>
+        </fieldset>
+      </div>
+      <p class="v2-sr" aria-live="polite" data-play-status></p>
+    </div>
+
+    <ul class="v2-play__stacks" role="list">
+      {stacks.map((s) => (
+        <li><a href={s.href}>
+          <span class="k">{s.name}</span>
+          <b>{s.tech}</b>
+          {s.note && <span class="n">{s.note}</span>}
+          <span class="go">Install guide <Icon name="arrow-right-line" size="s" /></span>
+        </a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style is:global>
+  /* The frame: a soft tint of the brand colour over the theme's secondary surface. Devices bleed off the bottom edge. */
+  .v2-play__frame { --W: 1152; position: relative; aspect-ratio: 1152 / 700; overflow: hidden; border-radius: var(--ds-radius-pleasant); border: 1px solid var(--ds-colour-strokeDefault); background: linear-gradient(var(--ds-colour-stateSelectedPrimaryHover), transparent 85%), var(--ds-colour-surfaceSecondary); transition: background-color var(--v2-motion-story) var(--v2-ease), border-color var(--v2-motion-story) var(--v2-ease); isolation: isolate; }
+  .v2-play__grid { position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(var(--ds-colour-strokeDefault) 1px, transparent 1.5px); background-size: var(--ds-spacing-mild) var(--ds-spacing-mild); -webkit-mask-image: linear-gradient(to bottom, #000, transparent 70%); mask-image: linear-gradient(to bottom, #000, transparent 70%); }
+  .v2-play__stage { position: absolute; inset: 0; }
+  .v2-play__web { position: absolute; left: 4.5%; top: 7.5%; width: calc(920px * var(--sw)); height: calc(896px * var(--sw)); }
+  .v2-play__web .v2-web__inner { position: absolute; left: 0; top: 0; width: 920px; transform: scale(var(--sw)); transform-origin: 0 0; border-radius: var(--ds-radius-bitterCold); overflow: hidden; box-shadow: 0 0 0 1px var(--ds-colour-strokeDefault), var(--ds-elevation-24); background: var(--ds-colour-surfaceSecondary); }
+  .v2-play__web .scr--web { border-radius: 0; }
+  .v2-play__phone { position: absolute; right: 5.5%; top: 7.5%; width: calc(382px * var(--s)); height: calc(802px * var(--s)); }
+  .v2-play__phone > div { position: absolute; left: calc(11px * var(--s)); top: calc(11px * var(--s)); width: 360px; height: 780px; transform: scale(var(--s)); transform-origin: 0 0; }
+  .v2-play__phone[hidden] { display: none; }
+  .v2-play__phone .v2-stack .scr { box-shadow: none; }
+
+  /* Glass control bar, in dark tokens, floating over the frame's lower edge. */
+  .v2-play__bar { position: absolute; z-index: 5; left: 50%; bottom: var(--ds-spacing-mild); transform: translateX(-50%); display: flex; align-items: center; gap: var(--ds-spacing-frostbite); min-height: 48px; padding: var(--ds-spacing-gelid) var(--ds-spacing-gelid) var(--ds-spacing-gelid) var(--ds-spacing-bitterCold); border-radius: var(--ds-radius-pleasant); background: color-mix(in oklab, var(--ds-colour-surfacePrimary) 72%, transparent); color: var(--ds-colour-typoPrimary); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); box-shadow: inset 0 0 0 1px var(--ds-colour-strokeDefault), var(--ds-elevation-16); max-width: calc(100% - 2 * var(--ds-spacing-bitterCold)); overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  .v2-play__sep { flex: none; width: 1px; height: 20px; background: var(--ds-colour-strokeDefault); }
+  .v2-pg { flex: none; display: flex; align-items: center; gap: var(--ds-spacing-deepFreeze); margin: 0; padding: 0; border: 0; }
+  .v2-pg__label { float: left; padding: 0 var(--ds-spacing-glacial) 0 0; font-size: var(--ds-typo-fontSizeFrostbite); font-weight: var(--ds-typo-fontWeightBold); color: var(--ds-colour-typoSecondary); }
+  .v2-pg label { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-spacing-gelid); min-width: 36px; min-height: 36px; padding: 0 var(--ds-spacing-frostbite); border-radius: var(--ds-radius-pleasant); font-size: var(--ds-typo-fontSizeFrostbite); font-weight: var(--ds-typo-fontWeightBold); color: var(--ds-colour-typoSecondary); cursor: pointer; transition: background-color var(--v2-motion-quick) var(--v2-ease), color var(--v2-motion-quick) var(--v2-ease); }
+  .v2-pg[data-ctl="theme"] label { padding: 0; }
+  .v2-pg label:hover { color: var(--ds-colour-typoPrimary); background: var(--ds-colour-stateUnselectedHover); }
+  .v2-pg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .v2-pg label:has(input:checked) { background: var(--ds-colour-typoPrimary); color: var(--ds-colour-surfacePrimary); }
+  .v2-pg label:has(input:focus-visible) { outline: 2px solid var(--ds-colour-typoPrimary); outline-offset: 2px; }
+  .v2-pg .v2-ico { fill: currentColor; }
+
+  @media (max-width: 767px) {
+    .v2-play__frame { aspect-ratio: auto; height: 560px; }
+    .v2-play__web { display: none; }
+    .v2-play__phone { left: 50%; right: auto; top: var(--ds-spacing-warm); transform: translateX(-50%); }
+    .v2-pg__label { display: none; }
+    .v2-play__frame .v2-play__bar { flex-wrap: wrap; justify-content: center; row-gap: var(--ds-spacing-quickFreeze); width: calc(100% - 2 * var(--ds-spacing-frostbite)); padding: var(--ds-spacing-gelid); overflow: visible; }
+    .v2-play__frame .v2-play__sep { display: none; }
+    .v2-play__frame { height: 600px; }
+  }
+
+  .v2-play__stacks { list-style: none; margin: var(--ds-spacing-blazing) 0 0; padding: 0; display: grid; gap: var(--ds-spacing-mild); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .v2-play__stacks a { display: grid; gap: var(--ds-spacing-quickFreeze); height: 100%; padding: var(--ds-spacing-mild) 0; border-top: 1px solid var(--ds-colour-strokeDefault); text-decoration: none; color: var(--ds-colour-typoPrimary); transition: border-color var(--v2-motion-ui) var(--v2-ease); }
+  .v2-play__stacks a:hover { border-top-color: var(--ds-colour-typoActionPrimary); }
+  .v2-play__stacks .k { font-size: var(--ds-typo-fontSizeFrostbite); font-weight: var(--ds-typo-fontWeightBold); letter-spacing: var(--ds-typo-characterSpacingArctic); text-transform: uppercase; color: var(--ds-colour-typoTertiary); }
+  .v2-play__stacks b { font-size: var(--ds-typo-fontSizeCool); }
+  .v2-play__stacks .n { font-family: var(--v2-mono); font-size: var(--ds-typo-fontSizeBlizzard); color: var(--ds-colour-typoSecondary); }
+  .v2-play__stacks .go { display: inline-flex; align-items: center; gap: var(--ds-spacing-gelid); margin-top: var(--ds-spacing-glacial); font-size: var(--ds-typo-fontSizeFrigid); font-weight: var(--ds-typo-fontWeightBold); color: var(--ds-colour-typoActionPrimary); }
+  .v2-play__stacks .go .v2-ico { fill: currentColor; transition: transform var(--v2-motion-ui) var(--v2-ease); }
+  .v2-play__stacks a:hover .go .v2-ico { transform: translateX(3px); }
+</style>
+
+<script>
+  type Theme = 'light' | 'dark' | 'highcontrast';
+  const THEMES: Theme[] = ['light', 'dark', 'highcontrast'];
+  const NAMES: Record<string, string> = { light: 'Light', dark: 'Dark', highcontrast: 'High contrast', '1': 'default', '1.15': 'large', '1.3': 'largest', android: 'Android', ios: 'iOS' };
+  const frame = document.querySelector<HTMLElement>('[data-play]')!;
+  const stage = frame.querySelector<HTMLElement>('[data-stage]')!;
+  const status = frame.querySelector<HTMLElement>('[data-play-status]')!;
+  const state = { theme: 'light' as Theme, size: '1', phone: 'android' };
+
+  /* The frame takes the theme first, then the screens 120 ms later, so the change reads as travelling inward. */
+  function applyTheme(theme: Theme) {
+    const set = (el: Element) => { THEMES.forEach((x) => el.removeAttribute(`data-${x}`)); el.setAttribute(`data-${theme}`, ''); };
+    set(frame);
+    window.setTimeout(() => frame.querySelectorAll('[data-scr]').forEach(set), 120);
+  }
+  frame.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((input) => {
+    input.addEventListener('change', () => {
+      const ctl = input.closest<HTMLElement>('[data-ctl]')!.dataset.ctl!;
+      if (ctl === 'theme') { state.theme = input.value as Theme; applyTheme(state.theme); }
+      if (ctl === 'size') { state.size = input.value; stage.style.setProperty('--ts', input.value); }
+      if (ctl === 'phone') { state.phone = input.value; stage.querySelectorAll<HTMLElement>('[data-phone]').forEach((f) => (f.hidden = f.dataset.phone !== input.value)); }
+      status.textContent = `${NAMES[state.theme]} theme, ${NAMES[state.size]} text, ${NAMES[state.phone]} phone.`;
+    });
+  });
+
+  /* The bar is site chrome in dark tokens; in the site's high-contrast theme it switches to high contrast. */
+  const bar = frame.querySelector<HTMLElement>('.v2-play__bar')!;
+  const syncBar = () => {
+    const hc = document.documentElement.hasAttribute('data-highcontrast');
+    bar.toggleAttribute('data-dark', !hc); bar.toggleAttribute('data-highcontrast', hc);
+  };
+  syncBar(); window.addEventListener('v2:theme', syncBar);
+
+  /* Scale both devices to the frame: the browser window takes 60% of the width, the phone 27%. */
+  function fit() {
+    const w = frame.clientWidth;
+    const narrow = window.matchMedia('(max-width: 767px)').matches;
+    stage.style.setProperty('--sw', ((w * 0.6) / 920).toFixed(4));
+    stage.style.setProperty('--s', (narrow ? Math.min(0.78, (w * 0.78) / 382) : (w * 0.27) / 382).toFixed(4));
+  }
+  fit();
+  new ResizeObserver(fit).observe(frame);
+</script>

@@ -1,0 +1,98 @@
+---
+import V2Layout from '../../layouts/V2Layout.astro';
+import Hero from '../../v2/components/Hero.astro';
+import Playground from '../../v2/components/Playground.astro';
+import Write from '../../v2/components/Write.astro';
+import Ai from '../../v2/components/Ai.astro';
+import Impact from '../../v2/components/Impact.astro';
+import News from '../../v2/components/News.astro';
+import Icon from '../../v2/components/Icon.astro';
+import { tokens, colourGroups, scale } from '../../v2/lib/tokens';
+import { COMPONENT_COUNT } from '../../v2/data/nav';
+
+const t = tokens().light;
+const colourCount = colourGroups().reduce((n, g) => n + g.tokens.length, 0);
+const typeStyles = [...new Set(Object.keys(t).filter((k) => /^ds-typo-[a-z]+[A-Z]\w*-fontSize$/.test(k)).map((k) => k.split('-')[2]))];
+const spacing = scale('spacing');
+const radius = scale('radius');
+const elevation = Object.keys(t).filter((k) => /^ds-elevation-\d+$/.test(k));
+const ladder = ['quickFreeze', 'glacial', 'bitterCold', 'mild', 'warm', 'blazing'];
+const corners = ['zero', 'quickFreeze', 'glacial', 'bitterCold', 'pleasant'];
+
+const plates = [
+  { id: 'colour', title: 'Colour', text: 'Action, surface, text and support colours, defined for light, dark and high contrast.', meta: `${colourCount} tokens`, href: '/v2/foundations/colour/' },
+  { id: 'type', title: 'Typography', text: 'One family, Lato. Display, heading, body and support styles.', meta: `${typeStyles.length} styles`, href: '/#/foundations/type' },
+  { id: 'spacing', title: 'Spacing', text: 'A single scale named by temperature, from deepFreeze to plasma.', meta: `${spacing.length} steps`, href: '/#/foundations/spacing' },
+  { id: 'radius', title: 'Corner radius', text: 'Corners follow the same names, from zero to pleasant.', meta: `${radius.length} steps`, href: '/#/foundations/radius' },
+  { id: 'elevation', title: 'Elevation', text: 'Depth from 0 to 24. Higher surfaces sit closer to you.', meta: `${elevation.length} levels`, href: '/#/foundations/elevation' },
+  { id: 'components', title: 'Components', text: 'From app bars to file uploaders, shipped in the React library and documented in Storybook.', meta: `${COMPONENT_COUNT} components`, href: '/#/components' },
+];
+---
+<V2Layout title="Subzero · Axis Bank design system (v2 preview)" description="Subzero is the design system behind Axis Bank's digital products: tokens, components and content rules for web, Android and iOS.">
+  <Hero />
+  <Playground />
+
+  <section class="v2-layers" aria-labelledby="layersTitle">
+    <div class="v2-wrap">
+      <header class="v2-sechead">
+        <div>
+          <p class="v2-kicker">Inside Subzero</p>
+          <h2 class="v2-statement" id="layersTitle"><span>Every value,</span><span class="is-muted">named once.</span></h2>
+        </div>
+        <p>The foundations and the component library. Every value is a token, in light, dark and high contrast.</p>
+      </header>
+      <ul class="v2-plates" role="list">
+        {plates.map((p) => (
+          <li>
+            <a class="v2-plate" href={p.href}>
+              <div class={`v2-plate__art art-${p.id}`} aria-hidden="true">
+                {p.id === 'colour' && <div class="a-sw">{['actionPrimary', 'actionSecondary', 'actionTertiary', 'supportPositive', 'supportWarning', 'supportVariable', 'neutral1', 'neutral2', 'neutral4'].map((n) => <i style={`background:var(--ds-colour-${n})`} />)}</div>}
+                {p.id === 'type' && <div class="a-type"><span>Aa</span><small>Lato · Black, Bold, Regular</small></div>}
+                {p.id === 'spacing' && <div class="a-ladder">{ladder.map((n) => <div><i style={`width:var(--ds-spacing-${n})`} /><span>{n}</span></div>)}</div>}
+                {p.id === 'radius' && <div class="a-radius">{corners.map((n) => <i style={`border-top-left-radius:calc(var(--ds-radius-${n}) * 1.6)`} title={n} />)}</div>}
+                {p.id === 'elevation' && <div class="a-elev">{['1', '4', '12', '24'].map((n) => <i style={`box-shadow:var(--ds-elevation-${n})`}><span>{n}</span></i>)}</div>}
+                {p.id === 'components' && <div class="a-count"><b>{COMPONENT_COUNT}</b><span>in the React library</span></div>}
+              </div>
+              <div class="v2-plate__body">
+                <h3 class="v2-h3">{p.title}</h3>
+                <p class="v2-body-s">{p.text}</p>
+                <div class="v2-plate__meta"><span class="v2-mono">{p.meta}</span><Icon name="arrow-right-line" size="s" /></div>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Write />
+  <Ai />
+  <Impact />
+  <News />
+</V2Layout>
+
+<style>
+  .v2-layers { padding: clamp(var(--ds-spacing-superheated), 11vw, var(--ds-spacing-plasma)) 0; }
+  .v2-sec-head { max-width: 720px; margin-bottom: var(--ds-spacing-molten); }
+  .v2-plates { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ds-spacing-warm) var(--ds-spacing-mild); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .v2-plates .v2-plate { height: 100%; }
+  .v2-plates .v2-plate__art { background: var(--ds-colour-surfaceSecondary); border-bottom: 1px solid var(--ds-colour-strokeDefault); }
+  .v2-plates .v2-plate .v2-ico { color: var(--ds-colour-typoActionPrimary); transition: transform var(--v2-motion-ui) var(--v2-ease); }
+  .v2-plates .v2-plate:hover .v2-ico { transform: translateX(4px); }
+  .a-sw { display: grid; grid-template-columns: repeat(3, 48px); gap: var(--ds-spacing-glacial); }
+  .a-sw i { height: 48px; border-radius: var(--ds-radius-glacial); box-shadow: inset 0 0 0 1px var(--ds-colour-stateUnselectedHover); }
+  .a-type { display: grid; justify-items: center; gap: var(--ds-spacing-glacial); }
+  .a-type span { font-weight: var(--ds-typo-fontWeightBlackItalic); font-size: var(--ds-typo-fontSizeScorched); line-height: 1; }
+  .a-type small { font-size: var(--ds-typo-fontSizeFrostbite); color: var(--ds-colour-typoTertiary); }
+  .a-ladder { display: grid; gap: var(--ds-spacing-gelid); }
+  .a-ladder div { display: grid; grid-template-columns: 52px auto; align-items: center; gap: var(--ds-spacing-frostbite); }
+  .a-ladder i { height: 10px; border-radius: var(--ds-radius-deepFreeze); background: var(--ds-colour-actionSecondary); justify-self: end; }
+  .a-ladder span { font-family: var(--v2-mono); font-size: var(--ds-typo-fontSizeBlizzard); color: var(--ds-colour-typoSecondary); }
+  .a-radius { display: flex; gap: var(--ds-spacing-frostbite); align-items: end; }
+  .a-radius i { width: 40px; height: 40px; border-top: 3px solid var(--ds-colour-actionTertiary); border-left: 3px solid var(--ds-colour-actionTertiary); }
+  .a-elev { display: flex; gap: var(--ds-spacing-mild); }
+  .a-elev i { width: 52px; height: 52px; border-radius: var(--ds-radius-frostbite); background: var(--ds-colour-surfacePrimary); display: grid; place-items: end start; padding: var(--ds-spacing-gelid); font-style: normal; }
+  .a-elev span { font-family: var(--v2-mono); font-size: var(--ds-typo-fontSizeBlizzard); color: var(--ds-colour-typoTertiary); }
+  .a-count { display: grid; justify-items: center; }
+  .a-count b { font-weight: var(--ds-typo-fontWeightBlackItalic); font-size: var(--ds-typo-fontSizeScorched); line-height: 1; color: var(--ds-colour-typoActionPrimary); }
+  .a-count span { font-size: var(--ds-typo-fontSizeFrostbite); color: var(--ds-colour-typoTertiary); }
+</style>

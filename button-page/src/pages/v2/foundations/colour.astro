@@ -1,0 +1,150 @@
+---
+import V2Layout from '../../../layouts/V2Layout.astro';
+import DocShell from '../../../v2/components/DocShell.astro';
+import Icon from '../../../v2/components/Icon.astro';
+import { colourGroups, tokens, THEMES, type Theme } from '../../../v2/lib/tokens';
+import { contrast } from '../../../v2/lib/contrast';
+
+const groups = colourGroups();
+const total = groups.reduce((n, g) => n + g.tokens.length, 0);
+const t = tokens();
+/* Which background each group is measured against. Foreground groups on the screen background; action fills under on-surface text. */
+const pairing: Record<string, { mode: 'fg' | 'bg'; against: string; label: string; min: number }> = {
+  typo: { mode: 'fg', against: 'surfaceBackground', label: 'on surfaceBackground', min: 4.5 },
+  icon: { mode: 'fg', against: 'surfaceBackground', label: 'on surfaceBackground', min: 3 },
+  support: { mode: 'fg', against: 'surfaceBackground', label: 'on surfaceBackground', min: 3 },
+  action: { mode: 'bg', against: 'typoOnSurface', label: 'under typoOnSurface', min: 4.5 },
+};
+function ratio(groupId: string, name: string, theme: Theme) {
+  const p = pairing[groupId];
+  if (!p) return null;
+  const self = t[theme][`ds-colour-${name}`];
+  const other = t[theme][`ds-colour-${p.against}`];
+  const r = contrast(self, other);
+  return r === null ? null : { r, pass: r >= p.min, min: p.min };
+}
+const sideItems = [
+  { label: 'Colour', href: '/v2/foundations/colour/', current: true },
+  { label: 'Typography', href: '/#/foundations/type' },
+  { label: 'Spacing', href: '/#/foundations/spacing' },
+  { label: 'Corner radius', href: '/#/foundations/radius' },
+  { label: 'Border', href: '/#/foundations/border' },
+  { label: 'Elevation', href: '/#/foundations/elevation' },
+];
+const toc = [{ id: 'themes', label: 'Themes' }, ...groups.map((g) => ({ id: `g-${g.id}`, label: g.title })), { id: 'source', label: 'Source' }];
+---
+<V2Layout title="Colour · Foundations · Subzero (v2 preview)" description={`${total} Subzero colour tokens for light, dark and high contrast.`} current="foundations">
+  <DocShell section="Foundations" sectionHref="/#/foundations" items={sideItems} toc={toc} crumbs={[{ label: 'Home', href: '/v2/' }, { label: 'Foundations', href: '/#/foundations' }, { label: 'Colour' }]}>
+    <header class="c-head">
+      <p class="v2-eyebrow">Foundation</p>
+      <h1 class="v2-display">Colour</h1>
+      <p class="v2-lede">{total} colour tokens, each with a value for light, dark and high contrast. Reference the token, not the value, so every theme keeps working.</p>
+    </header>
+
+    <section id="themes" class="c-themes" aria-labelledby="themesH">
+      <h2 class="v2-h3" id="themesH">Preview a theme</h2>
+      <p class="v2-body-s">Swatches, values and contrast below follow the theme you pick. The rest of the site keeps its own theme.</p>
+      <fieldset class="v2-seg c-seg" data-preview>
+        <legend>Theme for the token tables</legend>
+        {THEMES.map((th, i) => <label><input type="radio" name="c-theme" value={th.id} checked={i === 0} />{th.label}</label>)}
+      </fieldset>
+    </section>
+
+    <div class="c-tables" data-light data-show="light" data-tables>
+      {groups.map((g) => (
+        <section class="c-group" id={`g-${g.id}`} aria-labelledby={`h-${g.id}`}>
+          <div class="c-group__head">
+            <h2 class="v2-h3" id={`h-${g.id}`}>{g.title}</h2>
+            <span class="v2-mono c-count">{g.tokens.length} tokens</span>
+          </div>
+          {pairing[g.id] && <p class="v2-body-s c-pair">Contrast measured {pairing[g.id].label}. Minimum shown: {pairing[g.id].min}:1{pairing[g.id].min === 3 ? ' (non-text)' : ' (text)'}.</p>}
+          <div class="c-table" role="table" aria-label={`${g.title} colour tokens`}>
+            <div class="c-row c-row--head" role="row">
+              <span role="columnheader"><span class="v2-sr">Swatch</span></span>
+              <span role="columnheader">Token</span>
+              <span role="columnheader">Value</span>
+              <span role="columnheader">{pairing[g.id] ? 'Contrast' : ''}</span>
+            </div>
+            {g.tokens.map((tok) => (
+              <div class="c-row" role="row" id={tok.name}>
+                <span role="cell"><i class="c-sw" style={`background:var(${tok.css})`} /></span>
+                <span role="cell" class="c-name">
+                  <b>{tok.name}</b>
+                  <button class="c-copy" type="button" data-copy={`var(${tok.css})`} aria-label={`Copy var(${tok.css})`}><code class="v2-mono">{tok.css}</code><Icon name="copy" size="s" /></button>
+                  <span class="v2-body-s c-use">{tok.description ?? <span class="na">No usage note in Figma</span>}</span>
+                </span>
+                <span role="cell" class="v2-mono c-val">{THEMES.map((th) => <span data-t={th.id}>{tok.values[th.id]}</span>)}</span>
+                <span role="cell" class="c-ratio">{THEMES.map((th) => { const r = ratio(g.id, tok.name, th.id); return <span data-t={th.id}>{r ? <span class={r.pass ? 'ok' : 'low'}>{r.r}:1<em>{r.pass ? 'Pass' : 'Below'}</em></span> : <span class="na">{pairing[g.id] ? 'Translucent' : ''}</span>}</span>; })}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <section id="source" class="c-source" aria-labelledby="sourceH">
+      <h2 class="v2-h3" id="sourceH">Source</h2>
+      <p class="v2-body-s">Names and values are read from <code class="v2-mono">css/tokens.css</code> when the site builds. Usage notes are the descriptions on the Figma variables (<code class="v2-mono">Colors-Subzero</code>, light mode). Contrast is calculated with the WCAG 2.2 formula from those values.</p>
+    </section>
+    <p class="v2-sr" aria-live="polite" id="cToast"></p>
+  </DocShell>
+</V2Layout>
+
+<style>
+  .c-head { margin-bottom: var(--ds-spacing-blazing); }
+  .c-themes { padding: var(--ds-spacing-mild); border: 1px solid var(--ds-colour-strokeDefault); border-radius: var(--ds-radius-bitterCold); background: var(--ds-colour-surfacePrimary); margin-bottom: var(--ds-spacing-blazing); position: sticky; top: calc(var(--v2-nav-h) + var(--ds-spacing-glacial)); z-index: 5; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--ds-spacing-quickFreeze) var(--ds-spacing-mild); }
+  .c-themes .v2-body-s { margin: 0; grid-column: 1; }
+  .c-seg { margin: 0; grid-column: 2; grid-row: 1 / span 2; }
+  @media (max-width: 700px) { .c-themes { grid-template-columns: 1fr; position: static; } .c-seg { grid-column: 1; grid-row: auto; } }
+  .c-tables { background: var(--ds-colour-surfaceBackground); color: var(--ds-colour-typoPrimary); border-radius: var(--ds-radius-bitterCold); transition: background-color var(--v2-motion-ui) var(--v2-ease); }
+  .c-tables:not([data-show='light']) { padding: var(--ds-spacing-mild); margin: 0 calc(-1 * var(--ds-spacing-mild)); }
+  .c-tables [data-t] { display: none; }
+  .c-tables[data-show='light'] [data-t='light'], .c-tables[data-show='dark'] [data-t='dark'], .c-tables[data-show='highcontrast'] [data-t='highcontrast'] { display: inline; }
+  .c-group { margin-bottom: var(--ds-spacing-molten); scroll-margin-top: calc(var(--v2-nav-h) + 140px); }
+  .c-group__head { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid var(--ds-colour-typoPrimary); padding-bottom: var(--ds-spacing-frostbite); }
+  .c-count { color: var(--ds-colour-typoTertiary); }
+  .c-pair { margin: var(--ds-spacing-frostbite) 0 0; }
+  .c-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) 132px 96px; gap: var(--ds-spacing-bitterCold); align-items: start; padding: var(--ds-spacing-frostbite) 0; border-bottom: 1px solid var(--ds-colour-strokeDefault); scroll-margin-top: calc(var(--v2-nav-h) + 160px); }
+  .c-row:target { background: var(--ds-colour-stateSelectedPrimaryHover); }
+  .c-row--head { font-size: var(--ds-typo-fontSizeFrostbite); color: var(--ds-colour-typoTertiary); font-weight: var(--ds-typo-fontWeightBold); text-transform: uppercase; letter-spacing: var(--ds-typo-characterSpacingAlps); }
+  .c-sw { display: block; width: 48px; height: 48px; border-radius: var(--ds-radius-glacial); box-shadow: inset 0 0 0 1px var(--ds-colour-strokeDefault); }
+  .c-name { display: grid; gap: var(--ds-spacing-deepFreeze); justify-items: start; }
+  .c-copy { display: inline-flex; align-items: center; gap: var(--ds-spacing-quickFreeze); border: 0; background: transparent; padding: var(--ds-spacing-deepFreeze) 0; cursor: pointer; color: var(--ds-colour-typoSecondary); min-height: 24px; }
+  .c-copy:hover { color: var(--ds-colour-typoActionPrimary); }
+  .c-copy.is-done { color: var(--ds-colour-supportPositive); }
+  .c-val { color: var(--ds-colour-typoSecondary); word-break: break-all; }
+  .c-ratio .ok, .c-ratio .low { display: inline-flex; flex-direction: column; font-family: var(--v2-mono); font-size: var(--ds-typo-fontSizeFrostbite); }
+  .c-ratio em { font-style: normal; font-family: var(--ds-typo-bodyRegularSmall-fontFamily); font-weight: var(--ds-typo-fontWeightBold); font-size: var(--ds-typo-fontSizeBlizzard); text-transform: uppercase; letter-spacing: var(--ds-typo-characterSpacingAlps); }
+  .c-ratio .ok em { color: var(--ds-colour-supportPositive); }
+  .c-ratio .low em { color: var(--ds-colour-supportNegative); }
+  .c-use { margin: var(--ds-spacing-quickFreeze) 0 0; max-width: 52em; }
+  .c-val, .c-ratio { padding-top: var(--ds-spacing-quickFreeze); }
+  .na { color: var(--ds-colour-typoTertiary); font-size: var(--ds-typo-fontSizeFrostbite); }
+  @media (max-width: 899px) {
+    .c-row--head { display: none; }
+    .c-row { grid-template-columns: 48px 1fr auto; grid-template-areas: 'sw name ratio' 'sw val ratio'; row-gap: var(--ds-spacing-quickFreeze); }
+    .c-row > :nth-child(1) { grid-area: sw; } .c-row > :nth-child(2) { grid-area: name; } .c-row > :nth-child(3) { grid-area: val; } .c-row > :nth-child(4) { grid-area: ratio; }
+    .c-sw { width: 40px; height: 40px; }
+  }
+  .c-source { padding-top: var(--ds-spacing-mild); border-top: 1px solid var(--ds-colour-strokeDefault); }
+</style>
+
+<script>
+  const tables = document.querySelector<HTMLElement>('[data-tables]')!;
+  document.querySelectorAll<HTMLInputElement>('input[name="c-theme"]').forEach((r) => r.addEventListener('change', () => {
+    ['light', 'dark', 'highcontrast'].forEach((t) => tables.removeAttribute(`data-${t}`));
+    tables.setAttribute(`data-${r.value}`, '');
+    tables.dataset.show = r.value;
+  }));
+  const toast = document.getElementById('cToast')!;
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(b.dataset.copy!);
+      b.classList.add('is-done');
+      toast.textContent = `Copied ${b.dataset.copy}`;
+      window.setTimeout(() => b.classList.remove('is-done'), 1600);
+    } catch {
+      toast.textContent = 'Copy failed. Select the token name and copy it manually.';
+    }
+  }));
+</script>

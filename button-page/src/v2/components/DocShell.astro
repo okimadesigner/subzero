@@ -1,0 +1,64 @@
+---
+/* Docs template: left section tree, content column, "On this page" on wide screens. */
+import Icon from './Icon.astro';
+interface Item { label: string; href: string; current?: boolean }
+interface Props { section: string; sectionHref: string; items: Item[]; toc: { id: string; label: string }[]; crumbs: { label: string; href?: string }[] }
+const { section, sectionHref, items, toc, crumbs } = Astro.props;
+---
+<div class="v2-wrap v2-doc">
+  <nav class="v2-doc__side" aria-label={`${section} pages`}>
+    <a class="v2-doc__sec" href={sectionHref}>{section}</a>
+    <ul role="list">
+      {items.map((i) => <li><a href={i.href} aria-current={i.current ? 'page' : undefined}>{i.label}</a></li>)}
+    </ul>
+  </nav>
+  <div class="v2-doc__main">
+    <nav class="v2-crumb" aria-label="Breadcrumb">
+      <ol role="list">
+        {crumbs.map((c, n) => <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}{n < crumbs.length - 1 && <Icon name="chevron" size="s" class="v2-crumb__sep" />}</li>)}
+      </ol>
+    </nav>
+    <slot />
+  </div>
+  <aside class="v2-doc__toc" aria-label="On this page">
+    <p class="v2-doc__toch">On this page</p>
+    <ul role="list">{toc.map((t) => <li><a href={`#${t.id}`} data-toc={t.id}>{t.label}</a></li>)}</ul>
+  </aside>
+</div>
+
+<style>
+  .v2-doc { display: grid; grid-template-columns: 1fr; gap: var(--ds-spacing-blazing); padding-top: var(--ds-spacing-tropical); padding-bottom: var(--ds-spacing-plasma); }
+  @media (min-width: 900px) { .v2-doc { grid-template-columns: 200px minmax(0, 1fr); } }
+  @media (min-width: 1280px) { .v2-doc { grid-template-columns: 200px minmax(0, 1fr) 200px; } }
+  .v2-doc__side, .v2-doc__toc { display: none; }
+  @media (min-width: 900px) { .v2-doc__side { display: block; } }
+  @media (min-width: 1280px) { .v2-doc__toc { display: block; } }
+  .v2-doc__side, .v2-doc__toc { position: sticky; top: calc(var(--v2-nav-h) + var(--ds-spacing-tropical)); align-self: start; max-height: calc(100vh - var(--v2-nav-h) - var(--ds-spacing-molten)); overflow-y: auto; }
+  .v2-doc__sec { display: block; font-weight: var(--ds-typo-fontWeightBold); text-decoration: none; margin-bottom: var(--ds-spacing-frostbite); }
+  .v2-doc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ds-spacing-deepFreeze); }
+  .v2-doc__side a:not(.v2-doc__sec) { display: block; padding: var(--ds-spacing-gelid) var(--ds-spacing-frostbite); border-radius: var(--ds-radius-glacial); text-decoration: none; font-size: var(--ds-typo-fontSizeFrigid); color: var(--ds-colour-typoSecondary); border-left: 2px solid transparent; }
+  .v2-doc__side a:hover { background: var(--ds-colour-stateUnselectedHover); color: var(--ds-colour-typoPrimary); }
+  .v2-doc__side a[aria-current='page'] { color: var(--ds-colour-typoActionPrimary); font-weight: var(--ds-typo-fontWeightBold); background: var(--ds-colour-stateSelectedPrimaryHover); border-radius: 0 var(--ds-radius-glacial) var(--ds-radius-glacial) 0; border-left-color: var(--ds-colour-typoActionPrimary); }
+  .v2-doc__toch { font-size: var(--ds-typo-fontSizeFrostbite); letter-spacing: var(--ds-typo-characterSpacingArctic); text-transform: uppercase; color: var(--ds-colour-typoTertiary); margin: 0 0 var(--ds-spacing-frostbite); font-weight: var(--ds-typo-fontWeightBold); }
+  .v2-doc__toc a { display: block; padding: var(--ds-spacing-quickFreeze) 0 var(--ds-spacing-quickFreeze) var(--ds-spacing-frostbite); border-left: 2px solid var(--ds-colour-strokeDefault); text-decoration: none; font-size: var(--ds-typo-fontSizeFrigid); color: var(--ds-colour-typoSecondary); transition: color var(--v2-motion-quick) var(--v2-ease), border-color var(--v2-motion-quick) var(--v2-ease); }
+  .v2-doc__toc a:hover { color: var(--ds-colour-typoPrimary); }
+  .v2-doc__toc a.is-on { color: var(--ds-colour-typoActionPrimary); border-left-color: var(--ds-colour-typoActionPrimary); font-weight: var(--ds-typo-fontWeightBold); }
+  .v2-crumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-spacing-quickFreeze); margin: 0 0 var(--ds-spacing-mild); padding: 0; font-size: var(--ds-typo-fontSizeFrigid); }
+  .v2-crumb li { display: inline-flex; align-items: center; gap: var(--ds-spacing-quickFreeze); }
+  .v2-crumb a { color: var(--ds-colour-typoSecondary); }
+  .v2-crumb :global(.v2-crumb__sep) { transform: rotate(-90deg); color: var(--ds-colour-typoTertiary); }
+</style>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')];
+  const targets = links.map((l) => document.getElementById(l.dataset.toc!)).filter(Boolean) as HTMLElement[];
+  if (targets.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((l) => l.classList.toggle('is-on', l.dataset.toc === e.target.id));
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    targets.forEach((t) => io.observe(t));
+  }
+</script>

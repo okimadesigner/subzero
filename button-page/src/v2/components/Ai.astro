@@ -1,0 +1,119 @@
+---
+/* AI readiness: four ways Subzero fits AI-assisted work. Titles and descriptions from the current site
+   (index.html, js/data.js SZ.AICHAT). Each card carries a small live illustration built from tokens.
+   Copy is draft for Axis review. */
+const chat = [
+  { t: 'u', text: 'I would like to apply for a personal loan' },
+  { t: 'think', text: 'Checking what you may be eligible for' },
+  { t: 'ai', title: 'Compare repayment terms', body: 'Review the available term options and monthly repayment before you choose.', chips: ['48 months', '60 months'] },
+];
+const cards = [
+  { id: 'cc', title: 'Figma Code Connect', text: 'Components mapped to real code, so handoff starts from production snippets.' },
+  { id: 'mcp', title: 'Figma MCP and code layers', text: 'Design in Figma from VS Code, on standard. Code layers run the live app on the canvas.' },
+  { id: 'chat', title: 'AI experience patterns', text: 'Clear labels, helpful suggestions and user control.' },
+  { id: 'lint', title: 'Content lint', text: 'AI-assisted content audits with a Figma plugin and a rules-driven Figma agent.' },
+];
+---
+<section class="v2-section v2-ai" aria-labelledby="aiTitle">
+  <div class="v2-wrap">
+    <header class="v2-sechead">
+      <div>
+        <p class="v2-kicker">AI readiness</p>
+        <h2 class="v2-statement" id="aiTitle"><span>Built to be</span><span class="is-muted">AI-ready.</span></h2>
+      </div>
+      <p>From Figma to code to content, Subzero fits how AI-assisted teams already work.</p>
+    </header>
+    <ul class="ai-grid" role="list">
+      {cards.map((c, i) => (
+        <li class={`ai-card ai-card--${c.id}`}>
+          <div class="ai-art" aria-hidden="true">
+            {c.id === 'cc' && (
+              <div class="ai-cc"><span class="ai-chip"><i class="ai-fig" />Figma · Button</span><span class="ai-link"><i /></span><span class="ai-chip ai-chip--code">&lt;Button /&gt;</span></div>
+            )}
+            {c.id === 'mcp' && (
+              <div class="ai-term"><p><b>›</b> mcp · code layers</p><p class="ai-type">Design in Figma from your editor</p><p class="ai-cursor" /></div>
+            )}
+            {c.id === 'chat' && (
+              <div class="ai-chat" data-chat>
+                <p class="ai-msg ai-msg--u">{chat[0].text}</p>
+                <p class="ai-msg ai-msg--think"><i /><i /><i /><span>{chat[1].text}</span></p>
+                <div class="ai-msg ai-msg--ai"><span class="ai-badge">AI</span><b>{chat[2].title}</b><span>{chat[2].body}</span><span class="ai-chips">{chat[2].chips!.map((x) => <i>{x}</i>)}</span></div>
+              </div>
+            )}
+            {c.id === 'lint' && (
+              <div class="ai-lint"><p class="ai-lint__bad"><u>Kindly</u> enter your <u>VPA</u></p><p class="ai-lint__fix">Enter your UPI ID</p></div>
+            )}
+          </div>
+          <div class="ai-body">
+            <span class="ai-no">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style is:global>
+  .ai-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ds-spacing-mild); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .ai-card { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: var(--ds-radius-pleasant); background: var(--ds-colour-surfacePrimary); border: 1px solid var(--ds-colour-strokeDefault); transition: transform var(--v2-motion-ui) var(--v2-ease), box-shadow var(--v2-motion-ui) var(--v2-ease); }
+  .ai-card:hover { transform: translateY(-3px); box-shadow: var(--ds-elevation-12); }
+  .ai-art { position: relative; height: 200px; display: grid; place-items: center; padding: var(--ds-spacing-mild); background: var(--ds-colour-surfaceSecondary); border-bottom: 1px solid var(--ds-colour-strokeDefault); overflow: hidden; }
+  .ai-body { display: grid; align-content: start; gap: var(--ds-spacing-glacial); padding: var(--ds-spacing-mild); }
+  .ai-no { font-family: var(--v2-mono); font-size: var(--ds-typo-fontSizeFrostbite); color: var(--ds-colour-typoTertiary); }
+  .ai-body h3 { margin: 0; font-size: var(--ds-typo-fontSizeCool); line-height: 1.25; }
+  .ai-body p { margin: 0; font-size: var(--ds-typo-fontSizeFrigid); line-height: var(--ds-typo-bodyRegularLarge-lineHeight); color: var(--ds-colour-typoSecondary); }
+
+  /* 01 Code Connect: a component chip linked to its code. */
+  .ai-cc { display: grid; justify-items: center; gap: var(--ds-spacing-glacial); }
+  .ai-chip { display: inline-flex; align-items: center; gap: var(--ds-spacing-glacial); min-height: 36px; padding: 0 var(--ds-spacing-bitterCold); border-radius: var(--ds-radius-pleasant); background: var(--ds-colour-surfacePrimary); box-shadow: 0 0 0 1px var(--ds-colour-strokeDefault), var(--ds-elevation-2); font-size: var(--ds-typo-fontSizeFrigid); font-weight: var(--ds-typo-fontWeightBold); }
+  .ai-chip--code { font-family: var(--v2-mono); font-weight: var(--ds-typo-fontWeightRegular); color: var(--ds-colour-typoActionPrimary); }
+  .ai-fig { width: 12px; height: 12px; border-radius: var(--ds-radius-quickFreeze); background: var(--ds-colour-actionTertiary); }
+  .ai-link { position: relative; width: 2px; height: 36px; background: var(--ds-colour-strokeDefault); overflow: hidden; }
+  .ai-link i { position: absolute; left: 0; top: -40%; width: 100%; height: 40%; background: var(--ds-colour-actionSecondary); }
+
+  /* 02 MCP: an editor prompt. */
+  .ai-term { width: 100%; max-width: 280px; padding: var(--ds-spacing-bitterCold); border-radius: var(--ds-radius-bitterCold); background: var(--ds-colour-typoPrimary); color: var(--ds-colour-surfacePrimary); font-family: var(--v2-mono); font-size: var(--ds-typo-fontSizeBlizzard); line-height: 1.8; box-shadow: var(--ds-elevation-12); }
+  .ai-term p { margin: 0; }
+  .ai-term b { color: var(--ds-colour-actionSecondary); }
+  .ai-type { overflow: hidden; white-space: nowrap; opacity: 0.8; }
+  .ai-cursor { width: 8px; height: 14px; background: currentColor; }
+
+  /* 03 Chat: user message, thinking, then the assistant's card. */
+  .ai-chat { width: 100%; display: grid; gap: var(--ds-spacing-gelid); font-size: var(--ds-typo-fontSizeBlizzard); }
+  .ai-msg { margin: 0; }
+  .ai-msg--u { justify-self: end; max-width: 80%; padding: var(--ds-spacing-gelid) var(--ds-spacing-frostbite); border-radius: var(--ds-radius-frostbite) var(--ds-radius-frostbite) var(--ds-radius-quickFreeze) var(--ds-radius-frostbite); background: var(--ds-colour-actionPrimary); color: var(--ds-colour-typoOnSurface); }
+  .ai-msg--think { display: flex; align-items: center; gap: 3px; color: var(--ds-colour-typoTertiary); }
+  .ai-msg--think i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  .ai-msg--think span { margin-left: var(--ds-spacing-gelid); }
+  .ai-msg--ai { display: grid; gap: 3px; padding: var(--ds-spacing-glacial) var(--ds-spacing-frostbite); border-radius: var(--ds-radius-frostbite); background: var(--ds-colour-surfacePrimary); box-shadow: 0 0 0 1px var(--ds-colour-strokeDefault); }
+  .ai-msg--ai span { color: var(--ds-colour-typoSecondary); }
+  .ai-badge { justify-self: start; padding: 0 var(--ds-spacing-gelid); border-radius: var(--ds-radius-quickFreeze); background: var(--ds-colour-supportTypicalNeutral); color: var(--ds-colour-typoActionPrimary) !important; font-weight: var(--ds-typo-fontWeightBold); font-size: var(--ds-typo-fontSizeIceAge); }
+  .ai-chips { display: flex; gap: var(--ds-spacing-quickFreeze); margin-top: 2px; }
+  .ai-chips i { font-style: normal; padding: 1px var(--ds-spacing-glacial); border-radius: var(--ds-radius-pleasant); border: 1px solid var(--ds-colour-strokeDefault); color: var(--ds-colour-typoPrimary); }
+
+  /* 04 Lint: flagged words, then the fix. */
+  .ai-lint { display: grid; gap: var(--ds-spacing-frostbite); justify-items: center; text-align: center; }
+  .ai-lint p { margin: 0; font-size: var(--ds-typo-fontSizeBitterCold); font-weight: var(--ds-typo-fontWeightBold); }
+  .ai-lint__bad { color: var(--ds-colour-typoSecondary); }
+  .ai-lint__bad u { text-decoration: underline wavy var(--ds-colour-supportNegative); text-underline-offset: 4px; }
+  .ai-lint__fix { padding: var(--ds-spacing-gelid) var(--ds-spacing-bitterCold); border-radius: var(--ds-radius-pleasant); background: var(--ds-colour-supportPositiveNeutral); color: var(--ds-colour-supportPositive); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ai-link i { animation: ai-pulse 1.8s var(--v2-ease) infinite; }
+    @keyframes ai-pulse { to { top: 100%; } }
+    .ai-type { animation: ai-type 3.2s steps(32) infinite; }
+    @keyframes ai-type { 0% { width: 0; } 60%, 100% { width: 100%; } }
+    .ai-cursor { animation: ai-blink 1s steps(1) infinite; }
+    @keyframes ai-blink { 50% { opacity: 0; } }
+    .ai-chat > * { animation: ai-chat 6s var(--v2-ease) infinite both; }
+    .ai-chat > :nth-child(2) { animation-name: ai-think; }
+    .ai-chat > :nth-child(3) { animation-name: ai-reply; }
+    @keyframes ai-chat { 0% { opacity: 0; transform: translateY(6px); } 8%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+    @keyframes ai-think { 0%, 15% { opacity: 0; } 22%, 42% { opacity: 1; } 50%, 100% { opacity: 0.35; } }
+    @keyframes ai-reply { 0%, 45% { opacity: 0; transform: translateY(6px); } 55%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+    .ai-lint__fix { animation: ai-fix 4s var(--v2-ease) infinite both; }
+    @keyframes ai-fix { 0%, 30% { opacity: 0; transform: translateY(6px) scale(0.96); } 42%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  }
+</style>
