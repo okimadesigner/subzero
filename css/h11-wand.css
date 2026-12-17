@@ -5,7 +5,8 @@
 .h11 #write.wm-sec{
   --wm-w:clamp(40px,6.6vmin,74px);
   position:relative;isolation:isolate;overflow:clip;display:flex;flex-direction:column;
-  min-height:max(100svh,620px);padding:clamp(88px,13svh,140px) 0 clamp(40px,7svh,80px)
+  min-height:max(100svh,620px);padding:clamp(88px,13svh,140px) 0 clamp(40px,7svh,80px);
+  margin-bottom:clamp(72px,14svh,160px) /* breathing room before the AI section; outside the section so the wand is still cut at its edge */
 }
 .h11 #write.wm-sec .wrap{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}
 .h11 #write.wm-sec .wrap>[data-rv]:first-child{display:flex;flex-direction:column;align-items:center;position:relative;z-index:2}
