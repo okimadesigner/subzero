@@ -18,8 +18,12 @@
     const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
     const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const cl = (v, a, b) => Math.max(a, Math.min(b, v));
-    /* three moments: short, long, numbers. Each card leans a little and the row overlaps like a hand of cards */
-    const PICK = [EX[1], EX[0], EX[2]], TILT = [-4, 1.5, -2.5];
+    /* three high-stakes moments for a customer: fear, failure, money. Illustrative copy. Each card leans a little and the row overlaps like a hand of cards */
+    const PICK = [
+      { t: 'Security alert', b: 'Unauthorised access detected!!', g: 'We paused your card. Was this you?', w: 'Says what we did and asks one clear question. Fear turns into control.' },
+      { t: 'Failed payment', b: 'Error 402: Transaction failed!!', g: "That didn't go through. Your money is safe.", w: 'Reassures first and drops the error code. People stay calm and try again.' },
+      { t: 'Money received', b: 'You have received Rs.100000 at 14:00 hrs', g: 'You received ₹1,00,000 at 2:00 pm', w: 'Numbers read the way India reads them. Easy to trust at a glance.' }
+    ], TILT = [-4, 1.5, -2.5];
 
     sec.classList.add('wm-sec');
     const stage = document.createElement('div');
@@ -27,13 +31,13 @@
     stage.innerHTML = `<div class="wm-row" aria-hidden="true">${PICK.map((e, i) => `
         <div class="wm-card" style="--r:${TILT[i]}deg;z-index:${i + 1}">
           <div class="wm-b"><span class="wm-k"><i></i>Before</span><p>${esc(e.b)}</p></div>
-          <div class="wm-a"><span class="wm-k"><i></i>After</span><p>${esc(e.g)}</p></div>
+          <div class="wm-a"><span class="wm-k"><i></i>After</span><div class="wm-ab"><p>${esc(e.g)}</p><small>${esc(e.w)}</small></div></div>
         </div>`).join('')}</div>
-      <ul class="sr-only">${PICK.map(e => `<li>${esc(e.t)}. Before: ${esc(e.b)}. After: ${esc(e.g)}.</li>`).join('')}</ul>
+      <ul class="sr-only">${PICK.map(e => `<li>${esc(e.t)}. Before: ${esc(e.b)}. After: ${esc(e.g)}. ${esc(e.w)}</li>`).join('')}</ul>
       <p class="wm-hint" aria-hidden="true">${FINE ? 'Move the wand across the cards' : 'Drag across the cards'}</p>`;
     old.replaceWith(stage);
     const fx = document.createElement('canvas'); fx.className = 'wm-fx'; fx.setAttribute('aria-hidden', 'true');
-    const wand = document.createElement('div'); wand.className = 'wm-wand'; wand.setAttribute('aria-hidden', 'true'); wand.innerHTML = '<i class="wm-tip"></i>';
+    const wand = document.createElement('div'); wand.className = 'wm-wand'; wand.setAttribute('aria-hidden', 'true'); wand.innerHTML = '';
     sec.append(fx, wand);
     if (RM) { sec.classList.add('wm-still'); return true; }
 
@@ -43,6 +47,7 @@
     let mode = 'auto', idleT = 0, autoT = 0, touching = false, inside = false;
     const P = { x: -1e4, y: 0, vx: 0, vy: 0, a: 0 }, T = { x: 0, y: 0 };
 
+    const LIFT = 56;
     const dark = () => H.hasAttribute('data-dark') || H.dataset.sz === 'dark';
     const hc = () => H.hasAttribute('data-highcontrast') || H.dataset.sz === 'hc';
     const pal = () => hc() ? ['#FFFFFF', '#68EBB2'] : dark() ? ['#FFFFFF', '#F9B0CC', '#F14687', '#ED1164', '#F6DFAE'] : ['#ED1164', '#F14687', '#97144D', '#C9A24E', '#F9B0CC'];
@@ -55,7 +60,9 @@
       fx.width = Math.round(W * dpr); fx.height = Math.round(Hh * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cards.forEach(c => { const r = c.el.getBoundingClientRect(); c.l = r.left - sr.left; c.r = r.right - sr.left; c.top = r.top - sr.top; c.h = r.height; });
       const mid = cards[1];
-      row = { l: cards[0].l, r: cards[cards.length - 1].r, y: mid.top + mid.h * .38 };
+      /* the tip rests so that 70% of the viewport height of wand shows; the base stays 3% (plus the lean) below the section edge */
+      row = { l: cards[0].l, r: cards[cards.length - 1].r, y: Math.max(LIFT, Hh - innerHeight * .7) };
+      wand.style.height = Math.round(Hh * 1.03 - (row.y - LIFT) + 24) + 'px';
       if (P.x < -1000) { P.x = row.l - 70; P.y = row.y; T.x = P.x; T.y = P.y; }
       for (const c of cards) c.f = -1; /* repaint the reveal against the new geometry */
     }
@@ -117,7 +124,7 @@
         else if (cyc < 3.7) { const t = ease((cyc - 1.1) / 2.6); x = L + (R - L) * t; lift = Math.sin(t * Math.PI); }
         else if (cyc < 4.8) x = R;
         else { const t = ease((cyc - 4.8) / 2.6); x = R - (R - L) * t; lift = Math.sin(t * Math.PI); }
-        T.x = x; T.y = row.y - lift * Math.min(56, Hh * .06) + Math.sin(clock * 1.6) * 6;
+        T.x = x; T.y = row.y - lift * Math.min(LIFT, Hh * .06) + Math.sin(clock * 1.6) * 6;
       }
       const k = mode === 'hand' ? 420 : 120, c = 2 * Math.sqrt(k) * .9;
       P.vx += (k * (T.x - P.x) - c * P.vx) * dt; P.vy += (k * (T.y - P.y) - c * P.vy) * dt;
@@ -137,7 +144,7 @@
     const wake = () => { if (!raf && visible) raf = requestAnimationFrame(step); };
 
     /* ---------- input ---------- */
-    const at = e => { const r = sec.getBoundingClientRect(); T.x = e.clientX - r.left; T.y = e.clientY - r.top; mode = 'hand'; idleT = 0; sec.classList.add('used'); wake(); };
+    const at = e => { const r = sec.getBoundingClientRect(); T.x = e.clientX - r.left; T.y = Math.max(row.y - LIFT - 8, e.clientY - r.top); mode = 'hand'; idleT = 0; sec.classList.add('used'); wake(); };
     if (FINE) {
       sec.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { inside = true; at(e); sec.classList.add('hand'); } });
       sec.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') { inside = false; sec.classList.remove('hand'); idleT = 1.4; } });
