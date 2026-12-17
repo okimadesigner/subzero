@@ -1,0 +1,134 @@
+---
+/* Hero. Two-tone headline with two inline tiles that open a gap in the line, then cycle through
+   Subzero glyphs (the mark, a switch, swatches, type, the rupee, a button). Every colour is a Subzero token.
+   Copy is draft for Axis review. */
+import Icon from './Icon.astro';
+import { MARK } from '../data/brand';
+import { COMPONENT_COUNT, FIGMA_URL } from '../data/nav';
+
+type Glyph = { id: string; token: string; body: string; detail?: string };
+const glyphs: Glyph[][] = [
+  [
+    { id: 'mark', token: 'actionSecondary', body: `<path fill-rule="evenodd" transform="translate(2 2)" d="${MARK}"/>` },
+    { id: 'switch', token: 'actionPrimary', body: '<rect x="1.5" y="6" width="21" height="12" rx="6"/>', detail: '<circle cx="16.4" cy="12" r="3.9"/>' },
+    { id: 'swatch', token: 'actionTertiary', body: '<rect x="2" y="2" width="9.2" height="9.2" rx="2.6"/><rect x="12.8" y="2" width="9.2" height="9.2" rx="2.6"/><rect x="2" y="12.8" width="9.2" height="9.2" rx="2.6"/><rect x="12.8" y="12.8" width="9.2" height="9.2" rx="2.6"/>' },
+  ],
+  [
+    { id: 'type', token: 'actionPrimary', body: '<text x="12" y="18.6" text-anchor="middle" font-family="Lato, sans-serif" font-weight="900" font-size="17.5">Aa</text>' },
+    { id: 'rupee', token: 'supportPositive', body: '<circle cx="12" cy="12" r="10.5"/>', detail: '<text x="12" y="17.4" text-anchor="middle" font-family="Lato, sans-serif" font-weight="900" font-size="15">₹</text>' },
+    { id: 'button', token: 'actionSecondary', body: '<rect x="1" y="6.5" width="22" height="11" rx="5.5"/>', detail: '<rect x="6.5" y="11" width="11" height="2" rx="1"/>' },
+  ],
+];
+const svg = (g: Glyph, slot: number) => {
+  const gid = `hg-${slot}-${g.id}`;
+  return `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="hs__icon" style="--g:var(--ds-colour-${g.token})">
+    <defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:color-mix(in oklab, var(--g) 78%, white)"/><stop offset="1" style="stop-color:var(--g)"/></linearGradient></defs>
+    <g class="hs__out">${g.body}${g.detail ?? ''}</g>
+    <g fill="url(#${gid})">${g.body}</g>
+    ${g.detail ? `<g class="hs__detail">${g.detail}</g>` : ''}
+  </svg>`;
+};
+const lines = [
+  { before: 'Build it', after: 'once.', rot: -8, delay: 1200 },
+  { before: 'Bank on it', after: 'everywhere.', rot: 8, delay: 1250 },
+];
+const title = `${lines[0].before} ${lines[0].after} ${lines[1].before} ${lines[1].after}`;
+---
+<section class="v2-hero" aria-labelledby="heroTitle">
+  <div class="v2-wrap v2-hero__in">
+    <h1 class="v2-hero__title" id="heroTitle">
+      <span class="v2-sr">{title}</span>
+      {lines.map((l, i) => (
+        <span class={`v2-hero__line enter ${i ? 'is-muted' : ''}`} aria-hidden="true" style={`--rot:${l.rot}deg;--slot-delay:${l.delay}ms;--enter-delay:${100 + i * 60}ms`}>
+          <span class="hs__before">{l.before}</span><span class="hs"> <button class="hs__tile" type="button" tabindex="-1" aria-hidden="true" data-slot={i}>
+            {glyphs[i].map((g, k) => <span class="hs__layer" data-active={k === 0 ? 'true' : 'false'} set:html={svg(g, i)} />)}
+          </button> </span><span class="hs__after">{l.after}</span>
+        </span>
+      ))}
+    </h1>
+    <p class="v2-hero__lede enter" style="--enter-delay:220ms">Tokens, components and content rules for every Axis Bank product, on web, Android and iOS.</p>
+    <div class="v2-hero__ctas enter" style="--enter-delay:320ms">
+      <a class="v2-pillbtn v2-pillbtn--primary" href="/#/components">Browse {COMPONENT_COUNT} components</a>
+      <a class="v2-pillbtn v2-pillbtn--soft" href="/#/start"><span class="v2-hero__stacks" aria-hidden="true"><i>R</i><i>K</i><i>S</i></span>Get started<Icon name="arrow-right-line" size="s" /></a>
+    </div>
+    <a class="v2-hero__tertiary enter" style="--enter-delay:400ms" href={FIGMA_URL} rel="noopener" target="_blank">Open the Figma library <Icon name="arrow-right-line" size="s" /><span class="v2-sr"> (opens in a new tab)</span></a>
+  </div>
+</section>
+
+<style is:global>
+  .v2-hero { padding: clamp(var(--ds-spacing-superheated), 15vh, 168px) 0 clamp(var(--ds-spacing-superheated), 12vh, 128px); text-align: center; }
+  .v2-hero__in { display: grid; justify-items: center; }
+  .v2-hero__title { margin: 0; font-weight: var(--ds-typo-fontWeightBold); font-size: clamp(var(--ds-typo-fontSizeTropical), 6.4vw, 5rem); line-height: 1; letter-spacing: -0.028em; color: var(--ds-colour-typoPrimary); }
+  .v2-hero__line { display: block; white-space: nowrap; padding-bottom: 0.04em; }
+  .v2-hero__line.is-muted { color: var(--ds-colour-typoTertiary); }
+  @media (max-width: 639px) { .v2-hero__line { white-space: normal; } }
+  .v2-hero__lede { margin: var(--ds-spacing-mild) 0 0; max-width: 42em; font-size: var(--ds-typo-fontSizeBitterCold); line-height: var(--ds-typo-bodyRegularLarge-lineHeight); color: var(--ds-colour-typoSecondary); text-wrap: pretty; }
+  .v2-hero__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ds-spacing-frostbite); margin-top: var(--ds-spacing-warm); }
+  .v2-hero__tertiary { display: inline-flex; align-items: center; gap: var(--ds-spacing-gelid); margin-top: var(--ds-spacing-mild); min-height: 24px; font-size: var(--ds-typo-fontSizeFrigid); font-weight: var(--ds-typo-fontWeightBold); color: var(--ds-colour-typoSecondary); text-decoration: none; }
+  .v2-hero__tertiary:hover { color: var(--ds-colour-typoPrimary); }
+  .v2-hero__tertiary .v2-ico { fill: currentColor; transition: transform var(--v2-motion-ui) var(--v2-ease); }
+  .v2-hero__tertiary:hover .v2-ico { transform: translateX(3px); }
+  /* Three stack initials in token colours: React, Kotlin (Compose), Swift. */
+  .v2-hero__stacks { display: inline-flex; margin-right: var(--ds-spacing-gelid); }
+  .v2-hero__stacks i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-style: normal; font-size: var(--ds-typo-fontSizeBlizzard); font-weight: var(--ds-typo-fontWeightBlackItalic); color: var(--ds-colour-typoOnSurface); box-shadow: 0 0 0 2px var(--ds-colour-neutral1); }
+  .v2-hero__stacks i + i { margin-left: -6px; }
+  .v2-hero__stacks i:nth-child(1) { background: var(--ds-colour-actionPrimary); }
+  .v2-hero__stacks i:nth-child(2) { background: var(--ds-colour-actionTertiary); }
+  .v2-hero__stacks i:nth-child(3) { background: var(--ds-colour-actionSecondary); }
+
+  /* Pill buttons (site frame): 44px tall, full radius. */
+  .v2-pillbtn { display: inline-flex; align-items: center; gap: var(--ds-spacing-glacial); min-height: 44px; padding: 0 var(--ds-spacing-mild); border-radius: var(--ds-radius-pleasant); font-size: var(--ds-typo-fontSizeFrigid); font-weight: var(--ds-typo-fontWeightBold); text-decoration: none; transition: transform 250ms var(--v2-ease), background-color var(--v2-motion-quick) var(--v2-ease); }
+  .v2-pillbtn:active { transform: scale(0.97); }
+  .v2-pillbtn .v2-ico { fill: currentColor; }
+  .v2-pillbtn--primary { background: var(--ds-colour-actionPrimary); color: var(--ds-colour-typoOnSurface); }
+  .v2-pillbtn--primary:hover { background: linear-gradient(var(--ds-colour-stateSelectedPrimaryHover), var(--ds-colour-stateSelectedPrimaryHover)), var(--ds-colour-actionPrimary); }
+  .v2-pillbtn--soft { padding-left: var(--ds-spacing-glacial); background: var(--ds-colour-neutral1); color: var(--ds-colour-typoPrimary); }
+  .v2-pillbtn--soft:hover { background: linear-gradient(var(--ds-colour-stateUnselectedHover), var(--ds-colour-stateUnselectedHover)), var(--ds-colour-neutral1); }
+
+  /* Entrance: rise out of a blur. */
+  @keyframes v2-blur-rise { 0% { opacity: 0; filter: blur(8px); transform: translateY(var(--rise, 12px)); } }
+  .enter { animation: v2-blur-rise 800ms ease var(--enter-delay, 0ms) both; }
+
+  /* The slot: words sit together, then part to make room for the tile. */
+  .hs { position: relative; display: inline-block; height: 0.72em; padding-inline: 0.36em; vertical-align: middle; white-space: pre; }
+  .hs__before, .hs__after { display: inline-block; animation: v2-slot-before 420ms cubic-bezier(0.23, 1, 0.32, 1) var(--slot-delay) both; }
+  .hs__after { animation-name: v2-slot-after; }
+  @keyframes v2-slot-before { from { transform: translateX(0.36em); } to { transform: none; } }
+  @keyframes v2-slot-after { from { transform: translateX(-0.36em); } to { transform: none; } }
+  .hs__tile { position: absolute; top: 0; left: 50%; width: 0.72em; height: 0.72em; margin-left: -0.36em; padding: 0; border: 0; background: none; cursor: pointer; animation: v2-slot-in 440ms cubic-bezier(0.23, 1, 0.32, 1) calc(var(--slot-delay) + 120ms) both; }
+  @keyframes v2-slot-in { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+  .hs__layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; filter: blur(7px); transform: scale(0.78); transition: opacity 420ms, filter 420ms, transform 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .hs__layer[data-active="true"] { opacity: 1; filter: none; transform: none; }
+  .hs__icon { width: 100%; height: 100%; overflow: visible; rotate: var(--rot); filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.1)) drop-shadow(0 3px 6px rgb(0 0 0 / 0.14)); }
+  .hs__out, .hs__out * { fill: var(--ds-colour-surfaceBackground); stroke: var(--ds-colour-surfaceBackground); stroke-width: 4.6; stroke-linejoin: round; }
+  .hs__detail, .hs__detail * { fill: var(--ds-colour-typoOnSurface); }
+  [data-dark] .hs__icon, [data-highcontrast] .hs__icon { filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.5)) drop-shadow(0 4px 10px rgb(0 0 0 / 0.6)); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .enter, .hs__before, .hs__after, .hs__tile { animation: none; }
+    .hs__layer { transition: none; }
+  }
+</style>
+
+<script>
+  /* Cycle the two tiles in turn, about every 1.6 s. Pauses off screen and when the tab is hidden;
+     with reduced motion it only changes on click. */
+  const tiles = [...document.querySelectorAll<HTMLButtonElement>('.hs__tile')];
+  const step = (tile: HTMLButtonElement) => {
+    const layers = [...tile.querySelectorAll<HTMLElement>('.hs__layer')];
+    const i = layers.findIndex((l) => l.dataset.active === 'true');
+    layers[i].dataset.active = 'false';
+    layers[(i + 1) % layers.length].dataset.active = 'true';
+  };
+  tiles.forEach((t) => t.addEventListener('click', () => step(t)));
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = true, turn = 0;
+  const hero = document.querySelector('.v2-hero');
+  if (hero) new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(hero);
+  if (!still) window.setTimeout(() => {
+    window.setInterval(() => {
+      if (!visible || document.hidden) return;
+      step(tiles[turn % tiles.length]); turn++;
+    }, 1600);
+  }, 1800);
+</script>

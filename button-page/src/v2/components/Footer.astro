@@ -1,0 +1,37 @@
+---
+import Brand from './Brand.astro';
+import { FOOTER, PACKAGE_VERSION } from '../data/nav';
+import { LETTERS } from '../data/brand';
+---
+<footer class="v2-footer">
+  <div class="v2-wrap">
+    <div class="v2-footer__grid">
+      <div>
+        <Brand label="Subzero home" />
+        <p class="v2-body-s" style="max-width:26em;margin-top:var(--ds-spacing-bitterCold)">The design system behind Axis Bank's digital products.</p>
+      </div>
+      {FOOTER.map((col) => (
+        <nav aria-label={col.title}>
+          <h2>{col.title}</h2>
+          <ul role="list">
+            {col.links.map((l) => <li><a href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>{l.label}{l.external && <span class="v2-sr"> (opens in a new tab)</span>}</a></li>)}
+          </ul>
+        </nav>
+      ))}
+    </div>
+    <svg class="v2-footer__word" viewBox="59 13 136 23" aria-hidden="true" focusable="false">{LETTERS.map((d, i) => <path d={d} style={`--i:${i}`} />)}</svg>
+    <div class="v2-footer__base">
+      <span>Axis Bank · Subzero 2.0 · React library {PACKAGE_VERSION}</span>
+      <span class="v2-footer__love">Built with <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.001 4.529C14.35 2.42 17.98 2.49 20.243 4.757C22.505 7.025 22.583 10.637 20.479 12.993L11.999 21.485L3.521 12.993C1.417 10.637 1.496 7.019 3.757 4.757C6.022 2.493 9.645 2.417 12.001 4.529Z" /></svg><span class="v2-sr">love</span> by the DBAT team</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* The wordmark rises letter by letter the first time the footer comes into view. */
+  document.documentElement.classList.add('v2-js');
+  const word = document.querySelector('.v2-footer__word');
+  if (word) new IntersectionObserver((entries, io) => {
+    if (entries[0].isIntersecting) { word.classList.add('is-in'); io.disconnect(); }
+  }, { threshold: 0.3 }).observe(word);
+</script>

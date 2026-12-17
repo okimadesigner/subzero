@@ -1,0 +1,43 @@
+---
+/* Subzero website v2 shell. Reads /css/tokens.css (never edits it) and loads no v1 stylesheet or script. */
+import '../v2/v2.css';
+import Nav from '../v2/components/Nav.astro';
+import Footer from '../v2/components/Footer.astro';
+import Search from '../v2/components/Search.astro';
+
+interface Props { title: string; description: string; current?: string }
+const { title, description, current } = Astro.props;
+---
+<!doctype html>
+<html lang="en-IN" data-light>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('sz-theme');
+        if (t === 'dark' || t === 'highcontrast') {
+          document.documentElement.removeAttribute('data-light');
+          document.documentElement.setAttribute('data-' + t, '');
+        }
+      } catch (e) { /* storage blocked: default theme */ }
+    </script>
+    <link rel="preload" href="/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="v2-skip" href="#main">Skip to content</a>
+    <p class="v2-draft">Subzero v2 preview. All copy is draft for Axis review. <a href="/">Open the current site</a></p>
+    <Nav current={current} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <Search />
+  </body>
+</html>

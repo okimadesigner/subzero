@@ -1,0 +1,72 @@
+---
+/* The Axis Bank "All invoices" screen used across the home story (content from js/data.js, placeholder names).
+   One markup, four layer modes, so the three planes stack back into one complete screen:
+   found = surface + layout guides, comp = component surfaces, text = words and icons, all = complete screen.
+   .bgx marks component surfaces, .tx marks text and icons. Every colour is a Subzero token, so data-* themes apply. */
+import Icon from './Icon.astro';
+interface Props { platform?: 'android' | 'ios' | 'web'; layer?: 'found' | 'comp' | 'text' | 'all'; theme?: 'light' | 'dark' | 'highcontrast'; wide?: boolean; class?: string }
+const { platform = 'android', layer = 'all', theme = 'light', wide = false, class: cls = '' } = Astro.props;
+const invoices = [
+  { name: 'Neha Joshi', amount: '₹60,000.00', no: 'INV/FY23/KKP/NJ/115', status: 'neg', label: 'Overdue by 10 days', tag: 'TAX-RCM', date: '31/12/2023', reminder: true },
+  { name: 'Rohan Mehta', amount: '₹60,000.00', no: 'INV/FY23/KKP/RM/114', status: 'warn', label: 'Written off', tag: 'TAX-RCM', date: '01/02/2023' },
+  { name: 'Arjun Nair', amount: '₹60,000.00', no: 'INV/FY23/KKP/AN/113', status: 'pos', label: 'Paid', tag: 'TAX-RCM', date: '12/12/2023' },
+  { name: 'Kavya Iyer', amount: '₹60,000.00', no: 'INV/FY23/KKP/KI/112', status: 'mute', label: 'Cancelled', tag: 'BOS', date: '01/12/2023' },
+  { name: 'Sameer Khan', amount: '₹60,000.00', no: 'INV/FY23/KKP/SK/111', status: 'pos', label: 'Paid', tag: 'TAX-RCM', date: '01/12/2023' },
+];
+const isWide = platform === 'web' && wide;
+const shown = isWide ? invoices : invoices.slice(0, 4);
+/* Summary tiles on the wide web layout: counts derived from the invoices above, not separate figures. */
+const tiles = ['neg', 'pos', 'warn', 'mute'].map((st) => ({ st, label: invoices.find((i) => i.status === st)!.label.replace(/ by .*/, ''), n: invoices.filter((i) => i.status === st).length }));
+const AXIS = '<path fill-rule="evenodd" d="M51.5558 44.0006H35.7658L26.1748 27.2842H41.9613L51.5558 44.0006Z"/><path fill-rule="evenodd" d="M26.1202 0L34.0346 13.6133L16.5468 43.9994H0.791992L26.1202 0Z"/>';
+const attrs = { [`data-${theme}`]: '' };
+---
+<div class={`scr scr--${platform} ${isWide ? 'scr--wide' : ''} L-${layer} ${cls}`} {...attrs} data-scr>
+  {layer === 'found' && <i class="scr__grid" />}
+  {platform !== 'web' && (
+    <div class="scr__status tx">
+      <span>{platform === 'ios' ? '9:41' : '9:30'}</span>
+      <span class="scr__sys"><Icon name="signal-wifi-fill" size="s" /><Icon name="wifi-fill" size="s" /><Icon name="battery-fill" size="s" /></span>
+    </div>
+  )}
+  <header class="scr__bar bgx">
+    <svg class="scr__axis tx" viewBox="0 0 52 44" aria-hidden="true" set:html={AXIS} />
+    <span class="scr__product tx">Invoicing and beyond</span>
+    {platform === 'web' && !isWide && <nav class="scr__webnav tx"><b>Invoices</b><span>Payments</span><span>Reports</span></nav>}
+    <span class="scr__baricons tx"><Icon name="account-circle-fill" /><Icon name="menu-line" /></span>
+  </header>
+  <div class="scr__body">
+  {isWide && (
+    <nav class="scr__side bgx">
+      <span class="on bgx"><span class="tx">Invoices</span></span>
+      <span><span class="tx">Payments</span></span>
+      <span><span class="tx">Reports</span></span>
+    </nav>
+  )}
+  <div class="scr__main">
+  <div class="scr__title">
+    <span class="tx"><Icon name="arrow-left-line" /></span>
+    <h4 class="tx">All invoices</h4>
+    <span class="tx"><Icon name="settings-3-line" /></span>
+  </div>
+  {isWide && (
+    <div class="scr__tiles">
+      {tiles.map((t) => <div class="scr__tile bgx"><span class="tx mute">{t.label}</span><b class={`tx st-${t.st}`}>{t.n}</b></div>)}
+    </div>
+  )}
+  <div class="scr__list">
+    {shown.map((inv) => (
+      <article class="scr__card bgx">
+        <div class="r1"><b class="tx">{inv.name}</b><b class="tx">{inv.amount}</b></div>
+        <div class="r2"><span class="tx mute">{inv.no}</span><span class={`scr__chip bgx st-${inv.status}`}><span class="tx">{inv.label}</span></span></div>
+        <div class="r3"><span class="scr__tag bgx"><span class="tx">{inv.tag}</span></span><span class="tx mute">{inv.date}</span><span class="tx mute">Due {inv.date}</span></div>
+        {inv.reminder && (
+          <div class="r4"><span class="tx neg">Overdue</span><span class="tx act"><Icon name="notification-3-line" size="s" />Send reminder</span></div>
+        )}
+      </article>
+    ))}
+  </div>
+  </div>
+  </div>
+  <span class="scr__fab bgx"><span class="tx"><Icon name="add-line" /></span></span>
+  {platform !== 'web' && <i class="scr__home" />}
+</div>

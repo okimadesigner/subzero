@@ -1,0 +1,216 @@
+---
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+import { MENUS, START, COMPONENTS, DOCUMENTED, PACKAGE_VERSION } from '../data/nav';
+interface Props { current?: string }
+const { current } = Astro.props;
+const swatches = ['actionPrimary', 'actionSecondary', 'actionTertiary', 'supportPositive', 'supportWarning', 'supportVariable'];
+---
+<header class="v2-nav" id="v2Nav">
+  <div class="v2-wrap v2-nav__bar">
+    <Brand />
+    <ul class="v2-nav__menu" role="list">
+      <li><a class="v2-nav__trigger" href={START.href}>{START.label}</a></li>
+      {MENUS.map((m) => (
+        <li class="v2-nav__item">
+          <button class="v2-nav__trigger" type="button" aria-expanded="false" aria-controls={`v2-panel-${m.id}`} data-menu={m.id} aria-current={current === m.id ? 'page' : undefined}>
+            {m.label}<Icon name="chevron" size="s" class="v2-chev" />
+          </button>
+        </li>
+      ))}
+    </ul>
+    <div class="v2-nav__tools">
+      <button class="v2-search" type="button" data-search aria-keyshortcuts="Control+K Meta+K">
+        <Icon name="search" size="s" />Search
+        <kbd class="v2-kbd" data-kbd>Ctrl K</kbd>
+      </button>
+      <button class="v2-iconbtn v2-search-mini" type="button" data-search aria-label="Search"><Icon name="search" /></button>
+      <button class="v2-iconbtn" type="button" id="v2Theme" aria-label="Theme: Light. Activate to change.">
+        <span data-theme-icon="light"><Icon name="sun-fill" /></span>
+        <span data-theme-icon="dark" hidden><Icon name="moon-fill" /></span>
+        <span data-theme-icon="highcontrast" hidden><Icon name="contrast-2-fill" /></span>
+      </button>
+      <button class="v2-iconbtn v2-burger" type="button" id="v2Burger" aria-expanded="false" aria-controls="v2Drawer" aria-label="Open menu"><Icon name="menu-line" /></button>
+    </div>
+  </div>
+
+  <div class="v2-mega" id="v2Mega">
+    <div class="v2-mega__clip">
+      {MENUS.map((m) => (
+        <div class="v2-mega__panel" id={`v2-panel-${m.id}`} data-panel={m.id} role="region" aria-label={`${m.label} menu`} hidden>
+          <div class="v2-wrap v2-mega__grid">
+            <div class="v2-mega__intro">
+              <p class="v2-eyebrow">{m.label}</p>
+              <p>{m.intro}</p>
+              <p><a class="v2-link" href={m.href}>{m.label} overview <Icon name="arrow-right-line" size="s" /></a></p>
+            </div>
+            <div>
+              {m.filter && (
+                <label class="v2-mega__filter">
+                  <Icon name="search" size="s" />
+                  <span class="v2-sr">Filter components</span>
+                  <input type="search" placeholder="Filter components" autocomplete="off" data-filter />
+                </label>
+              )}
+              <ul class="v2-mega__links" role="list" data-links>
+                {[...m.links, ...(m.more ?? [])].map((l) => (
+                  <li><a href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>
+                    <span>{l.label}{l.note && <small>{l.note}</small>}{l.external && <span class="v2-sr"> (opens in a new tab)</span>}</span>
+                    <Icon name={l.external ? 'arrow-right-up-line' : 'arrow-right-line'} size="s" />
+                  </a></li>
+                ))}
+              </ul>
+              {m.filter && (
+                <ul class="v2-mega__links" role="list" data-results hidden>
+                  {COMPONENTS.map((c) => (
+                    <li data-name={c.toLowerCase()}><a href={DOCUMENTED[c] ?? '/#/components'}>
+                      <span>{c}<small>{DOCUMENTED[c] ? 'Documented' : 'Coming soon'}</small></span><Icon name="arrow-right-line" size="s" />
+                    </a></li>
+                  ))}
+                  <li data-none hidden><p class="v2-body-s">No component matches. Try a shorter word.</p></li>
+                </ul>
+              )}
+            </div>
+            <a class="v2-plate v2-feature" href={m.feature.href}>
+              <div class="v2-plate__art" aria-hidden="true">
+                {m.feature.art === 'colour' && <div class="v2-feat-sw">{swatches.map((s) => <i style={`background:var(--ds-colour-${s})`} />)}</div>}
+                {m.feature.art === 'button' && <div class="v2-feat-tabs"><b>Overview</b><span>Design</span><span>Code</span><span>Accessibility</span></div>}
+                {m.feature.art === 'content' && <div class="v2-feat-words"><span>Clear.</span><span>Simple.</span><span>Kind.</span></div>}
+                {m.feature.art === 'a11y' && <div class="v2-feat-aa"><span>Aa</span><span>Aa+</span><span>Aa++</span></div>}
+                {m.feature.art === 'resources' && <code class="v2-mono v2-feat-code">npm install<br />@am92/react-design-system@{PACKAGE_VERSION}</code>}
+              </div>
+              <div class="v2-plate__body"><p class="v2-eyebrow" style="margin:0">{m.feature.eyebrow}</p><p class="v2-h3">{m.feature.title}</p></div>
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</header>
+
+<nav class="v2-drawer" id="v2Drawer" aria-label="Main" hidden>
+  <a href={START.href}>{START.label}<Icon name="arrow-right-line" size="s" /></a>
+  {MENUS.map((m) => (
+    <details>
+      <summary>{m.label}<Icon name="chevron" size="s" class="v2-chev" /></summary>
+      <ul role="list">
+        <li><a href={m.href}>{m.label} overview</a></li>
+        {[...m.links, ...(m.more ?? [])].map((l) => <li><a href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>{l.label}</a></li>)}
+      </ul>
+    </details>
+  ))}
+</nav>
+
+<style>
+  .v2-feature { margin: 0; }
+  .v2-feature .v2-plate__art { aspect-ratio: 16 / 9; }
+  .v2-feat-sw { display: grid; grid-template-columns: repeat(3, 44px); gap: var(--ds-spacing-glacial); }
+  .v2-feat-sw i { height: 44px; border-radius: var(--ds-radius-glacial); }
+  .v2-feat-tabs { display: flex; gap: var(--ds-spacing-quickFreeze); padding: var(--ds-spacing-quickFreeze); border-radius: var(--ds-radius-cool); background: var(--ds-colour-surfacePrimary); border: 1px solid var(--ds-colour-strokeDefault); font-size: var(--ds-typo-fontSizeFrostbite); font-weight: var(--ds-typo-fontWeightBold); }
+  .v2-feat-tabs > * { padding: var(--ds-spacing-gelid) var(--ds-spacing-frostbite); border-radius: var(--ds-radius-bitterCold); color: var(--ds-colour-typoSecondary); }
+  .v2-feat-tabs b { background: var(--ds-colour-actionPrimary); color: var(--ds-colour-typoOnSurface); }
+  .v2-feat-words { display: grid; font-weight: var(--ds-typo-fontWeightBlackItalic); font-size: var(--ds-typo-fontSizeMild); line-height: 1.1; }
+  .v2-feat-words span:nth-child(2) { color: var(--ds-colour-typoActionPrimary); }
+  .v2-feat-aa { display: flex; align-items: baseline; gap: var(--ds-spacing-bitterCold); font-weight: var(--ds-typo-fontWeightBold); }
+  .v2-feat-aa span:nth-child(1) { font-size: var(--ds-typo-fontSizeCool); }
+  .v2-feat-aa span:nth-child(2) { font-size: var(--ds-typo-fontSizeWarm); }
+  .v2-feat-aa span:nth-child(3) { font-size: var(--ds-typo-fontSizeHot); color: var(--ds-colour-typoActionPrimary); }
+  .v2-feat-code { line-height: 1.7; color: var(--ds-colour-typoSecondary); text-align: left; }
+</style>
+
+<script>
+  const nav = document.getElementById('v2Nav')!;
+  const mega = document.getElementById('v2Mega')!;
+  const triggers = [...nav.querySelectorAll<HTMLButtonElement>('[data-menu]')];
+  const panels = [...mega.querySelectorAll<HTMLElement>('[data-panel]')];
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  let openId: string | null = null;
+  let hoverTimer = 0;
+
+  function open(id: string, focusPanel = false) {
+    openId = id;
+    mega.classList.add('is-open');
+    triggers.forEach((t) => t.setAttribute('aria-expanded', String(t.dataset.menu === id)));
+    panels.forEach((p) => {
+      const on = p.dataset.panel === id;
+      p.hidden = !on;
+      p.classList.toggle('is-active', on);
+    });
+    if (focusPanel) panels.find((p) => p.dataset.panel === id)?.querySelector<HTMLElement>('a, input')?.focus();
+  }
+  function close(returnFocus = false) {
+    if (!openId) return;
+    const trigger = triggers.find((t) => t.dataset.menu === openId);
+    openId = null;
+    mega.classList.remove('is-open');
+    triggers.forEach((t) => t.setAttribute('aria-expanded', 'false'));
+    panels.forEach((p) => { p.classList.remove('is-active'); p.hidden = true; });
+    if (returnFocus) trigger?.focus();
+  }
+
+  triggers.forEach((t) => {
+    t.addEventListener('click', () => (openId === t.dataset.menu ? close() : open(t.dataset.menu!)));
+    t.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); open(t.dataset.menu!, true); } });
+    t.addEventListener('pointerenter', () => {
+      if (!fine.matches) return;
+      clearTimeout(hoverTimer);
+      hoverTimer = window.setTimeout(() => open(t.dataset.menu!), openId ? 0 : 90);
+    });
+  });
+  nav.addEventListener('pointerleave', () => { if (fine.matches) { clearTimeout(hoverTimer); hoverTimer = window.setTimeout(() => close(), 220); } });
+  nav.addEventListener('pointerenter', () => clearTimeout(hoverTimer));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openId) close(true); });
+  nav.addEventListener('focusout', (e) => { if (!nav.contains(e.relatedTarget as Node)) close(); });
+  document.addEventListener('click', (e) => { if (openId && !nav.contains(e.target as Node)) close(); });
+
+  /* Components filter inside the mega-menu */
+  mega.querySelectorAll<HTMLInputElement>('[data-filter]').forEach((input) => {
+    const wrap = input.closest('div')!;
+    const links = wrap.querySelector<HTMLElement>('[data-links]')!;
+    const results = wrap.querySelector<HTMLElement>('[data-results]')!;
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      links.hidden = !!q;
+      results.hidden = !q;
+      let n = 0;
+      results.querySelectorAll<HTMLElement>('[data-name]').forEach((li) => { const on = !!q && li.dataset.name!.includes(q); li.hidden = !on; if (on) n++; });
+      results.querySelector<HTMLElement>('[data-none]')!.hidden = n > 0;
+    });
+  });
+
+  /* Mobile drawer */
+  const burger = document.getElementById('v2Burger')!;
+  const drawer = document.getElementById('v2Drawer')!;
+  burger.addEventListener('click', () => {
+    const on = drawer.hidden;
+    drawer.style.top = `${nav.getBoundingClientRect().bottom}px`;
+    drawer.hidden = !on;
+    burger.setAttribute('aria-expanded', String(on));
+    burger.setAttribute('aria-label', on ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = on ? 'hidden' : '';
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) { burger.click(); burger.focus(); } });
+
+  /* Site theme: light → dark → high contrast, saved under the same key v1 uses. */
+  const order = ['light', 'dark', 'highcontrast'] as const;
+  const labels = { light: 'Light', dark: 'Dark', highcontrast: 'High contrast' };
+  const themeBtn = document.getElementById('v2Theme')!;
+  const root = document.documentElement;
+  const currentTheme = () => order.find((t) => root.hasAttribute(`data-${t}`)) ?? 'light';
+  function paint() {
+    const t = currentTheme();
+    themeBtn.setAttribute('aria-label', `Theme: ${labels[t]}. Activate to change.`);
+    themeBtn.querySelectorAll<HTMLElement>('[data-theme-icon]').forEach((s) => (s.hidden = s.dataset.themeIcon !== t));
+  }
+  themeBtn.addEventListener('click', () => {
+    const next = order[(order.indexOf(currentTheme()) + 1) % order.length];
+    order.forEach((t) => root.removeAttribute(`data-${t}`));
+    root.setAttribute(`data-${next}`, '');
+    try { localStorage.setItem('sz-theme', next); } catch { /* storage blocked: theme still applies for this visit */ }
+    paint();
+    document.dispatchEvent(new CustomEvent('v2:theme', { detail: next }));
+  });
+  paint();
+
+  if (/Mac|iPhone|iPad/.test(navigator.userAgent)) nav.querySelectorAll('[data-kbd]').forEach((k) => (k.textContent = '⌘ K'));
+</script>

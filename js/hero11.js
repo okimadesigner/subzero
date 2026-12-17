@@ -39,6 +39,7 @@
   /* ---------- Spec layer: on wide screens the hero annotates itself like a Figma redline.
      Each label is read from the live page (computed styles, token values), so it cannot drift from what is drawn.
      Repaints on resize and on a theme change. ---------- */
+  const SPEC_ON = false;
   const spec = $('.h11-spec', heroEl);
   const inner = $('.h11-in', heroEl);
   const SPACING = ['glacial', 'frostbite', 'bitterCold', 'cool', 'mild', 'pleasant', 'warm', 'tepid', 'tropical', 'hot', 'blazing'];
@@ -46,6 +47,8 @@
   const tokenFor = px => { const cs = getComputedStyle(H); return SPACING.find(n => Math.abs(parseFloat(cs.getPropertyValue(`--ds-spacing-${n}`)) - px) < 0.5); };
   function paintSpec() {
     if (!spec) return;
+    /* Redline annotations are switched off: they crowded the hero. Set to true to bring them back. */
+    if (!SPEC_ON) { spec.innerHTML = ''; return; }
     if (innerWidth < 1180) { spec.innerHTML = ''; return; }
     const box = inner.getBoundingClientRect();
     const rel = el => { const r = el.getBoundingClientRect(); return { l: r.left - box.left, t: r.top - box.top, r: r.right - box.left, b: r.bottom - box.top, w: r.width, h: r.height }; };

@@ -1,0 +1,14 @@
+---
+/* The real Subzero mark and wordmark, exact geometry. Mark colour follows v1: actionSecondary. */
+import { MARK, LETTERS } from '../data/brand';
+interface Props { href?: string; label?: string }
+const { href = '/v2/', label = 'Subzero home' } = Astro.props;
+---
+<a class="v2-brand" href={href} aria-label={label}>
+  <svg class="v2-brand__mark" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d={MARK} /></svg>
+  <svg class="v2-brand__word" viewBox="59 13 136 23" aria-hidden="true">{LETTERS.map((d) => <path d={d} />)}</svg>
+</a>
+<style>
+  .v2-brand__mark { width: 26px; height: 26px; fill: var(--ds-colour-actionSecondary); }
+  .v2-brand__word { width: 86px; height: 15px; fill: currentColor; }
+</style>
