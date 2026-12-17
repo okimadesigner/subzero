@@ -4,12 +4,12 @@
 .h11 .h2-hero{height:calc(100svh - var(--h11-mq,90px));min-height:calc(560px + var(--nav-h,64px));display:flex;align-items:center;justify-content:center;text-align:center;padding:calc(var(--nav-h,64px) + var(--ds-spacing-mild)) var(--ds-spacing-mild) var(--ds-spacing-mild)}
 .h11-in{position:relative;display:grid;justify-items:center;width:100%;max-width:1560px}
 .h11-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.h11 .h11-title{margin:var(--ds-spacing-mild) 0 0;font-family:var(--ds-typo-fontFamily);font-weight:900;font-size:clamp(34px,min(4.8vw,11svh),5.25rem);line-height:1;letter-spacing:-.04em;color:var(--ds-colour-typoPrimary)}
-.h11-line{display:block;white-space:nowrap;padding-bottom:.06em}
+.h11 .h11-title{margin:var(--ds-spacing-mild) 0 0;font-family:var(--ds-typo-fontFamily);font-weight:900;font-size:clamp(34px,min(4.8vw,11svh),5.25rem);line-height:1.2;letter-spacing:-.04em;color:var(--ds-colour-typoPrimary)}
+.h11-line{display:block;white-space:nowrap}
 .h11-line.is-muted{color:var(--ds-colour-typoTertiary)}
 .h11-line .tk{color:var(--ds-colour-typoPrimary)}
 @media (max-width:639px){.h11-line{white-space:normal}}
-.h11-lede{margin:var(--ds-spacing-mild) 0 0;max-width:42em;font:400 var(--ds-typo-fontSizeBitterCold)/var(--ds-typo-bodyRegularLarge-lineHeight) var(--ds-typo-fontFamily);color:var(--ds-colour-typoSecondary);text-wrap:pretty}
+.h11-lede{margin:clamp(20px,3.2svh,32px) 0 0;max-width:34em;font:400 clamp(1.125rem,1.15rem + .35vw,1.5rem)/1.5 var(--ds-typo-fontFamily);letter-spacing:-.005em;color:var(--ds-colour-typoSecondary);text-wrap:balance}
 .h11-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--ds-spacing-frostbite);margin-top:var(--ds-spacing-warm)}
 .h11-ctas a:focus-visible{outline:2px solid var(--ds-colour-typoActionPrimary);outline-offset:2px}
 
@@ -88,7 +88,7 @@
 }
 
 @media (max-width:700px){
-  .h11 .h11-title{font-size:clamp(28px,8.4vw,44px)}
+  .h11 .h11-title{font-size:clamp(28px,8.4vw,44px);line-height:1.18}
   .h11-line{white-space:normal;text-wrap:balance}
   .h11-line .tk{margin:.08em .04em}
 }
