@@ -28,7 +28,7 @@
     ]
   ];
   const glyph = ([token, body, detail = ''], id) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="hs__icon" style="--g:var(--ds-colour-${token})"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:color-mix(in oklab, var(--g) 78%, white)"/><stop offset="1" style="stop-color:var(--g)"/></linearGradient></defs><g class="hs__out">${body}${detail}</g><g fill="url(#${id})">${body}</g>${detail ? `<g class="hs__detail">${detail}</g>` : ''}</svg>`;
-  const line = (before, after, i) => `<span class="h11-line h11-enter${i ? ' is-muted' : ''}" aria-hidden="true" style="--rot:${i ? 8 : -8}deg;--slot-delay:${1200 + i * 50}ms;--enter-delay:${100 + i * 60}ms"><span class="hs__before">${before}</span><span class="hs"> <button class="hs__tile" type="button" tabindex="-1" aria-hidden="true">${GLYPHS[i].map((g, k) => `<span class="hs__layer" data-active="${k === 0}">${glyph(g, `hg-${i}-${k}`)}</span>`).join('')}</button> </span><span class="hs__after">${after}</span></span>`;
+  const line = (before, after, i) => `<span class="h11-line h11-enter${i ? ' is-muted' : ''}" aria-hidden="true" style="--rot:${i ? 8 : -8}deg;--slot-delay:${380 + i * 50}ms;--enter-delay:${100 + i * 60}ms"><span class="hs__before">${before}</span><span class="hs"> <button class="hs__tile" type="button" tabindex="-1" aria-hidden="true">${GLYPHS[i].map((g, k) => `<span class="hs__layer" data-active="${k === 0}">${glyph(g, `hg-${i}-${k}`)}</span>`).join('')}</button> </span><span class="hs__after">${after}</span></span>`;
   const btn = (kind, hash, href, label) => `<a class="MuiButtonBase-root MuiButton-root MuiButton-${kind} MuiButton-${kind}Primary MuiButton-sizeLarge MuiButton-${kind}SizeLarge MuiButton-colorPrimary MuiButton-disableElevation ${hash}-MuiButtonBase-root-MuiButton-root" href="${href}">${label}</a>`;
   const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.172 11 10.808 5.636l1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"/></svg>';
   $('#h2Hero').innerHTML = `<div class="h11-in">
@@ -94,7 +94,7 @@
   let specRaf = 0;
   const repaint = () => { cancelAnimationFrame(specRaf); specRaf = requestAnimationFrame(paintSpec); };
   /* Draw once the slots have opened and the fonts are in, so every measurement is final. */
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => { paintSpec(); heroEl.classList.add('h11-spec-in'); }, RMQ.matches ? 0 : 1900));
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => { paintSpec(); heroEl.classList.add('h11-spec-in'); }, RMQ.matches ? 0 : 1000));
   addEventListener('resize', repaint);
   new MutationObserver(repaint).observe(H, { attributes: true, attributeFilter: ['data-light', 'data-dark', 'data-highcontrast'] });
 
@@ -105,12 +105,19 @@
     layers[i].dataset.active = 'false';
     layers[(i + 1) % layers.length].dataset.active = 'true';
   };
-  tiles.forEach(t => t.addEventListener('click', () => step(t)));
-  let turn = 0;
-  setInterval(() => {
-    if (RMQ.matches || document.hidden || scrollY > heroBand.offsetHeight) return;
-    step(tiles[turn++ % tiles.length]);
-  }, 1600);
+  /* An idle loop: waits for the entrance to finish, repeats rarely, and gives up the moment the user touches a tile. */
+  let turn = 0, loop = 0;
+  const stopLoop = () => { clearTimeout(loop); loop = 0; turn = -1; };
+  tiles.forEach(t => {
+    t.addEventListener('click', () => { stopLoop(); step(t); });
+    t.addEventListener('pointerenter', stopLoop);
+  });
+  const tick = () => {
+    if (turn < 0) return;
+    if (!RMQ.matches && !document.hidden && scrollY <= heroBand.offsetHeight) step(tiles[turn++ % tiles.length]);
+    loop = setTimeout(tick, 6000);
+  };
+  loop = setTimeout(tick, 2500);
   const heroBand = $('#h2Hero');
   const themesBand = $('#h2Themes');
   const platBand = $('#h2Platforms');

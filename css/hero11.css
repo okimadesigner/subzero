@@ -14,7 +14,7 @@
 
 /* Entrance: rise out of a blur, after the loading state lifts. */
 @keyframes h11-rise{0%{opacity:0;filter:blur(8px);transform:translateY(12px)}}
-.h11-enter{animation:h11-rise 800ms ease var(--enter-delay,0ms) both}
+.h11-enter{animation:h11-rise 600ms cubic-bezier(.23,1,.32,1) var(--enter-delay,0ms) both}
 
 /* The slot: words sit together, then part to make room for the tile. */
 .hs{position:relative;display:inline-block;height:.72em;padding-inline:.36em;vertical-align:middle;white-space:pre}
@@ -38,8 +38,10 @@
 .h11-pill{display:inline-flex;align-items:center;gap:var(--ds-spacing-glacial);height:32px;padding:0 var(--ds-spacing-frostbite) 0 var(--ds-spacing-quickFreeze);border-radius:var(--ds-radius-pleasant);background:var(--ds-colour-surfaceSecondary);box-shadow:inset 0 0 0 1px var(--ds-colour-strokeDefault);color:var(--ds-colour-typoSecondary);font:700 var(--ds-typo-fontSizeFrostbite)/1 var(--ds-typo-fontFamily);text-decoration:none;transition:background-color 200ms,color 200ms}
 .h11-pill__tag{display:inline-grid;place-items:center;height:24px;padding:0 var(--ds-spacing-glacial);border-radius:var(--ds-radius-pleasant);background:var(--ds-colour-actionPrimary);color:var(--ds-colour-typoOnSurface);font:700 var(--ds-typo-fontSizeBlizzard)/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.02em}
 .h11-pill svg{width:14px;height:14px;fill:currentColor;transition:transform 240ms cubic-bezier(.23,1,.32,1)}
+@media (hover:hover) and (pointer:fine){
 .h11-pill:hover{color:var(--ds-colour-typoPrimary);background:var(--ds-colour-stateUnselectedHover)}
 .h11-pill:hover svg{transform:translateX(2px)}
+}
 .h11-pill:focus-visible{outline:2px solid var(--ds-colour-typoActionPrimary);outline-offset:2px}
 
 /* CTA pair: one filled action, one quiet one. */
@@ -50,16 +52,17 @@
 
 /* Spec layer: hairline redlines measured from the live hero. Wide screens only. */
 .h11-spec{position:absolute;inset:0;pointer-events:none}
-.h11-spec>*{position:absolute;opacity:0;transition:opacity 600ms ease var(--d,0ms),transform 600ms cubic-bezier(.23,1,.32,1) var(--d,0ms)}
-.h11-spec-in .h11-spec>*{opacity:1;transform:none}
-.h11-rule{height:0;border-top:1px dashed color-mix(in oklab,var(--ds-colour-actionSecondary) 55%,transparent);transform:scaleX(.6);transform-origin:center}
-.h11-brk{width:8px;border:1px solid var(--ds-colour-actionSecondary);border-right:0;transform:scaleY(.4)}
+/* Decoration fades, in one beat; it never moves. */
+.h11-spec>*{position:absolute;opacity:0;transition:opacity 400ms cubic-bezier(.23,1,.32,1)}
+.h11-spec-in .h11-spec>*{opacity:1}
+.h11-rule{height:0;border-top:1px dashed color-mix(in oklab,var(--ds-colour-actionSecondary) 55%,transparent)}
+.h11-brk{width:8px;border:1px solid var(--ds-colour-actionSecondary);border-right:0}
 .h11-brk--gap{border:0;border-top:1px solid var(--ds-colour-actionSecondary);border-bottom:1px solid var(--ds-colour-actionSecondary);background:color-mix(in oklab,var(--ds-colour-actionSecondary) 14%,transparent);width:16px}
-.h11-lead{height:0;border-top:1px solid var(--ds-colour-actionSecondary);transform:scaleX(0);transform-origin:right}
+.h11-lead{height:0;border-top:1px solid var(--ds-colour-actionSecondary)}
 .h11-lead::after{content:"";position:absolute;right:-3px;top:-3.5px;width:6px;height:6px;border-radius:50%;background:var(--ds-colour-actionSecondary)}
-.h11-lab{display:grid;gap:2px;translate:0 -50%;white-space:nowrap;font:400 var(--ds-typo-fontSizeBlizzard)/1.35 'JetBrains Mono',ui-monospace,monospace;color:var(--ds-colour-typoSecondary);text-align:left;transform:translateX(6px)}
+.h11-lab{display:grid;gap:2px;translate:0 -50%;white-space:nowrap;font:400 var(--ds-typo-fontSizeBlizzard)/1.35 'JetBrains Mono',ui-monospace,monospace;color:var(--ds-colour-typoSecondary);text-align:left}
 .h11-lab b{font-weight:400;color:var(--ds-colour-typoPrimary)}
-.h11-lab--l{translate:-100% -50%;text-align:right;transform:translateX(-6px)}
+.h11-lab--l{translate:-100% -50%;text-align:right}
 .h11-lab--l b{justify-self:end}
 .h11-sw{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:2px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .4)}
 [data-highcontrast] .h11-rule{border-top-style:solid}
@@ -69,5 +72,7 @@
    typoActionPrimary (not actionPrimary) keeps the outlined label readable in dark: white there, not maroon. */
 .h11-ctas{--palette-primary-main:var(--ds-colour-typoActionPrimary);--palette-action-hoverOpacity:0}
 .h11-ctas a.MuiButton-outlined{--variant-outlinedBorder:var(--ds-colour-typoActionPrimary);--variant-outlinedColor:var(--ds-colour-typoActionPrimary)}
+@media (hover:hover) and (pointer:fine){
 .h11-ctas a.MuiButton-outlined:hover{--variant-outlinedBg:var(--ds-colour-stateSelectedPrimaryHover)}
 .h11-ctas a.MuiButton-contained:hover{background-image:linear-gradient(var(--ds-colour-stateSelectedPrimaryHover),var(--ds-colour-stateSelectedPrimaryHover))}
+}
