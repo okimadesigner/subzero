@@ -45,6 +45,8 @@
   sizeTicker();
   addEventListener('resize', sizeTicker);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeTicker);
+  /* The ticker is built by sections.js after this script runs, so its first measured height can be wrong on a cold load: follow it. */
+  if (ticker && window.ResizeObserver) new ResizeObserver(sizeTicker).observe(ticker);
 
   /* ---------- Spec layer: on wide screens the hero annotates itself like a Figma redline.
      Each label is read from the live page (computed styles, token values), so it cannot drift from what is drawn.

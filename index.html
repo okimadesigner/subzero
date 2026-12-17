@@ -47,7 +47,7 @@ if(__SZ_H2){
 }
 if(__SZ_H11){
   document.documentElement.classList.add('h11');
-  ['h11-buttons','hero11','home11'].forEach(function(f){var l=document.createElement('link');l.rel='stylesheet';l.href='css/'+f+'.css?v=20261217i';document.head.appendChild(l)});
+  ['h11-buttons','hero11','home11'].forEach(function(f){var l=document.createElement('link');l.rel='stylesheet';l.href='css/'+f+'.css?v=20261217j';document.head.appendChild(l)});
 }
 </script>
 <style>html:not(.h3) #hero3{display:none}html.js-pending.h3 .h3-stage{visibility:hidden}</style>
@@ -876,8 +876,8 @@ if(__SZ_H4){
     if(s.indexOf('js/hero.js')===0){O.push('js/'+E.hero+'.js?v=20261209r');if(E.lens)O.push('js/'+E.lens+'.js?v=20261209j');if(E.n===7)O.push('js/ebplat.js?v=20261211e');return}
     O.push(s);if(s.indexOf('js/sections.js')===0)O.push('js/ai-scroll.js?v=20261209a');
   });L=O}
-  if(window.__SZ_H2){L=L.filter(function(s){return s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?(window.__SZ_H11?'js/hero11.js?v=20261217i':'js/hero2.js?v=20261211c'):s})}
-  if(window.__SZ_H11){L.splice(L.indexOf('js/hero11.js?v=20261217i')+1,0,'js/home11.js?v=20261217c')} /* Hero 11 home sections: after hero11.js, before sections.js and dots.js */
+  if(window.__SZ_H2){L=L.filter(function(s){return s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?(window.__SZ_H11?'js/hero11.js?v=20261217j':'js/hero2.js?v=20261211c'):s})}
+  if(window.__SZ_H11){L.splice(L.indexOf('js/hero11.js?v=20261217j')+1,0,'js/home11.js?v=20261217c')} /* Hero 11 home sections: after hero11.js, before sections.js and dots.js */
   L.push('js/heroswitch.js?v=20261216a');
   L.forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.body.appendChild(e)});
 })();
