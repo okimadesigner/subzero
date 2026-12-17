@@ -22,15 +22,15 @@
        Each card is the same notification twice: as the system wrote it (b) and as a person would say it (a).
        The faces share one layout, so the wipe reads as the card rewriting itself; only the words, the voice and the icon change. */
     const PICK = [
-      { t: 'Security alert', ic: ['warn', 'shield'], x: 'Next step',
-        b: { chip: 'ALERT · 14:02:51', h: 'Unauthorised access detected!!', tone: 'Alarm', x: 'Unclear', cta: 'CLICK HERE' },
-        a: { chip: 'Security · Just now', h: 'We paused your card. Was this you?', tone: 'Calm', x: 'One tap', cta: 'Review activity', why: 'Says what we did, then asks one clear question. Fear turns into control.' } },
-      { t: 'Failed payment', ic: ['cross', 'retry'], x: 'Error code',
-        b: { chip: 'TXN_ERR · 402', h: 'Error 402: Transaction failed!!', tone: 'Cold', x: 'Shown', cta: 'RETRY' },
-        a: { chip: 'Payment · Just now', h: "That didn't go through. Your money is safe.", tone: 'Kind', x: 'Hidden', cta: 'Try again', why: 'Reassures first and drops the error code. People stay calm and try again.' } },
-      { t: 'Money received', ic: ['bank', 'rupee'], x: 'Format',
-        b: { chip: 'CR · 14:00:00', h: 'You have received Rs.100000 at 14:00 hrs', tone: 'Robotic', x: 'Raw', cta: 'VIEW TXN DETAILS' },
-        a: { chip: 'Money in · Just now', h: 'You received ₹1,00,000 at 2:00 pm', tone: 'Warm', x: 'Local', cta: 'See details', why: 'Numbers read the way India reads them. Easy to trust at a glance.' } }
+      { t: 'Security alert', ic: ['warn', 'shield'],
+        b: { h: 'Unauthorised access detected!!', tone: 'Alarm', j: 'Yes', why: 'Sounds like an attack. Gives no reason and no way forward.' },
+        a: { h: 'We paused your card. Was this you?', tone: 'Calm', j: 'None', why: 'Says what we did, then asks one clear question. Fear turns into control.' } },
+      { t: 'Failed payment', ic: ['cross', 'retry'],
+        b: { h: 'Error 402: Transaction failed!!', tone: 'Cold', j: 'Yes', why: "Shows an error code. Doesn't say if your money moved." },
+        a: { h: "That didn't go through. Your money is safe.", tone: 'Kind', j: 'None', why: 'Reassures first and drops the error code. People stay calm and try again.' } },
+      { t: 'Money received', ic: ['bank', 'rupee'],
+        b: { h: 'You have received Rs.100000 at 14:00 hrs', tone: 'Robotic', j: 'Yes', why: 'Raw digits and 24-hour time. Hard to read at a glance.' },
+        a: { h: 'You received ₹1,00,000 at 2:00 pm', tone: 'Warm', j: 'None', why: 'Numbers read the way India reads them. Easy to trust at a glance.' } }
     ];
     /* a fan: the side cards lean out, the middle one sits on top and a little higher */
     const TILT = [-5, -.5, 4.5], LIFTY = [3, -2, 4], Z = [1, 3, 2];
@@ -43,21 +43,21 @@
       rupee: '<path d="M7 4.8h10M7 8.8h10M7 4.8c4.8 0 6.9 1.6 6.9 4s-2.1 4.1-6.9 4.1L14 19.4"/>',
       words: '<path d="M4 7h16M4 12h16M4 17h10"/>',
       tone: '<circle cx="12" cy="12" r="8.6"/><path d="M8.6 14.4c.9 1.2 2 1.8 3.4 1.8s2.5-.6 3.4-1.8M9.2 9.6h.01M14.8 9.6h.01"/>',
+      code: '<path d="m8.5 7.5-4.5 4.5 4.5 4.5M15.5 7.5l4.5 4.5-4.5 4.5"/>',
       next: '<path d="M5 12h13.5M13 6.5l5.5 5.5-5.5 5.5"/>'
     };
     const svg = (k, c) => `<svg class="${c || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
     const words = s => s.split(/\s+/).filter(Boolean).length;
     const face = (e, s, side) => `
-          <div class="wm-face wm-${side}${side === 'a' ? ' wm-mesh' : ''}">
-            <div class="wm-ban${side === 'b' ? ' wm-mesh' : ''}"><span class="wm-chip">${esc(s.chip)}</span>${s.why ? `<span class="wm-why">${esc(s.why)}</span>` : ''}</div>
+          <div class="wm-face wm-${side}">
+            <div class="wm-ban wm-mesh"></div>
             <span class="wm-med">${svg(e.ic[side === 'b' ? 0 : 1])}</span>
-            <div class="wm-id"><p class="wm-t">${esc(s.h)}</p><span class="wm-h">${side === 'b' ? 'Written for the system' : 'Written for people'}</span></div>
+            <div class="wm-id"><p class="wm-t">${esc(s.h)}</p><p class="wm-why">${esc(s.why)}</p></div>
             <div class="wm-stats">
               <div><b>${svg('words')}${words(s.h)}</b><span>Words</span></div>
               <div><b>${svg('tone')}${esc(s.tone)}</b><span>Tone</span></div>
-              <div><b>${svg('next')}${esc(s.x)}</b><span>${esc(e.x)}</span></div>
+              <div><b>${svg('code')}${esc(s.j)}</b><span>Jargon</span></div>
             </div>
-            <span class="wm-cta"><i>${svg('next')}</i><span>${esc(s.cta)}</span></span>
           </div>`;
 
     sec.classList.add('wm-sec');

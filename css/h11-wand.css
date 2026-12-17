@@ -20,14 +20,14 @@
    so the whole card scales like a picture; the smallest text keeps a floor so it stays readable.
    Width: limited by the viewport width and by the height left under the heading, so the section fits one screen. */
 .wm-card{--cw:clamp(236px,min(27vw,calc((100svh - 480px) * .8)),352px);
-  position:relative;flex:none;width:var(--cw);aspect-ratio:4/5;font-size:calc(var(--cw) / 22.5);margin-inline:calc(var(--cw) * -.025);
+  position:relative;flex:none;width:var(--cw);aspect-ratio:4/5;font-size:calc(var(--cw) / 22.5);margin-inline:calc(var(--cw) * -.03);
   border-radius:1.7em;overflow:hidden;isolation:isolate;rotate:var(--r);translate:0 var(--y);z-index:var(--z);
   background:#FFFFFF;
   box-shadow:0 0 0 1px rgba(40,40,40,.05),0 1px 1px rgba(40,40,40,.04),0 12px 24px -12px rgba(74,10,38,.18),0 40px 70px -30px rgba(74,10,38,.38)}
 .wm-card.land{animation:wm-land .48s cubic-bezier(.2,0,0,1)}
 @keyframes wm-land{40%{scale:1.03}}
 
-/* the mesh: burgundy from actionPrimary, rose from actionSecondary, a different accent per card, slow drift, film grain */
+/* the banner mesh: burgundy from actionPrimary, rose from actionSecondary, a different accent per card, slow drift, film grain */
 .wm-mesh{position:relative;overflow:hidden;isolation:isolate;background-color:#7A1240}
 .wm-mesh::before{content:"";position:absolute;inset:-30%;z-index:-2;
   background:
@@ -43,59 +43,57 @@
 .wm-c1{--m1:#5B1A6E;--m3:rgba(249,176,204,.8)}
 .wm-c2{--m1:#C21A5B;--m3:rgba(255,190,160,.75)}
 .wm-c3{--m1:#8E1C46;--m3:rgba(246,223,174,.8)}
+/* before: the same banner in teal from actionTertiary (#0C746C), with darker and lighter mixes of it and supportTypical */
+.wm-b .wm-mesh{background-color:#0A5C56}
+.wm-b .wm-mesh::before{background:
+    radial-gradient(38% 42% at 22% 28%,var(--t1),transparent 72%),
+    radial-gradient(34% 40% at 80% 24%,var(--t3),transparent 72%),
+    radial-gradient(46% 44% at 66% 78%,#19A596,transparent 70%),
+    radial-gradient(40% 46% at 30% 74%,#032624,transparent 72%),
+    linear-gradient(150deg,#07403C,#0C746C 48%,#042B28)}
+.wm-c1{--t1:#165964;--t3:rgba(143,227,214,.8)}
+.wm-c2{--t1:#139C8E;--t3:rgba(190,245,225,.75)}
+.wm-c3{--t1:#0A5C56;--t3:rgba(214,247,240,.8)}
 .wm-c2 .wm-mesh::before{animation-delay:-7s}
 .wm-c3 .wm-mesh::before{animation-delay:-14s}
 
 /* ---- the two faces share one layout ---- */
-.wm-face{position:absolute;inset:0;display:flex;flex-direction:column;padding:1.15em;text-align:left;color:#282828}
+/* neighbouring cards overlap and the middle one sits on top, so the copy keeps clear of the edge it covers */
+.wm-c1 .wm-face{padding-right:2.5em}
+.wm-c3 .wm-face{padding-left:2.5em}
+.wm-face{position:absolute;inset:0;display:flex;flex-direction:column;padding:1.15em 1.15em 1.3em;text-align:left;color:#282828}
 .wm-ban{position:relative;flex:none;height:8.6em;border-radius:1.05em;padding:.85em;display:flex;flex-direction:column;align-items:flex-start;gap:.7em}
-.wm-chip{display:inline-flex;align-items:center;gap:.5em;height:2em;padding:0 .8em;border-radius:99px;white-space:nowrap;
-  background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);color:#FFFFFF;
-  font:700 max(10px,.66em)/1 var(--ds-typo-fontFamily,'Lato'),sans-serif;letter-spacing:.01em}
-.wm-chip::before{content:"";width:.5em;height:.5em;border-radius:50%;background:#F6DFAE;box-shadow:0 0 .7em rgba(246,223,174,.9)}
 .wm-med{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:4.2em;height:4.2em;margin:-2.1em 0 0 .9em;border-radius:50%;
   background:#FFF4EA;color:#97144D;box-shadow:0 0 0 .3em var(--ring,#FFFFFF),0 .5em 1.2em -.4em rgba(74,10,38,.45)}
 .wm-med svg{width:1.9em;height:1.9em}
-.wm-id{margin-top:.75em;display:flex;flex-direction:column;gap:.5em}
-.wm-t{margin:0;font:900 1.26em/1.2 var(--ds-typo-fontFamily,'Lato'),sans-serif;letter-spacing:-.022em;text-wrap:balance;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:.18em}
-.wm-h{font:500 max(10px,.7em)/1 'JetBrains Mono',monospace;color:#6E6E6E}
-.wm-stats{margin-top:auto;padding-top:.95em;border-top:1px solid rgba(40,40,40,.1);display:grid;grid-template-columns:.8fr 1fr 1.1fr;gap:.4em}
-.wm-stats div{display:flex;flex-direction:column;gap:.35em;min-width:0}
+.wm-id{margin-top:.9em;display:flex;flex-direction:column;gap:.8em}
+.wm-t{margin:0;font:900 1.5em/1.18 var(--ds-typo-fontFamily,'Lato'),sans-serif;letter-spacing:-.025em;text-wrap:balance;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:.18em}
+.wm-stats{margin-top:auto;padding-top:1em;border-top:1px solid rgba(40,40,40,.1);display:grid;grid-template-columns:repeat(3,1fr);gap:.4em .8em}
+.wm-stats div{display:flex;flex-direction:column;gap:.55em;min-width:0}
 .wm-stats b{display:flex;align-items:center;gap:.32em;font:800 1.02em/1 var(--ds-typo-fontFamily,'Lato'),sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.wm-stats div:last-child b{white-space:normal;line-height:1.15}
 .wm-stats b svg{flex:none;width:1.05em;height:1.05em;stroke-width:2.2}
-.wm-stats span{font:500 max(10px,.66em)/1 var(--ds-typo-fontFamily,'Lato'),sans-serif;color:#6E6E6E;padding-left:1.62em}
-.wm-cta{position:relative;margin-top:.95em;flex:none;display:flex;align-items:center;height:3.1em;padding:0 .3em;border-radius:99px;overflow:hidden}
-.wm-cta i{flex:none;display:grid;place-items:center;width:2.5em;height:2.5em;border-radius:50%}
-.wm-cta i svg{width:1.25em;height:1.25em;stroke-width:2.2}
-.wm-cta span{flex:1;text-align:center;padding-right:2.5em;font:700 .86em/1 var(--ds-typo-fontFamily,'Lato'),sans-serif;white-space:nowrap}
+.wm-stats span{font:500 max(10px,.66em)/1 var(--ds-typo-fontFamily,'Lato'),sans-serif;color:#6E6E6E;letter-spacing:.01em}
 
 /* before: a white card as the system wrote it; the copy carries a reviewer's wavy mark, the button shouts */
 .wm-b{z-index:0;background:#FFFFFF}
-.wm-b .wm-chip{font-family:'JetBrains Mono',monospace;font-weight:600;letter-spacing:.03em}
-.wm-b .wm-chip::before{background:#FF5A5A;box-shadow:0 0 .7em rgba(255,90,90,.9)}
 .wm-b .wm-med{background:#F4F4F4;color:#EB0000}
 .wm-c3 .wm-b .wm-med{color:#575757}
 .wm-b .wm-t{color:#404040;text-decoration:underline wavy rgba(235,0,0,.55);text-decoration-thickness:.06em;text-underline-offset:.2em;text-decoration-skip-ink:none}
 .wm-b .wm-stats b{color:#575757}
-.wm-b .wm-stats div:nth-child(n+2) b{color:#C3123F}
-.wm-b .wm-cta{color:#FFFFFF;background:linear-gradient(90deg,#141414 0%,#2A2A2A 60%,#6A6A6A 100%)}
-.wm-b .wm-cta::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
-.wm-b .wm-cta i{background:#FFFFFF;color:#141414}
-.wm-b .wm-cta span{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:max(10px,.74em);letter-spacing:.04em}
+.wm-b .wm-stats div:nth-child(n+2) b{color:#0C746C}
 
 /* after: the gradient fills the card; the space the banner held now says why the words changed.
    The face is painted through a feathered mask, so it wipes in under the tip */
-.wm-a{z-index:1;--ring:rgba(255,255,255,.16);color:#FFFFFF;
+.wm-a{z-index:1;background:#FFFFFF;color:#282828;
   -webkit-mask-image:linear-gradient(90deg,#000 calc(var(--p,0%) - 14%),transparent var(--p,0%));mask-image:linear-gradient(90deg,#000 calc(var(--p,0%) - 14%),transparent var(--p,0%))}
-.wm-a .wm-ban{padding-inline:.15em}
-.wm-a .wm-why{max-width:17em;font:500 max(10.5px,.8em)/1.38 var(--ds-typo-fontFamily,'Lato'),sans-serif;color:rgba(255,255,255,.84);text-wrap:pretty}
-.wm-a .wm-h{color:rgba(255,255,255,.7)}
-.wm-a .wm-stats{border-top-color:rgba(255,255,255,.2)}
-.wm-a .wm-stats span{color:rgba(255,255,255,.66)}
-.wm-a .wm-stats b svg{color:#F6DFAE}
-.wm-a .wm-cta{background:#FFFFFF;color:#282828;box-shadow:0 .6em 1.4em -.6em rgba(30,3,14,.6)}
-.wm-a .wm-cta i{background:linear-gradient(150deg,#97144D,#4A0A26);color:#FFFFFF}
+.wm-why{margin:0;font:500 max(11px,.86em)/1.45 var(--ds-typo-fontFamily,'Lato'),sans-serif;text-wrap:pretty}
+.wm-a .wm-why{color:#6E6E6E}
+.wm-b .wm-why{color:#6E6E6E}
+.wm-a .wm-t{color:#282828}
+.wm-a .wm-stats b{color:#575757}
+.wm-a .wm-stats div:nth-child(n+2) b{color:#97144D}
 .wm-card.back .wm-a{opacity:0;transition:opacity .36s cubic-bezier(.2,0,0,1)}
 
 .wm-hint{margin:0;font:400 12px/1 'JetBrains Mono',monospace;color:var(--ink3);transition:opacity .48s cubic-bezier(.2,0,0,1)}
@@ -118,12 +116,16 @@ html.h11[data-dark] .wm-b,html.h11[data-sz=dark] .wm-b{--ring:#1C1C1C;background
 html.h11[data-dark] .wm-b .wm-med,html.h11[data-sz=dark] .wm-b .wm-med{background:#2B2B2B;color:#FF6B6B}
 html.h11[data-dark] .wm-c3 .wm-b .wm-med,html.h11[data-sz=dark] .wm-c3 .wm-b .wm-med{color:#BDBDBD}
 html.h11[data-dark] .wm-b .wm-t,html.h11[data-sz=dark] .wm-b .wm-t{color:#E4E4E4;text-decoration-color:rgba(255,107,107,.6)}
-html.h11[data-dark] .wm-b :is(.wm-h,.wm-stats span),html.h11[data-sz=dark] .wm-b :is(.wm-h,.wm-stats span){color:#9A9A9A}
+html.h11[data-dark] .wm-b :is(.wm-why,.wm-stats span),html.h11[data-sz=dark] .wm-b :is(.wm-why,.wm-stats span){color:#9A9A9A}
 html.h11[data-dark] .wm-b .wm-stats,html.h11[data-sz=dark] .wm-b .wm-stats{border-top-color:rgba(255,255,255,.1)}
 html.h11[data-dark] .wm-b .wm-stats b,html.h11[data-sz=dark] .wm-b .wm-stats b{color:#BDBDBD}
-html.h11[data-dark] .wm-b .wm-stats div:nth-child(n+2) b,html.h11[data-sz=dark] .wm-b .wm-stats div:nth-child(n+2) b{color:#FF7A8E}
-html.h11[data-dark] .wm-b .wm-cta,html.h11[data-sz=dark] .wm-b .wm-cta{color:#141414;background:linear-gradient(90deg,#F4F4F4 0%,#CFCFCF 60%,#8C8C8C 100%)}
-html.h11[data-dark] .wm-b .wm-cta i,html.h11[data-sz=dark] .wm-b .wm-cta i{background:#141414;color:#FFFFFF}
+html.h11[data-dark] .wm-b .wm-stats div:nth-child(n+2) b,html.h11[data-sz=dark] .wm-b .wm-stats div:nth-child(n+2) b{color:#5FD3C8}
+html.h11[data-dark] .wm-a,html.h11[data-sz=dark] .wm-a{--ring:#1C1C1C;background:#1C1C1C}
+html.h11[data-dark] .wm-a .wm-t,html.h11[data-sz=dark] .wm-a .wm-t{color:#F4F4F4}
+html.h11[data-dark] .wm-a :is(.wm-why,.wm-stats span),html.h11[data-sz=dark] .wm-a :is(.wm-why,.wm-stats span){color:#9A9A9A}
+html.h11[data-dark] .wm-a .wm-stats,html.h11[data-sz=dark] .wm-a .wm-stats{border-top-color:rgba(255,255,255,.1)}
+html.h11[data-dark] .wm-a .wm-stats b,html.h11[data-sz=dark] .wm-a .wm-stats b{color:#BDBDBD}
+html.h11[data-dark] .wm-a .wm-stats div:nth-child(n+2) b,html.h11[data-sz=dark] .wm-a .wm-stats div:nth-child(n+2) b{color:#F9B0CC}
 html.h11[data-dark] .wm-wand,html.h11[data-sz=dark] .wm-wand{box-shadow:inset 0 0 0 1px rgba(255,214,229,.12),0 2vmin 8vmin rgba(237,17,100,.18)}
 /* high contrast: no mesh, no grain; black faces, white lines, the mint accent for the rewrite */
 html.h11[data-highcontrast] .wm-card,html.h11[data-sz=hc] .wm-card{background:#000;box-shadow:0 0 0 2px #FFF}
@@ -133,15 +135,11 @@ html.h11[data-highcontrast] .wm-face,html.h11[data-sz=hc] .wm-face{--ring:#000;b
 html.h11[data-highcontrast] .wm-ban,html.h11[data-sz=hc] .wm-ban{box-shadow:inset 0 0 0 2px #FFF}
 html.h11[data-highcontrast] .wm-a .wm-ban,html.h11[data-sz=hc] .wm-a .wm-ban{box-shadow:none}
 html.h11[data-highcontrast] .wm-a,html.h11[data-sz=hc] .wm-a{color:#68EBB2}
-html.h11[data-highcontrast] .wm-face :is(.wm-t,.wm-h,.wm-why,.wm-stats b,.wm-stats span,.wm-chip),html.h11[data-sz=hc] .wm-face :is(.wm-t,.wm-h,.wm-why,.wm-stats b,.wm-stats span,.wm-chip){color:inherit!important}
+html.h11[data-highcontrast] .wm-face :is(.wm-t,.wm-why,.wm-stats b,.wm-stats span),html.h11[data-sz=hc] .wm-face :is(.wm-t,.wm-why,.wm-stats b,.wm-stats span){color:inherit!important}
 html.h11[data-highcontrast] .wm-b .wm-t,html.h11[data-sz=hc] .wm-b .wm-t{text-decoration-color:#FFF}
-html.h11[data-highcontrast] .wm-chip,html.h11[data-sz=hc] .wm-chip{background:#000;box-shadow:inset 0 0 0 1.5px currentColor}
-html.h11[data-highcontrast] .wm-chip::before,html.h11[data-sz=hc] .wm-chip::before{background:currentColor;box-shadow:none}
 html.h11[data-highcontrast] .wm-med,html.h11[data-sz=hc] .wm-med{background:#000;color:inherit;box-shadow:0 0 0 2px currentColor}
 html.h11[data-highcontrast] .wm-stats,html.h11[data-sz=hc] .wm-stats{border-top-color:currentColor}
 html.h11[data-highcontrast] .wm-stats b svg,html.h11[data-sz=hc] .wm-stats b svg{color:inherit}
-html.h11[data-highcontrast] .wm-cta,html.h11[data-sz=hc] .wm-cta{background:#000!important;color:inherit!important;box-shadow:inset 0 0 0 2px currentColor!important}
-html.h11[data-highcontrast] .wm-cta i,html.h11[data-sz=hc] .wm-cta i{background:currentColor!important;color:#000!important}
 html.h11[data-highcontrast] .wm-wand,html.h11[data-sz=hc] .wm-wand{background:linear-gradient(180deg,#68EBB2 0 17.5%,transparent 17.5%),linear-gradient(90deg,#9A9A9A,#FFF 45%,#7A7A7A);box-shadow:0 0 0 2px #000}
 
 /* ---- phones: the cards stack into a deck; the back cards peek above the front one ---- */
