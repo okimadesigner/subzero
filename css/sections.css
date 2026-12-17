@@ -83,11 +83,7 @@ html[data-highcontrast] .mq-sep,html[data-sz=hc] .mq-sep{color:var(--ds-colour-a
 .mq .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* the detail line sits under the label and types itself in, letter by letter. It is clipped, not resized, so the loop length never changes */
 .mq-lbls{display:flex;flex-direction:column;gap:calc(var(--mqn)*.14)}
-.mq-alt{font-size:calc(var(--mqn)*.2);color:var(--ds-colour-typoOnSurface);clip-path:inset(0 100% 0 0);animation:mq-type 7s steps(var(--c),end) infinite}
-.mq-item:nth-child(2n) .mq-alt{animation-delay:-2.2s}
-.mq-item:nth-child(3n) .mq-alt{animation-delay:-4.1s}
-@keyframes mq-type{0%{clip-path:inset(0 100% 0 0)}35%,85%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 0);opacity:0}}
-@media (prefers-reduced-motion:reduce){.mq-alt{animation:none;clip-path:none}}
+.mq-alt{font-size:calc(var(--mqn)*.2);color:var(--ds-colour-typoOnSurface);min-height:1em}
 .mq-dot{display:inline-block;width:.9em;height:.9em;border-radius:50%;margin-right:.35em;vertical-align:-.1em;box-shadow:0 0 0 1px var(--ds-colour-typoOnSurface)}
 html[data-highcontrast] .mq-alt,html[data-sz=hc] .mq-alt{color:var(--ds-colour-typoPrimary)}
 @media (max-width:700px){.mq{margin:48px 0;padding:10px 0;--mqn:36px}}

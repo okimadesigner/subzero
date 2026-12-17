@@ -119,8 +119,12 @@
      real glyph positions (getComputedTextLength() ignores dx), so wrapping by one period is exact. */
   function buildMq() {
     if (!mq) return;
+    const altHtml = alt => {
+      const dots = (alt.match(/^(<i[^>]*><\/i>)+/) || [''])[0], text = alt.slice(dots.length).replace(/<[^>]*>/g, '');
+      return `<span class="mq-lbl mq-alt">${dots}<span class="mq-scr" data-t="${text}">${text}</span></span>`;
+    };
     const unit = () => `<span class="mq-unit">${MQS.map(([n, l, alt]) =>
-      `<span class="mq-item${alt ? ' has-alt' : ''}"><b class="mq-num">${n}</b><span class="mq-lbls"><span class="mq-lbl">${l}</span>${alt ? `<span class="mq-lbl mq-alt" style="--c:${alt.replace(/<[^>]*>/g, '').length + 2}">${alt}</span>` : ''}</span><i class="mq-sep" aria-hidden="true">◆</i></span>`).join('')}</span>`;
+      `<span class="mq-item${alt ? ' has-alt' : ''}"><b class="mq-num">${n}</b><span class="mq-lbls"><span class="mq-lbl">${l}</span>${alt ? altHtml(alt) : ''}</span><i class="mq-sep" aria-hidden="true">◆</i></span>`).join('')}</span>`;
     mq.innerHTML = unit();
     const L = mq.firstElementChild.getBoundingClientRect().width;
     if (!(L > 50)) { mqUnitLen = 0; return; } /* not rendered yet (another page is showing, or fonts pending): retried from the frame loop */
@@ -133,6 +137,27 @@
     buildMq();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildMq);
     addEventListener('resize', buildMq);
+
+    /* detail lines scramble in, lock left to right, hold, fade, repeat. Text length never changes, so the loop width is stable. */
+    const GLYPHS = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
+    const CYCLE = 7500, REVEAL = 800, HOLD_END = 6000, FADE_END = 6600, STAGGER = 700;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => {
+        if (document.hidden) return;
+        const now = performance.now();
+        mq.querySelectorAll('.mq-scr').forEach((el, i) => {
+          const t = (now + i * STAGGER) % CYCLE, full = el.dataset.t;
+          let out = full, op = 1;
+          if (t < REVEAL) {
+            const lock = Math.floor(full.length * t / REVEAL);
+            out = full.split('').map((c, k) => k < lock || c === ' ' || c === '·' || c === ':' ? c : GLYPHS[Math.random() * GLYPHS.length | 0]).join('');
+          } else if (t > HOLD_END) op = t > FADE_END ? 0 : 1 - (t - HOLD_END) / (FADE_END - HOLD_END);
+          if (el.textContent !== out) el.textContent = out;
+          const o = op.toFixed(2), box = el.parentNode;
+          if (box.style.opacity !== o) box.style.opacity = o;
+        });
+      }, 50);
+    }
 
     /* hover slows it; drag moves it with momentum, then it eases back to cruising in the direction you threw it */
     const mqScale = () => 1;
