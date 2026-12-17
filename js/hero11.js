@@ -594,6 +594,12 @@
     rebuild();
   });
   RMQ.addEventListener('change', rebuild);
+  /* Anything that shifts the bands after first measure (late fonts, mobile toolbars) would leave the phone off its slot: re-measure. */
+  addEventListener('load', rebuild);
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(rebuild);
+    [heroEl, themesBand, platBand].forEach(el => el && ro.observe(el));
+  }
 
   /* Subzero mark trail, restricted to Hero 2 and fine pointers. */
   if (!CAPTURE && matchMedia('(hover:hover) and (pointer:fine)').matches && !RMQ.matches) {

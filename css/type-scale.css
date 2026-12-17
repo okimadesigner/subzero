@@ -27,3 +27,12 @@ html.h11{
 }
 html.h11 #h2ThemesTitle,
 html.h11 #h2PlatTitle{line-height:1.1!important}
+
+/* Hero 11, phones: a shorter themes subheading, a bigger phone and more air above it. */
+.h2-sub-short{display:none}
+@media (max-width:759px){
+  html.h11 .h2-sub-full{display:none}
+  html.h11 .h2-sub-short{display:inline}
+  html.h11 .h2-themes-in{gap:28px}
+  html.h11 .h2-theme-slot{--h2-ts:.58}
+}

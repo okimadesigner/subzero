@@ -8,7 +8,7 @@
 .h11-line{display:block;white-space:nowrap}
 .h11-line.is-muted{color:var(--ds-colour-typoTertiary)}
 .h11-line .tk{color:var(--ds-colour-typoPrimary)}
-@media (max-width:639px){.h11-line{white-space:normal}}
+@media (max-width:639px){.h11-line{white-space:nowrap}}
 .h11-lede{margin:clamp(20px,3.2svh,32px) 0 0;max-width:34em;font:400 clamp(1.125rem,1.15rem + .35vw,1.5rem)/1.5 var(--ds-typo-fontFamily);letter-spacing:-.005em;color:var(--ds-colour-typoSecondary);text-wrap:balance}
 .h11-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--ds-spacing-frostbite);margin-top:var(--ds-spacing-warm)}
 .h11-ctas a:focus-visible{outline:2px solid var(--ds-colour-typoActionPrimary);outline-offset:2px}
@@ -60,7 +60,12 @@ html.sz-loading .h11-enter,html.sz-loading .tk{animation-play-state:paused}
 /* CTA pair: filled and outlined Subzero buttons, same width. */
 .h11 .h11-ctas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ds-spacing-frostbite);width:min(100%,440px)}
 .h11 .h11-ctas a{justify-content:center;white-space:nowrap}
-@media (max-width:479px){.h11 .h11-ctas{grid-template-columns:1fr;width:min(100%,280px)}}
+/* Phones keep the pair side by side, a little smaller, so the headline gets the room. */
+@media (max-width:479px){
+  .h11 .h11-ctas{width:min(100%,340px);gap:var(--ds-spacing-frostbite)}
+  .h11 .h11-ctas a{height:46px;min-height:46px;padding:0 10px;font-size:14px}
+}
+@media (max-width:359px){.h11 .h11-ctas a{font-size:13px;padding:0 6px}}
 
 /* Spec layer: hairline redlines measured from the live hero. Wide screens only. */
 .h11-spec{position:absolute;inset:0;pointer-events:none}
@@ -91,6 +96,8 @@ html.sz-loading .h11-enter,html.sz-loading .tk{animation-play-state:paused}
 
 @media (max-width:700px){
   .h11 .h11-title{font-size:clamp(28px,8.4vw,44px);line-height:1.18}
-  .h11-line{white-space:normal;text-wrap:balance}
+  /* Always the same four lines: "Build [word]" / "once." and "Bank on [word]" / "everywhere."; the word can change without moving a break. */
+  .h11-line{white-space:nowrap}
+  .h11-line .hs__after{display:block}
   .h11-line .tk{margin:.08em .04em .08em .16em}
 }
