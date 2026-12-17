@@ -20,3 +20,10 @@
   font-size:var(--sz-sub)!important;
   line-height:1.5!important;
 }
+/* Hero 11 home: these titles use the same scale as the sections below (sections.css h2.h and .lead). */
+html.h11{
+  --sz-h2:clamp(40px,5.2vw,76px);
+  --sz-sub:clamp(17px,1.4vw,20px);
+}
+html.h11 #h2ThemesTitle,
+html.h11 #h2PlatTitle{line-height:1.1!important}

@@ -693,7 +693,8 @@
       .to(brand, { x: 0, y: 0, scale: 1, duration: .9, ease: 'power3.inOut' }, 1.7)
       .to(bg, { opacity: 0, duration: .6, ease: 'power3.out' }, 1.9);
   }
-  intro();
+  /* The brush loader already reveals the brand on first load (and sits below this overlay), so the old intro only plays when no loader ran. */
+  if (!window.__szLoader) intro();
 
   H.classList.remove('js-pending', 'hero-static');
   build();
