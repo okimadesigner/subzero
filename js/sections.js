@@ -120,7 +120,7 @@
   function buildMq() {
     if (!mq) return;
     const unit = () => `<span class="mq-unit">${MQS.map(([n, l, alt]) =>
-      `<span class="mq-item${alt ? ' has-alt' : ''}"><b class="mq-num">${n}</b><span class="mq-lbls"><span class="mq-lbl">${l}</span>${alt ? `<span class="mq-lbl mq-alt">${alt}</span>` : ''}</span><i class="mq-sep" aria-hidden="true">◆</i></span>`).join('')}</span>`;
+      `<span class="mq-item${alt ? ' has-alt' : ''}"><b class="mq-num">${n}</b><span class="mq-lbls"><span class="mq-lbl">${l}</span>${alt ? `<span class="mq-lbl mq-alt" style="--c:${alt.replace(/<[^>]*>/g, '').length + 2}">${alt}</span>` : ''}</span><i class="mq-sep" aria-hidden="true">◆</i></span>`).join('')}</span>`;
     mq.innerHTML = unit();
     const L = mq.firstElementChild.getBoundingClientRect().width;
     if (!(L > 50)) { mqUnitLen = 0; return; } /* not rendered yet (another page is showing, or fonts pending): retried from the frame loop */
