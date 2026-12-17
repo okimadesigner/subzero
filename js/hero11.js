@@ -15,25 +15,13 @@
   const heroEl = $('#hero2');
 
   /* ---------- 0. The new first screen ---------- */
-  const GLYPHS = [
-    [
-      ['actionSecondary', `<path fill-rule="evenodd" transform="translate(2 2)" d="${SZ.MARK}"/>`],
-      ['actionPrimary', '<rect x="1.5" y="6" width="21" height="12" rx="6"/>', '<circle cx="16.4" cy="12" r="3.9"/>'],
-      ['actionTertiary', '<rect x="2" y="2" width="9.2" height="9.2" rx="2.6"/><rect x="12.8" y="2" width="9.2" height="9.2" rx="2.6"/><rect x="2" y="12.8" width="9.2" height="9.2" rx="2.6"/><rect x="12.8" y="12.8" width="9.2" height="9.2" rx="2.6"/>']
-    ],
-    [
-      ['actionPrimary', '<text x="12" y="18.6" text-anchor="middle" font-family="Lato, sans-serif" font-weight="900" font-size="17.5">Aa</text>'],
-      ['supportPositive', '<circle cx="12" cy="12" r="10.5"/>', '<text x="12" y="17.4" text-anchor="middle" font-family="Lato, sans-serif" font-weight="900" font-size="15">₹</text>'],
-      ['actionSecondary', '<rect x="1" y="6.5" width="22" height="11" rx="5.5"/>', '<rect x="6.5" y="11" width="11" height="2" rx="1"/>']
-    ]
-  ];
-  const glyph = ([token, body, detail = ''], id) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="hs__icon" style="--g:var(--ds-colour-${token})"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:color-mix(in oklab, var(--g) 78%, white)"/><stop offset="1" style="stop-color:var(--g)"/></linearGradient></defs><g class="hs__out">${body}${detail}</g><g fill="url(#${id})">${body}</g>${detail ? `<g class="hs__detail">${detail}</g>` : ''}</svg>`;
-  const line = (before, after, i) => `<span class="h11-line h11-enter${i ? ' is-muted' : ''}" aria-hidden="true" style="--rot:${i ? 8 : -8}deg;--slot-delay:${380 + i * 50}ms;--enter-delay:${100 + i * 60}ms"><span class="hs__before">${before}</span><span class="hs"> <button class="hs__tile" type="button" tabindex="-1" aria-hidden="true">${GLYPHS[i].map((g, k) => `<span class="hs__layer" data-active="${k === 0}">${glyph(g, `hg-${i}-${k}`)}</span>`).join('')}</button> </span><span class="hs__after">${after}</span></span>`;
+  const T = window.H11;
+  const line = (L, i) => `<span class="h11-line h11-enter${i ? ' is-muted' : ''}" aria-hidden="true" style="--enter-delay:${100 + i * 60}ms"><span class="hs__before">${L.before}</span> <button class="tk" type="button" tabindex="-1" aria-hidden="true" data-line="${i}" style="--pop:${480 + i * 90}ms"><span class="tk__art">${L.words.map(([, art], k) => `<span class="tk__layer"${k ? '' : ' data-on'} style="--rot:${T.ART[art].rot}deg">${T.svg(art)}</span>`).join('')}</span><span class="tk__text">${L.words[0][0]}</span></button> <span class="hs__after">${L.after}</span></span>`;
   const btn = (kind, hash, href, label) => `<a class="MuiButtonBase-root MuiButton-root MuiButton-${kind} MuiButton-${kind}Primary MuiButton-sizeLarge MuiButton-${kind}SizeLarge MuiButton-colorPrimary MuiButton-disableElevation ${hash}-MuiButtonBase-root-MuiButton-root" href="${href}">${label}</a>`;
   const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.172 11 10.808 5.636l1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"/></svg>';
   $('#h2Hero').innerHTML = `<div class="h11-in">
     <a class="h11-pill h11-enter" href="#/releases" style="--enter-delay:40ms"><span class="h11-pill__tag">2.0</span><span>What's new in Subzero</span>${ARROW}</a>
-    <h1 class="h11-title" id="h2Title"><span class="h11-sr">Build it once. Bank on it everywhere.</span>${line('Build it', 'once.', 0)}${line('Bank on it', 'everywhere.', 1)}</h1>
+    <h1 class="h11-title" id="h2Title"><span class="h11-sr">Build it once. Bank on it everywhere. Build tokens, components, themes, typography and content design once. Bank on accessibility, colour, scalability, AI readiness and one system everywhere.</span>${T.LINES.map(line).join('')}</h1>
     <p class="h11-lede h11-enter" style="--enter-delay:220ms">Tokens, components and content rules for every Axis Bank product, on web, Android and iOS.</p>
     <div class="h11-ctas h11-enter" style="--enter-delay:320ms">${btn('contained', 'css-7tm8ku', '#/start', 'Get started')}${btn('outlined', 'css-112agts', '#/components', 'Explore components')}</div>
     <div class="h11-spec" aria-hidden="true"></div>
@@ -98,24 +86,57 @@
   addEventListener('resize', repaint);
   new MutationObserver(repaint).observe(H, { attributes: true, attributeFilter: ['data-light', 'data-dark', 'data-highcontrast'] });
 
-  /* The two tiles take turns. Still under reduced motion (click still changes them). */
-  const tiles = $$('.hs__tile', heroEl);
-  const step = tile => {
-    const layers = $$('.hs__layer', tile), i = layers.findIndex(l => l.dataset.active === 'true');
-    layers[i].dataset.active = 'false';
-    layers[(i + 1) % layers.length].dataset.active = 'true';
+  /* ---------- Tokens: the word and sticker in each pill change in turn ---------- */
+  const tokens = $$('.tk', heroEl).map((el, i) => ({
+    el, words: T.LINES[i].words, idx: 0, layers: $$('.tk__layer', el), text: $('.tk__text', el), morph: null
+  }));
+  const measure = document.createElement('span');
+  measure.className = 'tk__measure';
+  measure.setAttribute('aria-hidden', 'true');
+  $('.h11-title', heroEl).appendChild(measure);
+  const widthOf = (tk, word) => {
+    measure.textContent = word;
+    const fs = parseFloat(getComputedStyle(tk.el).fontSize);
+    return Math.ceil(measure.getBoundingClientRect().width + fs * 1.12 + fs * 0.32);
   };
-  /* An idle loop: waits for the entrance to finish, repeats rarely, and gives up the moment the user touches a tile. */
+  const fit = tk => tk.el.style.setProperty('--w', widthOf(tk, tk.words[tk.idx][0]) + 'px');
+  const fitAll = () => {
+    const prev = tokens.map(tk => tk.el.style.transition);
+    tokens.forEach(tk => { tk.el.style.transition = 'none'; fit(tk); });
+    void heroEl.offsetWidth;
+    tokens.forEach((tk, i) => { tk.el.style.transition = prev[i]; });
+    repaint();
+  };
+  const show = (tk, n) => {
+    tk.idx = (n + tk.words.length) % tk.words.length;
+    tk.layers.forEach((l, k) => l.toggleAttribute('data-on', k === tk.idx));
+    const word = tk.words[tk.idx][0];
+    if (tk.morph) tk.morph.update(word); else tk.text.textContent = word;
+    fit(tk);
+    setTimeout(repaint, 520);
+  };
+  fitAll();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitAll);
+  addEventListener('resize', fitAll);
+  /* Letters that stay (the "s" in tokens, components, themes) glide to their new place instead of fading. MIT-licensed, vendored in js/vendor. */
+  import('./vendor/torph.mjs').then(({ TextMorph }) => {
+    tokens.forEach(tk => { tk.morph = new TextMorph({ element: tk.text, duration: 420 }); tk.morph.update(tk.words[tk.idx][0]); });
+  }).catch(() => { /* no morph: the word swaps in place */ });
+
+  /* An idle loop: starts after the entrance, changes one pill every 3s (each pill every 6s), and gives up the moment the user touches one. */
   let turn = 0, loop = 0;
   const stopLoop = () => { clearTimeout(loop); loop = 0; turn = -1; };
-  tiles.forEach(t => {
-    t.addEventListener('click', () => { stopLoop(); step(t); });
-    t.addEventListener('pointerenter', stopLoop);
+  tokens.forEach(tk => {
+    tk.el.addEventListener('click', () => { stopLoop(); show(tk, tk.idx + 1); });
+    tk.el.addEventListener('pointerenter', stopLoop);
   });
   const tick = () => {
     if (turn < 0) return;
-    if (!RMQ.matches && !document.hidden && scrollY <= heroBand.offsetHeight) step(tiles[turn++ % tiles.length]);
-    loop = setTimeout(tick, 6000);
+    if (!RMQ.matches && !document.hidden && scrollY <= heroBand.offsetHeight) {
+      const tk = tokens[turn++ % tokens.length];
+      show(tk, tk.idx + 1);
+    }
+    loop = setTimeout(tick, 3000);
   };
   loop = setTimeout(tick, 2500);
   const heroBand = $('#h2Hero');

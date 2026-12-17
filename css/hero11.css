@@ -2,11 +2,12 @@
 /* The hero and the ticker together fill the first screen: the ticker is the floor, the content is centred above it.
    --h11-mq is the ticker's height, set in js/hero11.js. */
 .h11 .h2-hero{height:calc(100svh - var(--h11-mq,90px));min-height:calc(560px + var(--nav-h,64px));display:flex;align-items:center;justify-content:center;text-align:center;padding:calc(var(--nav-h,64px) + var(--ds-spacing-mild)) var(--ds-spacing-mild) var(--ds-spacing-mild)}
-.h11-in{position:relative;display:grid;justify-items:center;width:100%;max-width:1180px}
+.h11-in{position:relative;display:grid;justify-items:center;width:100%;max-width:1560px}
 .h11-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.h11 .h11-title{margin:var(--ds-spacing-mild) 0 0;font-family:var(--ds-typo-fontFamily);font-weight:900;font-size:clamp(var(--ds-typo-fontSizeTropical),min(7vw,11.5svh),6.5rem);line-height:1;letter-spacing:-.04em;color:var(--ds-colour-typoPrimary)}
-.h11-line{display:block;white-space:nowrap;padding-bottom:.04em}
+.h11 .h11-title{margin:var(--ds-spacing-mild) 0 0;font-family:var(--ds-typo-fontFamily);font-weight:900;font-size:clamp(34px,min(4.8vw,11svh),5.25rem);line-height:1;letter-spacing:-.04em;color:var(--ds-colour-typoPrimary)}
+.h11-line{display:block;white-space:nowrap;padding-bottom:.06em}
 .h11-line.is-muted{color:var(--ds-colour-typoTertiary)}
+.h11-line .tk{color:var(--ds-colour-typoPrimary)}
 @media (max-width:639px){.h11-line{white-space:normal}}
 .h11-lede{margin:var(--ds-spacing-mild) 0 0;max-width:42em;font:400 var(--ds-typo-fontSizeBitterCold)/var(--ds-typo-bodyRegularLarge-lineHeight) var(--ds-typo-fontFamily);color:var(--ds-colour-typoSecondary);text-wrap:pretty}
 .h11-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--ds-spacing-frostbite);margin-top:var(--ds-spacing-warm)}
@@ -16,20 +17,29 @@
 @keyframes h11-rise{0%{opacity:0;filter:blur(8px);transform:translateY(12px)}}
 .h11-enter{animation:h11-rise 600ms cubic-bezier(.23,1,.32,1) var(--enter-delay,0ms) both}
 
-/* The slot: words sit together, then part to make room for the tile. */
-.hs{position:relative;display:inline-block;height:.72em;padding-inline:.36em;vertical-align:middle;white-space:pre}
-.hs__before,.hs__after{display:inline-block;animation:hs-before 420ms cubic-bezier(.23,1,.32,1) var(--slot-delay) both}
-.hs__after{animation-name:hs-after}
-@keyframes hs-before{from{transform:translateX(.36em)}to{transform:none}}
-@keyframes hs-after{from{transform:translateX(-.36em)}to{transform:none}}
-.hs__tile{position:absolute;top:0;left:50%;width:.72em;height:.72em;margin-left:-.36em;padding:0;border:0;background:none;cursor:pointer;font:inherit;animation:hs-in 440ms cubic-bezier(.23,1,.32,1) calc(var(--slot-delay) + 120ms) both}
-@keyframes hs-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
-.hs__layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;filter:blur(7px);transform:scale(.78);transition:opacity 420ms,filter 420ms,transform 420ms cubic-bezier(.16,1,.3,1)}
-.hs__layer[data-active="true"]{opacity:1;filter:none;transform:none}
-.hs__icon{width:100%;height:100%;overflow:visible;rotate:var(--rot);filter:drop-shadow(0 1px 1px rgb(0 0 0 / .1)) drop-shadow(0 3px 6px rgb(0 0 0 / .14))}
-.hs__out,.hs__out *{fill:var(--ds-colour-surfaceBackground);stroke:var(--ds-colour-surfaceBackground);stroke-width:4.6;stroke-linejoin:round}
-.hs__detail,.hs__detail *{fill:var(--ds-colour-typoOnSurface)}
-[data-dark] .hs__icon,[data-highcontrast] .hs__icon{filter:drop-shadow(0 1px 1px rgb(0 0 0 / .5)) drop-shadow(0 4px 10px rgb(0 0 0 / .6))}
+/* Headline tokens: a quiet pill with a sticker that breaks out of it (the sticker overhangs the pill, with a die-cut outline).
+   The word inside changes with a text morph; the pill resizes to fit. Colours are Subzero tokens. */
+.hs__before,.hs__after{display:inline-block}
+.tk{position:relative;display:inline-block;vertical-align:baseline;width:var(--w,auto);margin:0 .04em;padding:0;border:0;background:none;font:inherit;color:var(--ds-colour-typoPrimary);letter-spacing:inherit;text-align:left;white-space:nowrap;cursor:pointer;isolation:isolate;-webkit-tap-highlight-color:transparent;transition:width 480ms cubic-bezier(.23,1,.32,1)}
+.tk::before{content:"";position:absolute;z-index:-1;inset-inline:0;top:50%;height:1.02em;translate:0 calc(-50% + .05em);border-radius:999px;background:linear-gradient(var(--ds-colour-stateUnselectedHover),var(--ds-colour-stateUnselectedHover)),var(--ds-colour-surfaceBackground);transition:background-color 180ms,box-shadow 180ms}
+.tk:active::before{box-shadow:inset 0 0 0 1px var(--ds-colour-strokeDefault)}
+@media (hover:hover) and (pointer:fine){.tk:hover::before{background:linear-gradient(var(--ds-colour-stateUnselectedHover),var(--ds-colour-stateUnselectedHover)),linear-gradient(var(--ds-colour-stateUnselectedHover),var(--ds-colour-stateUnselectedHover)),var(--ds-colour-surfaceBackground)}}
+.tk__text{display:inline-block;margin-left:1.12em;white-space:nowrap}
+.tk__measure{position:absolute;visibility:hidden;white-space:nowrap;pointer-events:none;left:0;top:0}
+.tk__art{position:absolute;left:-.12em;top:50%;width:1.2em;height:1.2em;translate:0 calc(-50% + .06em);pointer-events:none;animation:tk-pop 560ms cubic-bezier(.34,1.56,.64,1) var(--pop,560ms) both}
+@keyframes tk-pop{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
+.tk__layer{position:absolute;inset:0;opacity:0;transform:rotate(calc(var(--rot) + 18deg)) scale(.78);transition:opacity 160ms ease-out,transform 160ms ease-out}
+.tk__layer[data-on]{opacity:1;transform:rotate(var(--rot)) scale(1);transition:opacity 220ms cubic-bezier(.23,1,.32,1),transform 560ms cubic-bezier(.34,1.56,.64,1)}
+.tk__layer svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .018em .03em rgb(0 0 0 / .14))}
+[data-dark] .tk__layer svg,[data-highcontrast] .tk__layer svg{filter:drop-shadow(0 .02em .05em rgb(0 0 0 / .55))}
+.tk__layer .c1{fill:var(--ds-colour-actionPrimary)}
+.tk__layer .c2{fill:var(--ds-colour-actionSecondary)}
+.tk__layer .c3{fill:var(--ds-colour-actionTertiary)}
+.tk__layer .c4{fill:var(--ds-colour-supportWarning)}
+.tk__layer .w{fill:var(--ds-colour-typoOnSurface)}
+.tk__layer .wl{fill:none;stroke:var(--ds-colour-typoOnSurface);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.tk__layer .t{font-family:Lato,sans-serif;font-weight:900}
+.tk__layer .o,.tk__layer .o *{fill:var(--ds-colour-surfaceBackground);stroke:var(--ds-colour-surfaceBackground);stroke-width:8;stroke-linejoin:round}
 
 /* Ticker sits between the hero and the theme section, at the bottom of the first screen. */
 .h11 #h2Hero+#mqSec{margin:0;z-index:4}
@@ -75,4 +85,10 @@
 @media (hover:hover) and (pointer:fine){
 .h11-ctas a.MuiButton-outlined:hover{--variant-outlinedBg:var(--ds-colour-stateSelectedPrimaryHover)}
 .h11-ctas a.MuiButton-contained:hover{background-image:linear-gradient(var(--ds-colour-stateSelectedPrimaryHover),var(--ds-colour-stateSelectedPrimaryHover))}
+}
+
+@media (max-width:700px){
+  .h11 .h11-title{font-size:clamp(28px,8.4vw,44px)}
+  .h11-line{white-space:normal;text-wrap:balance}
+  .h11-line .tk{margin:.08em .04em}
 }
