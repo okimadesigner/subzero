@@ -117,6 +117,7 @@
 
   /* Seamless loop: the text is one repeating unit on a straight path. The unit's period is measured from the
      real glyph positions (getComputedTextLength() ignores dx), so wrapping by one period is exact. */
+  const MQ_MOTION = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   function buildMq() {
     if (!mq) return;
     const altHtml = alt => {
@@ -131,6 +132,13 @@
     const n = Math.ceil(Math.max(innerWidth, mqSec.clientWidth) / L) + 1;
     mq.innerHTML = Array.from({ length: n }, unit).join('');
     mqUnitLen = L;
+    if (MQ_MOTION) mq.querySelectorAll('.mq-item').forEach(it => {
+      const num = it.querySelector('.mq-num'), lbl = it.querySelector('.mq-lbl');
+      num.style.minWidth = num.getBoundingClientRect().width + 'px'; /* ticking digits must not move the chips beside it */
+      num.dataset.t = num.textContent; lbl.dataset.t = lbl.textContent;
+      [num, lbl, it.querySelector('.mq-alt')].forEach(el => { if (el) el.style.opacity = 0; });
+      it.__mqS = 0;
+    });
     mq.style.transform = `translate3d(${mqx.toFixed(2)}px,0,0)`;
   }
   if (mq) {
@@ -138,25 +146,55 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildMq);
     addEventListener('resize', buildMq);
 
-    /* detail lines scramble in, lock left to right, hold, fade, repeat. Text length never changes, so the loop width is stable. */
+    /* Each chip plays once as it enters from the right: number ticks up, then the label and the detail line scramble in.
+       It stays shown until it leaves on the left, then plays again on the next lap. Text length never changes, so the loop width is stable. */
     const GLYPHS = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
-    const CYCLE = 7500, REVEAL = 800, HOLD_END = 6000, FADE_END = 6600, STAGGER = 700;
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ENTER = .85, GAP = 120, NUM_MS = 700, LBL_AT = 150, LBL_MS = 500, ALT_AT = 300, ALT_MS = 700;
+    const scramble = (full, p) => {
+      const lock = Math.floor(full.length * p);
+      return full.split('').map((c, k) => k < lock || c === ' ' || c === '·' || c === ':' ? c : GLYPHS[Math.random() * GLYPHS.length | 0]).join('');
+    };
+    const setText = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+    const tick = (num, p) => {
+      const m = /^(\d+(?:\.\d+)?)(.*)$/.exec(num.dataset.t);
+      if (!m) return num.dataset.t;
+      const dec = (m[1].split('.')[1] || '').length;
+      return (+m[1] * (1 - Math.pow(1 - p, 3))).toFixed(dec) + m[2];
+    };
+    const play = (it, e) => {
+      const num = it.querySelector('.mq-num'), lbl = it.querySelector('.mq-lbl'), alt = it.querySelector('.mq-alt');
+      const pn = Math.min(1, e / NUM_MS);
+      num.style.opacity = 1; setText(num, pn >= 1 ? num.dataset.t : tick(num, pn));
+      if (e >= LBL_AT) { lbl.style.opacity = 1; setText(lbl, scramble(lbl.dataset.t, Math.min(1, (e - LBL_AT) / LBL_MS))); }
+      if (alt && e >= ALT_AT) {
+        const scr = alt.querySelector('.mq-scr'); alt.style.opacity = 1;
+        setText(scr, scramble(scr.dataset.t, Math.min(1, (e - ALT_AT) / ALT_MS)));
+      }
+      return e >= Math.max(NUM_MS, LBL_AT + LBL_MS, ALT_AT + ALT_MS);
+    };
+    const reset = it => {
+      it.__mqS = 0;
+      [it.querySelector('.mq-num'), it.querySelector('.mq-lbl'), it.querySelector('.mq-alt')].forEach(el => { if (el) el.style.opacity = 0; });
+    };
+    if (MQ_MOTION) {
+      let lastStart = 0;
       setInterval(() => {
-        if (document.hidden) return;
-        const now = performance.now();
-        mq.querySelectorAll('.mq-scr').forEach((el, i) => {
-          const t = (now + i * STAGGER) % CYCLE, full = el.dataset.t;
-          let out = full, op = 1;
-          if (t < REVEAL) {
-            const lock = Math.floor(full.length * t / REVEAL);
-            out = full.split('').map((c, k) => k < lock || c === ' ' || c === '·' || c === ':' ? c : GLYPHS[Math.random() * GLYPHS.length | 0]).join('');
-          } else if (t > HOLD_END) op = t > FADE_END ? 0 : 1 - (t - HOLD_END) / (FADE_END - HOLD_END);
-          if (el.textContent !== out) el.textContent = out;
-          const o = op.toFixed(2), box = el.parentNode;
-          if (box.style.opacity !== o) box.style.opacity = o;
+        if (document.hidden || document.documentElement.classList.contains('sz-loading')) return;
+        const box = mqSec.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > innerHeight) return; /* plays only while the strip is on screen */
+        const now = performance.now(), left = box.left, edge = left + mqSec.clientWidth * ENTER, waiting = [];
+        mq.querySelectorAll('.mq-item').forEach(it => {
+          if (it.__mqS === undefined) return;
+          const r = it.getBoundingClientRect();
+          if (r.right < left) { if (it.__mqS) reset(it); return; }
+          if (it.__mqS === 0 && r.left < edge) waiting.push([r.left, it]);
+          else if (it.__mqS > 0 && play(it, now - it.__mqS)) it.__mqS = -1;
         });
-      }, 50);
+        if (waiting.length && now - lastStart >= GAP) {
+          waiting.sort((a, b) => a[0] - b[0]);
+          waiting[0][1].__mqS = now; lastStart = now;
+        }
+      }, 40);
     }
 
     /* hover slows it; drag moves it with momentum, then it eases back to cruising in the direction you threw it */
