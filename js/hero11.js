@@ -30,13 +30,71 @@
   const glyph = ([token, body, detail = ''], id) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="hs__icon" style="--g:var(--ds-colour-${token})"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:color-mix(in oklab, var(--g) 78%, white)"/><stop offset="1" style="stop-color:var(--g)"/></linearGradient></defs><g class="hs__out">${body}${detail}</g><g fill="url(#${id})">${body}</g>${detail ? `<g class="hs__detail">${detail}</g>` : ''}</svg>`;
   const line = (before, after, i) => `<span class="h11-line h11-enter${i ? ' is-muted' : ''}" aria-hidden="true" style="--rot:${i ? 8 : -8}deg;--slot-delay:${1200 + i * 50}ms;--enter-delay:${100 + i * 60}ms"><span class="hs__before">${before}</span><span class="hs"> <button class="hs__tile" type="button" tabindex="-1" aria-hidden="true">${GLYPHS[i].map((g, k) => `<span class="hs__layer" data-active="${k === 0}">${glyph(g, `hg-${i}-${k}`)}</span>`).join('')}</button> </span><span class="hs__after">${after}</span></span>`;
   const btn = (kind, hash, href, label) => `<a class="MuiButtonBase-root MuiButton-root MuiButton-${kind} MuiButton-${kind}Primary MuiButton-sizeLarge MuiButton-${kind}SizeLarge MuiButton-colorPrimary MuiButton-disableElevation ${hash}-MuiButtonBase-root-MuiButton-root" href="${href}">${label}</a>`;
+  const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.172 11 10.808 5.636l1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"/></svg>';
   $('#h2Hero').innerHTML = `<div class="h11-in">
+    <a class="h11-pill h11-enter" href="#/releases" style="--enter-delay:40ms"><span class="h11-pill__tag">2.0</span><span>What's new in Subzero</span>${ARROW}</a>
     <h1 class="h11-title" id="h2Title"><span class="h11-sr">Build it once. Bank on it everywhere.</span>${line('Build it', 'once.', 0)}${line('Bank on it', 'everywhere.', 1)}</h1>
     <p class="h11-lede h11-enter" style="--enter-delay:220ms">Tokens, components and content rules for every Axis Bank product, on web, Android and iOS.</p>
     <div class="h11-ctas h11-enter" style="--enter-delay:320ms">${btn('contained', 'css-7tm8ku', '#/start', 'Get started')}${btn('outlined', 'css-112agts', '#/components', 'Explore components')}</div>
+    <div class="h11-spec" aria-hidden="true"></div>
   </div>`;
+  /* The ticker closes the first screen, between the hero and the theme section; --h11-mq is its height so hero + ticker equal one viewport. */
   const ticker = $('#mqSec');
   if (ticker) $('#h2Themes').before(ticker);
+  const sizeTicker = () => { if (ticker) H.style.setProperty('--h11-mq', ticker.offsetHeight + 'px'); };
+  sizeTicker();
+  addEventListener('resize', sizeTicker);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeTicker);
+
+  /* ---------- Spec layer: on wide screens the hero annotates itself like a Figma redline.
+     Each label is read from the live page (computed styles, token values), so it cannot drift from what is drawn.
+     Repaints on resize and on a theme change. ---------- */
+  const spec = $('.h11-spec', heroEl);
+  const inner = $('.h11-in', heroEl);
+  const SPACING = ['glacial', 'frostbite', 'bitterCold', 'cool', 'mild', 'pleasant', 'warm', 'tepid', 'tropical', 'hot', 'blazing'];
+  const hex = c => { const m = c.match(/\d+(\.\d+)?/g); return m ? '#' + m.slice(0, 3).map(n => Math.round(+n).toString(16).padStart(2, '0')).join('').toUpperCase() : c; };
+  const tokenFor = px => { const cs = getComputedStyle(H); return SPACING.find(n => Math.abs(parseFloat(cs.getPropertyValue(`--ds-spacing-${n}`)) - px) < 0.5); };
+  function paintSpec() {
+    if (!spec) return;
+    if (innerWidth < 1180) { spec.innerHTML = ''; return; }
+    const box = inner.getBoundingClientRect();
+    const rel = el => { const r = el.getBoundingClientRect(); return { l: r.left - box.left, t: r.top - box.top, r: r.right - box.left, b: r.bottom - box.top, w: r.width, h: r.height }; };
+    const title = $('.h11-title', heroEl), lede = $('.h11-lede', heroEl), cta = $('.h11-ctas a', heroEl);
+    const words = $$('.h11-line', heroEl).map(l => [$('.hs__before', l), $('.hs__after', l)].map(rel));
+    const T = rel(title), Ld = rel(lede), C = rel(cta);
+    const tcs = getComputedStyle(title), fs = Math.round(parseFloat(tcs.fontSize));
+    const scorched = Math.round(parseFloat(getComputedStyle(H).getPropertyValue('--ds-typo-fontSizeScorched')) * 16);
+    const size = fs >= scorched ? `fontSizeScorched · ${fs}px` : `${fs}px · fluid to fontSizeScorched`;
+    const gap = Math.round(parseFloat(getComputedStyle(lede).marginTop)), gapTok = tokenFor(gap);
+    const bg = hex(getComputedStyle(cta).backgroundColor);
+    const left = Math.min(...words.map(w => w[0].l)), right = Math.max(...words.map(w => w[1].r));
+    /* The left label needs ~250px beside the headline; with the larger type, narrower screens have none. */
+    if (box.left + left < 260) { spec.innerHTML = ''; return; }
+    const out = [];
+    /* Baseline rules under each headline line, drawn edge to edge of the text. */
+    words.forEach((w, i) => { const base = Math.round(w[0].t + w[0].h * 0.8); out.push(`<i class="h11-rule" style="left:${left - 24}px;width:${right - left + 48}px;top:${base}px;--d:${i * 90}ms"></i>`); });
+    /* Left: the headline's type. */
+    const lx = left - 64;
+    out.push(`<span class="h11-brk" style="left:${lx}px;top:${T.t + 6}px;height:${T.h - 12}px;--d:180ms"></span>`);
+    out.push(`<span class="h11-lab h11-lab--l" style="left:${lx - 14}px;top:${T.t + T.h / 2}px;--d:240ms"><b>Lato Black · 900</b>${size}</span>`);
+    /* Right: the space between the headline and the lede, named by its token. */
+    if (gapTok) {
+      const rx = Ld.r + 20;
+      out.push(`<span class="h11-brk h11-brk--gap" style="left:${rx}px;top:${Ld.t - gap}px;height:${gap}px;--d:300ms"></span>`);
+      out.push(`<span class="h11-lab" style="left:${rx + 14}px;top:${Ld.t - gap / 2}px;--d:360ms"><b>spacing · ${gapTok}</b>${gap}px</span>`);
+    }
+    /* Leader from the primary button to its colour token. */
+    const cx = C.l - 24;
+    out.push(`<span class="h11-lead" style="left:${cx - 72}px;top:${C.t + C.h / 2}px;width:72px;--d:420ms"></span>`);
+    out.push(`<span class="h11-lab h11-lab--l" style="left:${cx - 84}px;top:${C.t + C.h / 2}px;--d:480ms"><b>DsButton · contained</b><span><span class="h11-sw" style="background:${bg}"></span>actionPrimary ${bg}</span></span>`);
+    spec.innerHTML = out.join('');
+  }
+  let specRaf = 0;
+  const repaint = () => { cancelAnimationFrame(specRaf); specRaf = requestAnimationFrame(paintSpec); };
+  /* Draw once the slots have opened and the fonts are in, so every measurement is final. */
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => { paintSpec(); heroEl.classList.add('h11-spec-in'); }, RMQ.matches ? 0 : 1900));
+  addEventListener('resize', repaint);
+  new MutationObserver(repaint).observe(H, { attributes: true, attributeFilter: ['data-light', 'data-dark', 'data-highcontrast'] });
 
   /* The two tiles take turns. Still under reduced motion (click still changes them). */
   const tiles = $$('.hs__tile', heroEl);

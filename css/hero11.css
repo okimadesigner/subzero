@@ -1,8 +1,10 @@
 /* Subzero Hero 11 (?hero=11): Hero 2 with the v2 headline hero. Loads on top of hero2.css. */
-.h11 .h2-hero{height:auto;min-height:0;display:flex;justify-content:center;text-align:center;padding:calc(var(--nav-h,64px) + clamp(var(--ds-spacing-superheated),15vh,168px)) var(--ds-spacing-mild) clamp(var(--ds-spacing-superheated),12vh,128px)}
-.h11-in{display:grid;justify-items:center;width:100%}
+/* The hero and the ticker together fill the first screen: the ticker is the floor, the content is centred above it.
+   --h11-mq is the ticker's height, set in js/hero11.js. */
+.h11 .h2-hero{height:calc(100svh - var(--h11-mq,90px));min-height:calc(560px + var(--nav-h,64px));display:flex;align-items:center;justify-content:center;text-align:center;padding:calc(var(--nav-h,64px) + var(--ds-spacing-mild)) var(--ds-spacing-mild) var(--ds-spacing-mild)}
+.h11-in{position:relative;display:grid;justify-items:center;width:100%;max-width:1180px}
 .h11-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.h11 .h11-title{margin:0;font-family:var(--ds-typo-fontFamily);font-weight:var(--ds-typo-fontWeightBold);font-size:clamp(var(--ds-typo-fontSizeTropical),6.4vw,5rem);line-height:1;letter-spacing:-.028em;color:var(--ds-colour-typoPrimary)}
+.h11 .h11-title{margin:var(--ds-spacing-mild) 0 0;font-family:var(--ds-typo-fontFamily);font-weight:900;font-size:clamp(var(--ds-typo-fontSizeTropical),min(7vw,11.5svh),6.5rem);line-height:1;letter-spacing:-.04em;color:var(--ds-colour-typoPrimary)}
 .h11-line{display:block;white-space:nowrap;padding-bottom:.04em}
 .h11-line.is-muted{color:var(--ds-colour-typoTertiary)}
 @media (max-width:639px){.h11-line{white-space:normal}}
@@ -29,10 +31,39 @@
 .hs__detail,.hs__detail *{fill:var(--ds-colour-typoOnSurface)}
 [data-dark] .hs__icon,[data-highcontrast] .hs__icon{filter:drop-shadow(0 1px 1px rgb(0 0 0 / .5)) drop-shadow(0 4px 10px rgb(0 0 0 / .6))}
 
-/* Ticker sits between the hero and the theme section. */
+/* Ticker sits between the hero and the theme section, at the bottom of the first screen. */
 .h11 #h2Hero+#mqSec{margin:0;z-index:4}
 
-@media (prefers-reduced-motion:reduce){.h11-enter,.hs__before,.hs__after,.hs__tile{animation:none}.hs__layer{transition:none}}
+/* Release pill above the headline. */
+.h11-pill{display:inline-flex;align-items:center;gap:var(--ds-spacing-glacial);height:32px;padding:0 var(--ds-spacing-frostbite) 0 var(--ds-spacing-quickFreeze);border-radius:var(--ds-radius-pleasant);background:var(--ds-colour-surfaceSecondary);box-shadow:inset 0 0 0 1px var(--ds-colour-strokeDefault);color:var(--ds-colour-typoSecondary);font:700 var(--ds-typo-fontSizeFrostbite)/1 var(--ds-typo-fontFamily);text-decoration:none;transition:background-color 200ms,color 200ms}
+.h11-pill__tag{display:inline-grid;place-items:center;height:24px;padding:0 var(--ds-spacing-glacial);border-radius:var(--ds-radius-pleasant);background:var(--ds-colour-actionPrimary);color:var(--ds-colour-typoOnSurface);font:700 var(--ds-typo-fontSizeBlizzard)/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.02em}
+.h11-pill svg{width:14px;height:14px;fill:currentColor;transition:transform 240ms cubic-bezier(.23,1,.32,1)}
+.h11-pill:hover{color:var(--ds-colour-typoPrimary);background:var(--ds-colour-stateUnselectedHover)}
+.h11-pill:hover svg{transform:translateX(2px)}
+.h11-pill:focus-visible{outline:2px solid var(--ds-colour-typoActionPrimary);outline-offset:2px}
+
+/* CTA pair: one filled action, one quiet one. */
+/* CTA pair: filled and outlined Subzero buttons, same width. */
+.h11 .h11-ctas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ds-spacing-frostbite);width:min(100%,440px)}
+.h11 .h11-ctas a{justify-content:center;white-space:nowrap}
+@media (max-width:479px){.h11 .h11-ctas{grid-template-columns:1fr;width:min(100%,280px)}}
+
+/* Spec layer: hairline redlines measured from the live hero. Wide screens only. */
+.h11-spec{position:absolute;inset:0;pointer-events:none}
+.h11-spec>*{position:absolute;opacity:0;transition:opacity 600ms ease var(--d,0ms),transform 600ms cubic-bezier(.23,1,.32,1) var(--d,0ms)}
+.h11-spec-in .h11-spec>*{opacity:1;transform:none}
+.h11-rule{height:0;border-top:1px dashed color-mix(in oklab,var(--ds-colour-actionSecondary) 55%,transparent);transform:scaleX(.6);transform-origin:center}
+.h11-brk{width:8px;border:1px solid var(--ds-colour-actionSecondary);border-right:0;transform:scaleY(.4)}
+.h11-brk--gap{border:0;border-top:1px solid var(--ds-colour-actionSecondary);border-bottom:1px solid var(--ds-colour-actionSecondary);background:color-mix(in oklab,var(--ds-colour-actionSecondary) 14%,transparent);width:16px}
+.h11-lead{height:0;border-top:1px solid var(--ds-colour-actionSecondary);transform:scaleX(0);transform-origin:right}
+.h11-lead::after{content:"";position:absolute;right:-3px;top:-3.5px;width:6px;height:6px;border-radius:50%;background:var(--ds-colour-actionSecondary)}
+.h11-lab{display:grid;gap:2px;translate:0 -50%;white-space:nowrap;font:400 var(--ds-typo-fontSizeBlizzard)/1.35 'JetBrains Mono',ui-monospace,monospace;color:var(--ds-colour-typoSecondary);text-align:left;transform:translateX(6px)}
+.h11-lab b{font-weight:400;color:var(--ds-colour-typoPrimary)}
+.h11-lab--l{translate:-100% -50%;text-align:right;transform:translateX(-6px)}
+.h11-lab--l b{justify-self:end}
+.h11-sw{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:2px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .4)}
+[data-highcontrast] .h11-rule{border-top-style:solid}
+
 
 /* The static page has no MUI theme provider, so give DsButton the palette it expects, from tokens.
    typoActionPrimary (not actionPrimary) keeps the outlined label readable in dark: white there, not maroon. */
