@@ -71,33 +71,131 @@
   $$('.sz-sections [data-rv]').forEach(el => io.observe(el));
 
   /* ---------- Ticker: a straight line of text, seamless, draggable ---------- */
-  const MQS = [
-    ['64', 'Components'],
-    ['3', 'Themes'],
-    ['3', 'Text sizes'],
-    ['48px', 'Recommended touch target']
-  ];
+  /* Numbers are read from the live token sheet (css/tokens.css) where they can be, so they cannot drift from it.
+     Each item with an "alt" shows it on hover, in the same space, so the loop length never changes. */
+  const tokenSets = () => {
+    const sets = { light: {}, dark: {}, hc: {} };
+    try {
+      const sheet = [...document.styleSheets].find(s => (s.href || '').includes('tokens.css'));
+      [...sheet.cssRules].forEach(r => {
+        if (!r.selectorText) return;
+        const k = /highcontrast/.test(r.selectorText) ? 'hc' : /dark/.test(r.selectorText) ? 'dark' : 'light';
+        for (let i = 0; i < r.style.length; i++) { const n = r.style[i]; if (n.startsWith('--ds-')) sets[k][n] = r.style.getPropertyValue(n).trim(); }
+      });
+    } catch (err) { return null; }
+    return Object.keys(sets.light).length ? sets : null;
+  };
+  const lum = hex => { const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  const dot = v => `<i class="mq-dot" style="background:${v}"></i>`;
+  const buildStats = () => {
+    const T = tokenSets();
+    const stats = [['64', 'Components']];
+    if (T) {
+      const names = Object.keys(T.light), by = p => names.filter(n => n.startsWith(p)).length;
+      stats.unshift([String(names.length), 'Design tokens', `${by('--ds-colour-')} colour · ${by('--ds-typo-')} type · ${by('--ds-spacing-')} spacing`]);
+      const a = T.light['--ds-colour-typoActionPrimary'], b = T.light['--ds-colour-surfaceBackground'];
+      if (/^#[0-9a-f]{6}$/i.test(a) && /^#[0-9a-f]{6}$/i.test(b)) {
+        const r = ratio(a, b);
+        stats.push([r.toFixed(1) + ':1', 'Action text on white', `WCAG AA needs 4.5:1${r >= 7 ? ' · AAA 7:1' : ''}`]);
+      }
+      const th = n => ['light', 'dark', 'hc'].map(k => T[k][n]);
+      const c = th('--ds-colour-typoActionPrimary');
+      stats.push(['3', 'Themes', c.map(dot).join('') + ' Light · Dark · High contrast']);
+    } else {
+      stats.push(['3', 'Themes']);
+    }
+    stats.push(['3', 'Text sizes', '100% · 115% · 130%']);
+    stats.push(['48px', 'Recommended touch target', '24px is the WCAG 2.5.8 minimum']);
+    return stats;
+  };
+  const MQS = buildStats();
+  const mqSr = document.querySelector('#mqSec .sr-only');
+  if (mqSr) mqSr.textContent = MQS.map(([n, l, alt]) => `${n} ${l}${alt ? ', ' + alt.replace(/<[^>]+>/g, '') : ''}`).join(' · ');
   const mq = $('#mq'), mqSec = $('#mqSec');
   let mqUnitLen = 0, mqHover = false, mqDir = -1, mqv = 0, mqx = 0, mqDrag = null, mqTry = 0;
 
   /* Seamless loop: the text is one repeating unit on a straight path. The unit's period is measured from the
      real glyph positions (getComputedTextLength() ignores dx), so wrapping by one period is exact. */
+  const MQ_MOTION = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   function buildMq() {
     if (!mq) return;
-    const unit = () => `<span class="mq-unit">${MQS.map(([n, l]) =>
-      `<span class="mq-item"><b class="mq-num">${n}</b><span class="mq-lbl">${l}</span><i class="mq-sep" aria-hidden="true">◆</i></span>`).join('')}</span>`;
+    const altHtml = alt => {
+      const dots = (alt.match(/^(<i[^>]*><\/i>)+/) || [''])[0], text = alt.slice(dots.length).replace(/<[^>]*>/g, '');
+      return `<span class="mq-lbl mq-alt">${dots}<span class="mq-scr" data-t="${text}">${text}</span></span>`;
+    };
+    const unit = () => `<span class="mq-unit">${MQS.map(([n, l, alt]) =>
+      `<span class="mq-item${alt ? ' has-alt' : ''}"><b class="mq-num">${n}</b><span class="mq-lbls"><span class="mq-lbl">${l}</span>${alt ? altHtml(alt) : ''}</span><i class="mq-sep" aria-hidden="true">◆</i></span>`).join('')}</span>`;
     mq.innerHTML = unit();
     const L = mq.firstElementChild.getBoundingClientRect().width;
     if (!(L > 50)) { mqUnitLen = 0; return; } /* not rendered yet (another page is showing, or fonts pending): retried from the frame loop */
     const n = Math.ceil(Math.max(innerWidth, mqSec.clientWidth) / L) + 1;
     mq.innerHTML = Array.from({ length: n }, unit).join('');
     mqUnitLen = L;
+    if (MQ_MOTION) mq.querySelectorAll('.mq-item').forEach(it => {
+      const num = it.querySelector('.mq-num'), lbl = it.querySelector('.mq-lbl');
+      num.style.minWidth = num.getBoundingClientRect().width + 'px'; /* ticking digits must not move the chips beside it */
+      num.dataset.t = num.textContent; lbl.dataset.t = lbl.textContent;
+      [num, lbl, it.querySelector('.mq-alt')].forEach(el => { if (el) el.style.opacity = 0; });
+      it.__mqS = 0;
+    });
     mq.style.transform = `translate3d(${mqx.toFixed(2)}px,0,0)`;
   }
   if (mq) {
     buildMq();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildMq);
     addEventListener('resize', buildMq);
+
+    /* Each chip plays once as it enters from the right: number ticks up, then the label and the detail line scramble in.
+       It stays shown until it leaves on the left, then plays again on the next lap. Text length never changes, so the loop width is stable. */
+    const GLYPHS = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
+    const ENTER = .85, GAP = 120, NUM_MS = 700, LBL_AT = 150, LBL_MS = 500, ALT_AT = 300, ALT_MS = 700;
+    const scramble = (full, p) => {
+      const lock = Math.floor(full.length * p);
+      return full.split('').map((c, k) => k < lock || c === ' ' || c === '·' || c === ':' ? c : GLYPHS[Math.random() * GLYPHS.length | 0]).join('');
+    };
+    const setText = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+    const tick = (num, p) => {
+      const m = /^(\d+(?:\.\d+)?)(.*)$/.exec(num.dataset.t);
+      if (!m) return num.dataset.t;
+      const dec = (m[1].split('.')[1] || '').length;
+      return (+m[1] * (1 - Math.pow(1 - p, 3))).toFixed(dec) + m[2];
+    };
+    const play = (it, e) => {
+      const num = it.querySelector('.mq-num'), lbl = it.querySelector('.mq-lbl'), alt = it.querySelector('.mq-alt');
+      const pn = Math.min(1, e / NUM_MS);
+      num.style.opacity = 1; setText(num, pn >= 1 ? num.dataset.t : tick(num, pn));
+      if (e >= LBL_AT) { lbl.style.opacity = 1; setText(lbl, scramble(lbl.dataset.t, Math.min(1, (e - LBL_AT) / LBL_MS))); }
+      if (alt && e >= ALT_AT) {
+        const scr = alt.querySelector('.mq-scr'); alt.style.opacity = 1;
+        setText(scr, scramble(scr.dataset.t, Math.min(1, (e - ALT_AT) / ALT_MS)));
+      }
+      return e >= Math.max(NUM_MS, LBL_AT + LBL_MS, ALT_AT + ALT_MS);
+    };
+    const reset = it => {
+      it.__mqS = 0;
+      [it.querySelector('.mq-num'), it.querySelector('.mq-lbl'), it.querySelector('.mq-alt')].forEach(el => { if (el) el.style.opacity = 0; });
+    };
+    if (MQ_MOTION) {
+      let lastStart = 0;
+      setInterval(() => {
+        if (document.hidden || document.documentElement.classList.contains('sz-loading')) return;
+        const box = mqSec.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > innerHeight) return; /* plays only while the strip is on screen */
+        const now = performance.now(), left = box.left, edge = left + mqSec.clientWidth * ENTER, waiting = [];
+        mq.querySelectorAll('.mq-item').forEach(it => {
+          if (it.__mqS === undefined) return;
+          const r = it.getBoundingClientRect();
+          if (r.right < left) { if (it.__mqS) reset(it); return; }
+          if (it.__mqS === 0 && r.left < edge) waiting.push([r.left, it]);
+          else if (it.__mqS > 0 && play(it, now - it.__mqS)) it.__mqS = -1;
+        });
+        if (waiting.length && now - lastStart >= GAP) {
+          waiting.sort((a, b) => a[0] - b[0]);
+          waiting[0][1].__mqS = now; lastStart = now;
+        }
+      }, 40);
+    }
 
     /* hover slows it; drag moves it with momentum, then it eases back to cruising in the direction you threw it */
     const mqScale = () => 1;
