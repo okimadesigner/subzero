@@ -81,6 +81,15 @@ html[data-highcontrast] .mq-num,html[data-sz=hc] .mq-num{color:var(--ds-colour-t
 html[data-highcontrast] .mq-lbl,html[data-sz=hc] .mq-lbl{color:var(--ds-colour-typoSecondary)}
 html[data-highcontrast] .mq-sep,html[data-sz=hc] .mq-sep{color:var(--ds-colour-actionPrimary)}
 .mq .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* hover swaps the label for a detail line, in the same space, so the loop length never changes */
+.mq-lbls{display:grid}
+.mq-lbls>.mq-lbl{grid-area:1/1;transition:opacity .25s}
+.mq-alt{opacity:0;color:var(--ds-colour-typoOnSurface)}
+.mq-item.has-alt{pointer-events:auto}
+.mq-item.has-alt:hover .mq-lbl:not(.mq-alt){opacity:0}
+.mq-item.has-alt:hover .mq-alt{opacity:1}
+.mq-dot{display:inline-block;width:.9em;height:.9em;border-radius:50%;margin-right:.35em;vertical-align:-.1em;box-shadow:0 0 0 1px var(--ds-colour-typoOnSurface)}
+html[data-highcontrast] .mq-alt,html[data-sz=hc] .mq-alt{color:var(--ds-colour-typoPrimary)}
 @media (max-width:700px){.mq{margin:48px 0;padding:10px 0;--mqn:36px}}
 
 /* ---- 1. foundations horizontal (Inside SubZero) ---- */

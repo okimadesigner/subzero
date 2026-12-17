@@ -71,12 +71,47 @@
   $$('.sz-sections [data-rv]').forEach(el => io.observe(el));
 
   /* ---------- Ticker: a straight line of text, seamless, draggable ---------- */
-  const MQS = [
-    ['64', 'Components'],
-    ['3', 'Themes'],
-    ['3', 'Text sizes'],
-    ['48px', 'Recommended touch target']
-  ];
+  /* Numbers are read from the live token sheet (css/tokens.css) where they can be, so they cannot drift from it.
+     Each item with an "alt" shows it on hover, in the same space, so the loop length never changes. */
+  const tokenSets = () => {
+    const sets = { light: {}, dark: {}, hc: {} };
+    try {
+      const sheet = [...document.styleSheets].find(s => (s.href || '').includes('tokens.css'));
+      [...sheet.cssRules].forEach(r => {
+        if (!r.selectorText) return;
+        const k = /highcontrast/.test(r.selectorText) ? 'hc' : /dark/.test(r.selectorText) ? 'dark' : 'light';
+        for (let i = 0; i < r.style.length; i++) { const n = r.style[i]; if (n.startsWith('--ds-')) sets[k][n] = r.style.getPropertyValue(n).trim(); }
+      });
+    } catch (err) { return null; }
+    return Object.keys(sets.light).length ? sets : null;
+  };
+  const lum = hex => { const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  const dot = v => `<i class="mq-dot" style="background:${v}"></i>`;
+  const buildStats = () => {
+    const T = tokenSets();
+    const stats = [['64', 'Components']];
+    if (T) {
+      const names = Object.keys(T.light), by = p => names.filter(n => n.startsWith(p)).length;
+      stats.unshift([String(names.length), 'Design tokens', `${by('--ds-colour-')} colour · ${by('--ds-typo-')} type · ${by('--ds-spacing-')} spacing`]);
+      const a = T.light['--ds-colour-typoActionPrimary'], b = T.light['--ds-colour-surfaceBackground'];
+      if (/^#[0-9a-f]{6}$/i.test(a) && /^#[0-9a-f]{6}$/i.test(b)) {
+        const r = ratio(a, b);
+        stats.push([r.toFixed(1) + ':1', 'Action text on white', `WCAG AA needs 4.5:1${r >= 7 ? ' · AAA 7:1' : ''}`]);
+      }
+      const th = n => ['light', 'dark', 'hc'].map(k => T[k][n]);
+      const c = th('--ds-colour-typoActionPrimary');
+      stats.push(['3', 'Themes', c.map(dot).join('') + ' Light · Dark · High contrast']);
+    } else {
+      stats.push(['3', 'Themes']);
+    }
+    stats.push(['3', 'Text sizes', '100% · 115% · 130%']);
+    stats.push(['48px', 'Recommended touch target', '24px is the WCAG 2.5.8 minimum']);
+    return stats;
+  };
+  const MQS = buildStats();
+  const mqSr = document.querySelector('#mqSec .sr-only');
+  if (mqSr) mqSr.textContent = MQS.map(([n, l, alt]) => `${n} ${l}${alt ? ', ' + alt.replace(/<[^>]+>/g, '') : ''}`).join(' · ');
   const mq = $('#mq'), mqSec = $('#mqSec');
   let mqUnitLen = 0, mqHover = false, mqDir = -1, mqv = 0, mqx = 0, mqDrag = null, mqTry = 0;
 
@@ -84,8 +119,8 @@
      real glyph positions (getComputedTextLength() ignores dx), so wrapping by one period is exact. */
   function buildMq() {
     if (!mq) return;
-    const unit = () => `<span class="mq-unit">${MQS.map(([n, l]) =>
-      `<span class="mq-item"><b class="mq-num">${n}</b><span class="mq-lbl">${l}</span><i class="mq-sep" aria-hidden="true">◆</i></span>`).join('')}</span>`;
+    const unit = () => `<span class="mq-unit">${MQS.map(([n, l, alt]) =>
+      `<span class="mq-item${alt ? ' has-alt' : ''}"><b class="mq-num">${n}</b><span class="mq-lbls"><span class="mq-lbl">${l}</span>${alt ? `<span class="mq-lbl mq-alt">${alt}</span>` : ''}</span><i class="mq-sep" aria-hidden="true">◆</i></span>`).join('')}</span>`;
     mq.innerHTML = unit();
     const L = mq.firstElementChild.getBoundingClientRect().width;
     if (!(L > 50)) { mqUnitLen = 0; return; } /* not rendered yet (another page is showing, or fonts pending): retried from the frame loop */
