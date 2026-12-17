@@ -67,6 +67,7 @@
         <div class="wm-card wm-c${i + 1}" style="--r:${TILT[i]}deg;--y:${LIFTY[i]}%;--z:${Z[i]}">${face(e, e.b, 'b')}${face(e, e.a, 'a')}
         </div>`).join('')}</div>
       <ul class="sr-only">${PICK.map(e => `<li>${esc(e.t)}. Before: ${esc(e.b.h)}. After: ${esc(e.a.h)}. ${esc(e.a.why)}</li>`).join('')}</ul>
+      <div class="wm-dots" aria-hidden="true"><i></i><i></i><i></i></div>
       <p class="wm-hint" aria-hidden="true">${FINE ? 'Move the wand across the cards' : 'Drag across the card'}</p>`;
     old.replaceWith(stage);
     const fx = document.createElement('canvas'); fx.className = 'wm-fx'; fx.setAttribute('aria-hidden', 'true');
@@ -76,15 +77,17 @@
 
     const cards = [...stage.querySelectorAll('.wm-card')].map(el => ({ el, a: el.querySelector('.wm-a'), f: -1, l: 0, r: 0, top: 0, landed: false, armed: false }));
     /* phones: the cards stack into a deck; the wand rewrites the front card, which then goes to the back */
+    const dots = [...stage.querySelectorAll('.wm-dots i')];
     const DECK = matchMedia('(max-width: 639px)');
     let deck = false, order = [0, 1, 2], nextT = 0;
     function lay() {
       cards.forEach((c, i) => { const d = deck ? order.indexOf(i) : 0; c.el.style.setProperty('--d', d); c.el.style.zIndex = deck ? 3 - d : ''; });
+      dots.forEach((d, i) => d.classList.toggle('on', i === order[0]));
     }
     function paint(c, q) { c.f = q; c.a.style.setProperty('--p', (q * 114).toFixed(1) + '%'); }
     function next() {
       const c = cards[order[0]];
-      order.push(order.shift()); nextT = 0;
+      order.push(order.shift()); nextT = 0; autoT = 0;
       c.el.classList.add('back'); lay();
       setTimeout(() => { c.el.classList.remove('back'); paint(c, 0); c.landed = false; c.armed = false; }, 520);
       const n = cards[order[0]]; n.armed = false; n.landed = false; paint(n, 0);
@@ -110,7 +113,9 @@
       cards.forEach(c => { const r = c.el.getBoundingClientRect(); c.l = r.left - sr.left; c.r = r.right - sr.left; c.top = r.top - sr.top; c.h = r.height; });
       const mid = cards[1];
       /* the tip rests so that 70% of the viewport height of wand shows; the base stays 3% (plus the lean) below the section edge */
-      row = { l: cards[0].l, r: cards[cards.length - 1].r, y: Math.max(LIFT, Hh - innerHeight * .7) };
+      /* by default the tip rests just under the call to action, on the plain stage, so its sparkles read clearly; the pointer can still take it anywhere */
+      const cta = sec.querySelector('.btn.hb'), cb = cta ? cta.getBoundingClientRect().bottom - sr.top : 0;
+      row = { l: cards[0].l, r: cards[cards.length - 1].r, y: cb ? cb + 14 : Math.max(LIFT, Hh - innerHeight * .7) };
       wand.style.height = Math.round(Hh * 1.03 - (row.y - LIFT) + 24) + 'px';
       if (P.x < -1000) { P.x = row.l - 70; P.y = row.y; T.x = P.x; T.y = P.y; }
       for (const c of cards) { c.f = -1; c.armed = false; } /* repaint the reveal against the new geometry */
@@ -173,7 +178,14 @@
 
       /* the wand stays in the hand while a mouse is over the section; it goes back to sweeping once the pointer leaves or the finger lifts */
       if (mode === 'hand') { idleT += dt; if (!touching && !inside && idleT > 2.4) { mode = 'auto'; autoT = 0; } }
-      if (mode === 'auto') {
+      if (mode === 'auto' && deck) {
+        /* one card per cycle: wait at the left edge, sweep across once, rest so the new copy can be read;
+           next() then sends the card to the back and restarts this clock, so all three cards take turns at the front */
+        autoT += dt;
+        const t = ease(cl((autoT - .9) / 1.8, 0, 1));
+        T.x = row.l - 70 + (row.r - row.l + 140) * t;
+        T.y = row.y - Math.sin(t * Math.PI) * 8 + Math.sin(clock * 1.6) * 6;
+      } else if (mode === 'auto') {
         /* hold, sweep right, hold, sweep left: 7.4 s a cycle, lifting a little in the middle of each sweep */
         autoT += dt;
         const cyc = autoT % 7.4, L = row.l - 70, R = row.r + 70;
@@ -182,7 +194,7 @@
         else if (cyc < 3.7) { const t = ease((cyc - 1.1) / 2.6); x = L + (R - L) * t; lift = Math.sin(t * Math.PI); }
         else if (cyc < 4.8) x = R;
         else { const t = ease((cyc - 4.8) / 2.6); x = R - (R - L) * t; lift = Math.sin(t * Math.PI); }
-        T.x = x; T.y = row.y - lift * Math.min(LIFT, Hh * .06) + Math.sin(clock * 1.6) * 6;
+        T.x = x; T.y = row.y - lift * 8 + Math.sin(clock * 1.6) * 6;
       }
       const k = mode === 'hand' ? 420 : 120, c = 2 * Math.sqrt(k) * .9;
       P.vx += (k * (T.x - P.x) - c * P.vx) * dt; P.vy += (k * (T.y - P.y) - c * P.vy) * dt;

@@ -96,6 +96,7 @@
 .wm-a .wm-stats div:nth-child(n+2) b{color:#97144D}
 .wm-card.back .wm-a{opacity:0;transition:opacity .36s cubic-bezier(.2,0,0,1)}
 
+.wm-dots{display:none}
 .wm-hint{margin:0;font:400 12px/1 'JetBrains Mono',monospace;color:var(--ink3);transition:opacity .48s cubic-bezier(.2,0,0,1)}
 .wm-sec.used .wm-hint{opacity:0}
 
@@ -147,6 +148,11 @@ html.h11[data-highcontrast] .wm-wand,html.h11[data-sz=hc] .wm-wand{background:li
   .h11 #write.wm-sec{min-height:max(100svh,640px);padding:clamp(68px,9svh,88px) 0 20px}
   .wm-stage{padding-top:12px;gap:14px}
   .wm-row{display:grid;margin-top:1.9em}
+  /* the desktop overlap padding makes no sense in a deck: keep the content centred in every card */
+  .wm-card .wm-face{padding-inline:1.15em}
+  .wm-dots{display:flex;gap:8px;justify-content:center}
+  .wm-dots i{width:6px;height:6px;border-radius:50%;background:var(--ds-colour-strokeDefault);transition:background-color .48s cubic-bezier(.2,0,0,1),transform .48s cubic-bezier(.2,0,0,1)}
+  .wm-dots i.on{background:var(--ds-colour-actionPrimary);transform:scale(1.33)}
   .wm-card{--cw:clamp(250px,min(80vw,calc((100svh - 462px) * .8)),330px);grid-area:1/1;margin:0;transform-origin:50% 0;
     rotate:calc(var(--d,0) * (var(--d,0) * 2 - 3) * 1.4deg);translate:0 calc(var(--d,0) * -1.25em);scale:calc(1 - var(--d,0) * .055);
     transition:rotate .48s cubic-bezier(.2,0,0,1),translate .48s cubic-bezier(.2,0,0,1),scale .48s cubic-bezier(.2,0,0,1)}
