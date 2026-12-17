@@ -1,13 +1,11 @@
 /* Hero 11 (?hero=11): "Inside SubZero" cards get flat, static artwork instead of videos and live demos.
-   Two layouts to compare: ?cards=a (tinted art strip beside the text) and ?cards=b (full-colour tile above the text, the default).
-   Colours are Subzero tokens, set in css/h11-cards.css. Runs only on ?hero=11, before sections.js. */
+   Each card is a full-colour tile above the text. Colours are Subzero tokens, set in css/h11-cards.css. Runs only on ?hero=11, before sections.js. */
 (function () {
   const H = document.documentElement;
   if (!H.classList.contains('h11')) return;
   const fnd = document.getElementById('fnd');
   if (!fnd) return;
-  const variant = /[?&]cards=a\b/.test(location.search) ? 'a' : 'b';
-  fnd.classList.add('fnd-art', 'fnd-art--' + variant);
+  fnd.classList.add('fnd-art', 'fnd-art--b');
 
   /* One drawing per card, in card order. k = ink, f = accent (the card's colour). 160 x 120 grid, content kept near the centre. */
   const ART = [
