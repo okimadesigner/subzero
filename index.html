@@ -38,7 +38,7 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('js
 <style>html:not(.h2) #hero2{display:none}</style>
 <link rel="stylesheet" href="css/type-scale.css?v=20261211a">
 <script>/* Hero 2 flag (?hero=2). Without it nothing below runs and the page is exactly Hero 1. */
-var __SZ_H11=/[?&]hero=11\b/.test(location.search); /* Hero 11 builds on Hero 2's sections and styles */
+var __SZ_H11=/[?&]hero=11\b/.test(location.search)||!/[?&](hero|capture|stage)\b/.test(location.search); /* Hero 11 is the default; ?hero=N picks another, and ?capture or ?stage keep Hero 1 for the capture tools */
 var __SZ_H2=__SZ_H11||/[?&]hero=2\b/.test(location.search)||(/[?&]hero=3\b/.test(location.search)&&innerWidth<1000&&Math.min(innerWidth,innerHeight)<500);
 if(__SZ_H2){
   document.documentElement.classList.add('h2');
@@ -47,7 +47,9 @@ if(__SZ_H2){
 }
 if(__SZ_H11){
   document.documentElement.classList.add('h11');
-  ['h11-buttons','hero11','home11','h11-cards'].forEach(function(f){var l=document.createElement('link');l.rel='stylesheet';l.href='css/'+f+'.css?v=20261217p';document.head.appendChild(l)});
+  ['h11-buttons','hero11','home11','h11-cards'].forEach(function(f){var l=document.createElement('link');l.rel='stylesheet';l.href='css/'+f+'.css?v=20261217q';document.head.appendChild(l)});
+  /* the brush loader (the one Hero 10 uses) plays before the site */
+  var __ll=document.createElement('link');__ll.rel='stylesheet';__ll.href='css/loader.css?v=20261209b';document.head.appendChild(__ll);
 }
 </script>
 <style>html:not(.h3) #hero3{display:none}html.js-pending.h3 .h3-stage{visibility:hidden}</style>
@@ -93,7 +95,7 @@ if(__SZ_H4){
 </script>
 </head>
 <body>
-<script>if(window.__SZ_EB)document.write('<div class="ldr" id="ldr" role="status" aria-live="polite"><div class="ldr__bg"></div><span class="sr-only">Loading SubZero</span><p class="ldr__txt" data-text="One system. Design to code." aria-hidden="true"></p><p class="ldr__pct" aria-hidden="true">000</p><button type="button" class="ldr__skip">Skip intro</button></div><script src="js/'+__SZ_EB.loader+'.js?v=20261209b"><\/script>');</script>
+<script>if(window.__SZ_EB||window.__SZ_H11)document.write('<div class="ldr" id="ldr" role="status" aria-live="polite"><div class="ldr__bg"></div><span class="sr-only">Loading SubZero</span><p class="ldr__txt" data-text="One system. Design to code." aria-hidden="true"></p><p class="ldr__pct" aria-hidden="true">000</p><button type="button" class="ldr__skip">Skip intro</button></div><script src="js/'+(window.__SZ_EB?__SZ_EB.loader:'loader-brush')+'.js?v=20261209b"><\/script>');</script>
 <!-- Premium responsive navigation -->
 <header class="nav" id="szNav">
   <div class="nav__bar">
@@ -879,7 +881,7 @@ if(__SZ_H4){
   if(window.__SZ_H2){L=L.filter(function(s){return s.indexOf('js/stage.js')!==0}).map(function(s){return s.indexOf('js/hero.js')===0?(window.__SZ_H11?'js/hero11.js?v=20261217o':'js/hero2.js?v=20261211c'):s})}
   if(window.__SZ_H11){L.splice(L.indexOf('js/hero11.js?v=20261217o'),0,'js/h11-stickers.js?v=20261217n')}
   if(window.__SZ_H11){L.splice(L.indexOf('js/hero11.js?v=20261217o')+1,0,'js/h11-cards.js?v=20261217p','js/home11.js?v=20261217c')} /* Hero 11 home sections: after hero11.js, before sections.js and dots.js */
-  L.push('js/heroswitch.js?v=20261216a');
+  L.push('js/heroswitch.js?v=20261217b');
   L.forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.body.appendChild(e)});
 })();
 </script>
